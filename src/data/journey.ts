@@ -37,10 +37,9 @@ export const awards: Award[] = [
   },
 ]
 
-/** Place dans le classement GitHub de la Mauritanie. À mettre à jour ensemble : nombre, deuxième, comptes et date. */
+/** Classement GitHub de la Mauritanie : contributions publiques des dix premiers comptes. À mettre à jour avec le nombre de comptes et la date. */
 export const github = {
-  contributions: 4179,
-  second: 1744,
+  ranking: [4179, 1744, 1572, 1318, 1262, 1217, 1146, 868, 548, 521],
   accounts: 492,
   date: { en: '22 December 2026', fr: '22 décembre 2026' } as Text,
   source: 'https://committers.top/mauritania_public',

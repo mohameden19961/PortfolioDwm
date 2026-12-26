@@ -10,6 +10,7 @@
   --color-accent: var(--accent);
   --color-sur-accent: var(--sur-accent);
   --color-or: var(--or);
+  --color-colonne: var(--colonne);
   --font-sans: "Schibsted Grotesk Variable", "Segoe UI", system-ui, sans-serif;
 }
 
@@ -20,7 +21,7 @@
   --accent: #0b54e8; --sur-accent: #ffffff; --or: #b06f06;
   --r1: #eaf2ff; --r2: #d5e5ff; --r3: #a9caff; --r4: #e3eeff; --r5: #6ea4ff;
   --r6: #c3daff; --r7: #0b54e8; --r8: #8db8ff; --r9: #0a3fae; --r10: #dbe9ff;
-  --courbe: #0b54e8; --point: #0b54e8; --point-doux: #558cec;
+  --courbe: #0b54e8; --colonne: #7e94bb;
   color-scheme: light;
 }
 [data-theme=dark] {
@@ -29,7 +30,7 @@
   --accent: #86b4ff; --sur-accent: #071126; --or: #f0b650;
   --r1: #0f1f40; --r2: #142a56; --r3: #1c3c7d; --r4: #12244a; --r5: #2a5fc4;
   --r6: #173268; --r7: #4f8df5; --r8: #1f4896; --r9: #a9caff; --r10: #0f2350;
-  --courbe: #86b4ff; --point: #669bf3; --point-doux: #3f67b8;
+  --courbe: #86b4ff; --colonne: #516894;
   color-scheme: dark;
 }
 
@@ -62,6 +63,21 @@
 .ecran { border-radius: .7rem; box-shadow: 0 .6rem 1.6rem rgb(10 27 56 / .22); }
 .ecran img { border-radius: .7rem; }
 .ecran::after { content: ""; position: absolute; inset: 0; border-radius: .7rem; background: var(--brume); opacity: var(--loin, 0); }
+
+/* Menu : un trait se dessine sous le mot au survol, et reste sous la section en cours de lecture. */
+.lien-menu span { position: relative; padding-block: .35rem; }
+.lien-menu span::after {
+  content: ""; position: absolute; inset: auto 0 0; height: 3px; border-radius: 2px; background: var(--or);
+  transform: scaleX(0); transform-origin: right; transition: transform .35s cubic-bezier(.2, .7, .2, 1);
+}
+.lien-menu:hover span::after, .lien-menu:focus-visible span::after, .lien-menu[aria-current] span::after { transform: none; transform-origin: left; }
+
+/* Classement GitHub : les colonnes montent l'une après l'autre, la première en dernier. */
+.colonne { transition: clip-path .7s cubic-bezier(.2, .7, .2, 1); clip-path: inset(0); }
+.etiquette { transition: opacity .4s; }
+[data-wait=all] .colonne { clip-path: inset(100% 0 0); }
+[data-wait=all] .etiquette, [data-wait=first] li:first-child .etiquette { opacity: 0; }
+.classement li:first-child .colonne { transition: none; }
 
 /* Parcours : l'étape en cours de lecture ressort, les autres restent lisibles. */
 .etape-parcours { transition: color .25s; }

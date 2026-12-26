@@ -25,7 +25,7 @@ Tous les textes sont dans `src/data/`, en deux langues (`en` et `fr`).
 | `profile.ts` | Nom, métier, disponibilité, liens, texte « À propos » |
 | `projects.ts` | Projets, études de cas, images |
 | `design.ts` | Planches de la charte graphique (section Design) |
-| `journey.ts` | Place dans le classement GitHub, prix, compétences, certifications, étapes du parcours (année et mois de la grande horloge) |
+| `journey.ts` | Classement GitHub, prix, compétences, certifications, étapes du parcours (année et mois de la grande horloge) |
 | `ui.ts` | Menu, boutons, titres des sections |
 
 Les couleurs sont au début de `src/index.css`.

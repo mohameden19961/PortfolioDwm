@@ -3,11 +3,11 @@ import { Link } from 'react-router'
 import abdy from '../assets/people/abdy.webp'
 import ceremony from '../assets/people/ceremony.webp'
 import guideFull from '../assets/design/charte-complete.webp'
-import { Contributions } from '../components/Contributions'
 import { ExternalLink } from '../components/ExternalLink'
 import { Journey } from '../components/Journey'
 import { ProjectCard } from '../components/ProjectCard'
 import { ProjectStage } from '../components/ProjectStage'
+import { Ranking } from '../components/Ranking'
 import { Mark } from '../components/Richat'
 import { Contact } from '../components/Contact'
 import { sheets, type Sheet } from '../data/design'
@@ -15,7 +15,7 @@ import { alsoLearned, awards, certificates, github, skills } from '../data/journ
 import { profile } from '../data/profile'
 import { earlier, projects } from '../data/projects'
 import { ui } from '../data/ui'
-import { useLang } from '../i18n'
+import { formatNumber, useLang } from '../i18n'
 import { usePageMeta } from '../usePageMeta'
 
 const METALS = { gold: '#c98a12', silver: '#7d8aa0', bronze: '#a9613a' }
@@ -115,9 +115,10 @@ function Design() {
 function Github() {
   const { t, lang } = useLang()
   const count = useRef<HTMLSpanElement>(null)
-  const total = github.contributions.toLocaleString(lang)
-  // Le nombre court avec les points ; les lecteurs d'écran lisent toujours la valeur finale.
-  const onCount = useCallback((n: number) => { if (count.current) count.current.textContent = n.toLocaleString(lang) }, [lang])
+  const [mine, second] = github.ranking
+  const total = formatNumber(mine, lang)
+  // Le nombre monte avec la première colonne ; les lecteurs d'écran lisent toujours la valeur finale.
+  const onCount = useCallback((n: number) => { if (count.current) count.current.textContent = formatNumber(n, lang) }, [lang])
   return (
     <section id="github" aria-labelledby="github-title" className="overflow-clip">
       <div className="page grid items-center gap-x-14 gap-y-12 py-20 sm:py-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)]">
@@ -128,7 +129,7 @@ function Github() {
             <span ref={count} aria-hidden="true" className="block text-[clamp(4.75rem,11.5vw,9rem)] leading-[.9] font-extrabold tracking-[-0.05em] text-accent">{total}</span>
             <span className="mt-3 block text-xl font-semibold">{t(ui.githubCount)}</span>
           </p>
-          <p className="mt-6 max-w-[42ch] text-lg">{t(ui.githubRead)}</p>
+          <p className="mt-6 max-w-[42ch] text-lg"><strong className="font-extrabold">{formatNumber(mine / second, lang)}</strong> {t(ui.githubRead)}</p>
           <p className="mt-4 max-w-[46ch] text-discret">
             {lang === 'fr'
               ? `Classement committers.top du ${t(github.date)} : ${github.accounts} comptes en Mauritanie, contributions publiques sur un an.`
@@ -139,7 +140,7 @@ function Github() {
             <ExternalLink href={profile.github} className="inline-flex min-h-11 items-center gap-1 font-semibold text-accent lien">{t(ui.githubProfile)}</ExternalLink>
           </p>
         </div>
-        <Contributions onCount={onCount} />
+        <Ranking onCount={onCount} />
       </div>
     </section>
   )

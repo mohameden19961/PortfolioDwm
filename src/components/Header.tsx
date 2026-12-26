@@ -1,11 +1,48 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { profile } from '../data/profile'
 import { ui } from '../data/ui'
 import { useLang } from '../i18n'
 import { Logo } from './Richat'
 
 const LINKS = ['projects', 'awards', 'skills', 'path', 'contact'] as const
+type MenuId = (typeof LINKS)[number]
+
+/** Sections de l'accueil, dans l'ordre, et l'entrée du menu à souligner pendant leur lecture. */
+const SECTIONS: [id: string, menu: MenuId][] = [
+  ['projects', 'projects'], ['design', 'projects'], ['github', 'awards'], ['awards', 'awards'],
+  ['skills', 'skills'], ['path', 'path'], ['about', 'path'], ['contact', 'contact'],
+]
+
+/** Entrée du menu en cours : la dernière section qui a passé le haut de l'écran. Une étude de cas compte comme « Projets ». */
+function useCurrent(): MenuId | undefined {
+  const { pathname } = useLocation()
+  const [current, setCurrent] = useState<MenuId>()
+  useEffect(() => {
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const line = innerHeight * 0.4
+      const atEnd = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2
+      let found: MenuId | undefined = pathname.includes('/projects/') ? 'projects' : undefined
+      for (const [id, menu] of SECTIONS) {
+        const el = document.getElementById(id)
+        if (el && (atEnd || el.getBoundingClientRect().top <= line)) found = menu
+      }
+      setCurrent(found)
+    }
+    const ask = () => { frame ||= requestAnimationFrame(update) }
+    ask()
+    addEventListener('scroll', ask, { passive: true })
+    addEventListener('resize', ask)
+    return () => {
+      cancelAnimationFrame(frame)
+      removeEventListener('scroll', ask)
+      removeEventListener('resize', ask)
+    }
+  }, [pathname])
+  return current
+}
 
 function ThemeButton({ dark, onToggle, className, withText = false }: { dark: boolean; onToggle: () => void; className: string; withText?: boolean }) {
   const { t } = useLang()
@@ -24,6 +61,7 @@ export function Header() {
   const { t, to, lang, other } = useLang()
   const [open, setOpen] = useState(false)
   const button = useRef<HTMLButtonElement>(null)
+  const current = useCurrent()
   const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark')
   const toggleTheme = () => {
     const next = dark ? 'light' : 'dark'
@@ -57,8 +95,8 @@ export function Header() {
           className={`${open ? 'flex' : 'hidden'} absolute inset-x-0 top-full flex-col border-b border-trait bg-fond px-4 py-3 lg:static lg:flex lg:flex-row lg:gap-1 lg:border-0 lg:p-0`}
         >
           {LINKS.map((id) => (
-            <Link key={id} to={`${to('/')}#${id}`} onClick={() => setOpen(false)} className="flex min-h-12 items-center px-3 font-medium hover:text-accent hover:underline hover:underline-offset-8 lg:min-h-11">
-              {t(ui[id])}
+            <Link key={id} to={`${to('/')}#${id}`} onClick={() => setOpen(false)} aria-current={current === id ? 'true' : undefined} className="lien-menu flex min-h-12 items-center px-3 font-medium lg:min-h-11">
+              <span>{t(ui[id])}</span>
             </Link>
           ))}
           <ThemeButton dark={dark} onToggle={toggleTheme} withText className="flex min-h-12 items-center gap-3 px-3 text-left font-medium lg:hidden" />
