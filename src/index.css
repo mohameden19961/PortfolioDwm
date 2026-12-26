@@ -1,0 +1,70 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme inline {
+  --color-fond: var(--fond);
+  --color-brume: var(--brume);
+  --color-trait: var(--trait);
+  --color-texte: var(--texte);
+  --color-discret: var(--discret);
+  --color-accent: var(--accent);
+  --color-sur-accent: var(--sur-accent);
+  --color-or: var(--or);
+  --font-sans: "Schibsted Grotesk Variable", "Segoe UI", system-ui, sans-serif;
+}
+
+/* Blanc et bleu vif, comme une daraa, avec un fil d'or pour la broderie. */
+:root {
+  --fond: #ffffff; --brume: #eef5ff; --trait: #c9daf5;
+  --texte: #0a1b38; --discret: #475776;
+  --accent: #0b54e8; --sur-accent: #ffffff; --or: #b06f06;
+  --r1: #eaf2ff; --r2: #d5e5ff; --r3: #a9caff; --r4: #e3eeff; --r5: #6ea4ff;
+  --r6: #c3daff; --r7: #0b54e8; --r8: #8db8ff; --r9: #0a3fae; --r10: #dbe9ff;
+  --courbe: #0b54e8;
+  color-scheme: light;
+}
+[data-theme=dark] {
+  --fond: #0a1428; --brume: #101e3a; --trait: #2b3f66;
+  --texte: #eef4ff; --discret: #adbcd8;
+  --accent: #86b4ff; --sur-accent: #071126; --or: #f0b650;
+  --r1: #0f1f40; --r2: #142a56; --r3: #1c3c7d; --r4: #12244a; --r5: #2a5fc4;
+  --r6: #173268; --r7: #4f8df5; --r8: #1f4896; --r9: #a9caff; --r10: #0f2350;
+  --courbe: #86b4ff;
+  color-scheme: dark;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; background: var(--fond); }
+  body { font-family: var(--font-sans); color: var(--texte); background: var(--fond); overflow-x: clip; font-size: 1.0625rem; line-height: 1.6; }
+  h1, h2, h3 { text-wrap: balance; line-height: 1.08; letter-spacing: -0.025em; font-weight: 750; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--accent); color: var(--sur-accent); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  main:focus { outline: none; }
+}
+
+@layer components {
+  .page { width: 100%; max-width: 78rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2.5rem); }
+  .lien { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+  .lien:hover { text-decoration-thickness: 3px; }
+  .bouton {
+    display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3rem;
+    padding: .7rem 1.4rem; border-radius: 999px; font-weight: 650; line-height: 1.2; text-align: center;
+    border: 2px solid var(--accent); transition: background-color .18s, color .18s;
+  }
+  .bouton-plein { background: var(--accent); color: var(--sur-accent); }
+  .bouton-plein:hover { background: var(--texte); border-color: var(--texte); color: var(--fond); }
+  .bouton-vide { color: var(--accent); }
+  .bouton-vide:hover { background: var(--accent); color: var(--sur-accent); }
+}
+
+/* La carte s'ouvre une fois, du centre vers l'extérieur, puis reste calme. */
+@keyframes ouvrir { from { transform: scale(.55); opacity: 0; } }
+@keyframes poser { from { opacity: 0; transform: translateY(8px); } }
+.anneau { transform-origin: 500px 500px; animation: ouvrir .8s cubic-bezier(.2,.8,.2,1) backwards; }
+.etape { animation: poser .4s ease-out backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { animation: none !important; transition-duration: .01ms !important; }
+}

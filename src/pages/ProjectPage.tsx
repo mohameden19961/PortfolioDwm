@@ -1,0 +1,82 @@
+import { Link, useParams } from 'react-router'
+import { Contact } from '../components/Contact'
+import { ProjectLinks } from '../components/ProjectCard'
+import { Shot } from '../components/Shot'
+import { profile } from '../data/profile'
+import { projects } from '../data/projects'
+import { ui } from '../data/ui'
+import { useLang, type Text } from '../i18n'
+import { usePageMeta } from '../usePageMeta'
+import { NotFound } from './NotFound'
+
+export function ProjectPage() {
+  const { slug } = useParams()
+  const index = projects.findIndex((p) => p.slug === slug)
+  return index < 0 ? <NotFound /> : <CaseStudy index={index} />
+}
+
+function CaseStudy({ index }: { index: number }) {
+  const { t, to } = useLang()
+  const project = projects[index]
+  const next = projects[(index + 1) % projects.length]
+  usePageMeta(`${project.name}, ${profile.name}`, t(project.pitch))
+
+  const facts: [Text, string][] = [
+    [ui.myRole, t(project.role)],
+    [ui.context, t(project.context)],
+    [ui.when, t(project.when)],
+    [ui.tools, project.tools.join(', ')],
+  ]
+  const [cover, ...others] = project.shots
+  const h2 = 'text-[clamp(1.625rem,3vw,2.125rem)]'
+  const block = 'grid gap-x-12 gap-y-3 border-t border-trait py-9 lg:grid-cols-[18rem_minmax(0,1fr)]'
+
+  return (
+    <>
+      <article className="page pt-6 pb-20">
+        <Link to={`${to('/')}#projects`} className="inline-flex min-h-11 items-center text-accent lien"><span aria-hidden="true">←&nbsp;</span>{t(ui.allProjects)}</Link>
+        <h1 className="mt-4 text-[clamp(2.5rem,7vw,5rem)] leading-none font-extrabold tracking-[-0.035em]">{project.name}</h1>
+        <p className="mt-5 max-w-[48ch] text-[clamp(1.2rem,2.2vw,1.5rem)] leading-snug">{t(project.pitch)}</p>
+        <ProjectLinks project={project} className="mt-4" />
+
+        <dl className="mt-8 grid gap-x-10 gap-y-5 border-t-2 border-texte pt-6 sm:grid-cols-2 lg:grid-cols-4">
+          {facts.map(([label, value]) => (
+            <div key={label.en}><dt className="text-discret">{t(label)}</dt><dd className="mt-0.5 font-semibold">{value}</dd></div>
+          ))}
+        </dl>
+        {project.note && <p className="mt-6 max-w-[70ch] text-discret">{t(project.note)}</p>}
+
+        <div className="mt-10"><Shot shot={cover} sizes="(min-width: 1248px) 73rem, 100vw" eager /></div>
+
+        <div className="mt-14">
+          <section className={block}><h2 className={h2}>{t(ui.problem)}</h2><p className="max-w-[66ch] text-lg">{t(project.problem)}</p></section>
+          <section className={block}>
+            <h2 className={h2}>{t(ui.work)}</h2>
+            <ul className="grid max-w-[66ch] list-disc gap-3 pl-5 text-lg marker:text-or">{project.work.map((w) => <li key={w.en}>{t(w)}</li>)}</ul>
+          </section>
+          {others.length > 0 && (
+            <div className="flex flex-col items-start gap-6 border-t border-trait py-9 md:flex-row">
+              {others.map((s) => (
+                <div key={s.src} className={s.phone ? 'w-full max-w-[17rem] md:w-[23%] md:shrink-0' : 'w-full md:flex-1'}>
+                  <Shot shot={s} sizes={others.length > 1 ? '(min-width: 768px) 45rem, 100vw' : '(min-width: 1248px) 73rem, 100vw'} />
+                </div>
+              ))}
+            </div>
+          )}
+          <section className={block}><h2 className={h2}>{t(ui.hard)}</h2><p className="max-w-[66ch] text-lg">{t(project.hard)}</p></section>
+          <section className={block}><h2 className={h2}>{t(ui.result)}</h2><p className="max-w-[66ch] text-lg">{t(project.result)}</p></section>
+          <section className={block}><h2 className={h2}>{t(ui.limits)}</h2><p className="max-w-[66ch] text-lg">{t(project.limits)}</p></section>
+        </div>
+
+        <Link to={to(`/projects/${next.slug}`)} className="group mt-8 flex flex-wrap items-center justify-between gap-x-10 gap-y-2 rounded-lg bg-brume p-7 sm:p-10">
+          <span>
+            <span className="text-discret">{t(ui.next)}</span>
+            <span className="mt-1 block text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-bold tracking-tight group-hover:text-accent">{next.name}</span>
+          </span>
+          <span aria-hidden="true" className="text-4xl text-accent transition-transform group-hover:translate-x-1.5">→</span>
+        </Link>
+      </article>
+      <Contact />
+    </>
+  )
+}
