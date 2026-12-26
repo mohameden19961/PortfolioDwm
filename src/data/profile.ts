@@ -21,8 +21,8 @@ export const profile = {
     fr: 'Je cherche un stage de fin d’études, de février à juillet 2027',
   },
   groundNote: {
-    en: 'The ground is the Richat Structure, the “Eye of the Sahara”, in Mauritania. Choose a name or drag to turn it.',
-    fr: 'Le sol est la structure de Richat, « l’Œil du Sahara », en Mauritanie. Choisissez un nom ou faites glisser pour tourner.',
+    en: 'The ground is the Richat Structure, the “Eye of the Sahara”, in Mauritania. Choose a name or drag to take over.',
+    fr: 'Le sol est la structure de Richat, « l’Œil du Sahara », en Mauritanie. Choisissez un nom ou faites glisser pour prendre la main.',
   },
   about: [
     {

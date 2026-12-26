@@ -64,6 +64,12 @@
 .ecran img { border-radius: .7rem; }
 .ecran::after { content: ""; position: absolute; inset: 0; border-radius: .7rem; background: var(--brume); opacity: var(--loin, 0); }
 
+/* Plateau : le trait sous le nom se remplit, puis le projet suivant arrive. Sans rotation, il reste plein. */
+.temps { position: absolute; inset: auto 0 -3px; height: 3px; background: var(--or); transform-origin: left; }
+.temps[data-running] { animation: remplir var(--temps) linear both; }
+.temps[data-running=false] { animation-play-state: paused; }
+@keyframes remplir { from { transform: scaleX(0); } }
+
 /* Menu : un trait se dessine sous le mot au survol, et reste sous la section en cours de lecture. */
 .lien-menu span { position: relative; padding-block: .35rem; }
 .lien-menu span::after {

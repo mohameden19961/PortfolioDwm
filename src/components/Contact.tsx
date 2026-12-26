@@ -33,7 +33,7 @@ export function Contact() {
           <span role="status" className="sr-only">{state === 'copied' ? t(ui.copied) : state === 'failed' ? t(ui.copyFailed) : ''}</span>
         </div>
         <div className="mt-8 flex flex-wrap gap-x-8 gap-y-1">
-          <a href={profile.cv[lang]} download className={link}>{t(ui.downloadCv)}</a>
+          <ExternalLink href={profile.cv[lang]} className={link}>{t(ui.openCv)}</ExternalLink>
           <ExternalLink href={profile.linkedin} className={link}>LinkedIn</ExternalLink>
           <ExternalLink href={profile.github} className={link}>GitHub</ExternalLink>
         </div>

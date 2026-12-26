@@ -2,6 +2,8 @@
 export const ui = {
   skip: { en: 'Skip to content', fr: 'Aller au contenu' },
   menu: { en: 'Menu', fr: 'Menu' },
+  pauseTour: { en: 'Pause the rotation', fr: 'Arrêter la rotation' },
+  playTour: { en: 'Start the rotation', fr: 'Relancer la rotation' },
   preview: { en: 'Project preview', fr: 'Aperçu des projets' },
   close: { en: 'Close', fr: 'Fermer' },
   mainNav: { en: 'Main menu', fr: 'Menu principal' },
@@ -15,7 +17,7 @@ export const ui = {
   about: { en: 'About me', fr: 'À propos' },
   contact: { en: 'Contact', fr: 'Contact' },
   seeProjects: { en: 'View my projects', fr: 'Voir mes projets' },
-  downloadCv: { en: 'Download my CV (PDF)', fr: 'Télécharger mon CV (PDF)' },
+  openCv: { en: 'View my CV (PDF)', fr: 'Voir mon CV (PDF)' },
   projectsIntro: {
     en: 'Five projects, with what I did myself in each one.',
     fr: 'Cinq projets, avec ce que j’ai fait moi-même dans chacun.',

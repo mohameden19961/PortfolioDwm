@@ -44,7 +44,7 @@ function Hero() {
           </p>
           <div className="mt-6 flex flex-wrap gap-3 sm:mt-8">
             <a href="#projects" className="bouton bouton-plein">{t(ui.seeProjects)}</a>
-            <a href={profile.cv[lang]} download className="bouton bouton-vide">{t(ui.downloadCv)}</a>
+            <ExternalLink href={profile.cv[lang]} className="bouton bouton-vide">{t(ui.openCv)}</ExternalLink>
           </div>
           <a href="#github" className="mt-4 inline-flex min-h-11 items-center font-semibold text-accent lien">{t(ui.githubShort)}</a>
         </div>
