@@ -102,7 +102,7 @@ export const alsoLearned: Skill[] = [
   tool('Supabase'),
   { name: { en: 'CI/CD with GitHub Actions', fr: 'CI/CD avec GitHub Actions' }, icon: 'githubactions' },
   tool('C++', 'cplusplus'),
-  tool('WordPress'),
+  tool('PrestaShop'),
   { name: { en: 'Networks and security', fr: 'Réseaux et sécurité' }, icon: 'securite' },
   tool('Machine learning', 'apprentissage'),
   { name: { en: 'Agile project management', fr: 'Gestion de projet agile' }, icon: 'agile' },
