@@ -125,6 +125,6 @@ export const ui = {
     fr: 'L’adresse a peut-être changé. Vous pouvez revenir à l’accueil ou ouvrir un des projets.',
   },
   home: { en: 'Back to the home page', fr: 'Revenir à l’accueil' },
-  seeCode: { en: 'See the code of this site', fr: 'Voir le code de ce site' },
+  rights: { en: 'All rights reserved.', fr: 'Tous droits réservés.' },
   newTab: { en: '(new tab)', fr: '(nouvel onglet)' },
 }

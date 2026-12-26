@@ -6,7 +6,6 @@ export const profile = {
   email: 'abdymohameden439@gmail.com',
   linkedin: 'https://www.linkedin.com/in/abdy-mohameden-06953a329/',
   github: 'https://github.com/mohameden19961',
-  siteCode: 'https://github.com/mohameden19961/PortfolioDwm',
   cv: { en: '/cv/abdy-mohameden-cv-en.pdf', fr: '/cv/abdy-mohameden-cv-fr.pdf' },
   role: {
     en: 'Full-stack developer and UX/UI designer',

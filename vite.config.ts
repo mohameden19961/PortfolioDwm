@@ -22,7 +22,7 @@ const preview404: Plugin = {
 
 export default defineConfig(({ isPreview, isSsrBuild }) => ({
   appType: isPreview ? 'mpa' : 'spa',
-  define: { __SITE_URL__: JSON.stringify(siteUrl) },
+  define: { __SITE_URL__: JSON.stringify(siteUrl), __BUILD_YEAR__: new Date().getFullYear() },
   build: { copyPublicDir: !isSsrBuild },
   plugins: [
     react(),

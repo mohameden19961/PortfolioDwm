@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 import { profile } from '../data/profile'
 import { ui } from '../data/ui'
 import { useLang } from '../i18n'
@@ -57,13 +57,17 @@ export function Contact() {
   )
 }
 
+/** L'année en cours chez le visiteur. La page écrite d'avance porte celle de la construction : elle se corrige seule en janvier. */
+const thisYear = () => new Date().getFullYear()
+
 export function Footer() {
   const { t } = useLang()
+  const year = useSyncExternalStore(() => () => {}, thisYear, () => __BUILD_YEAR__)
   return (
     <footer className="bg-[#0a1b38] text-white [--accent:#fff]">
       <div className="page flex flex-wrap items-center justify-between gap-x-8 gap-y-1 py-6 text-base">
         <p className="text-balance">{profile.name}, {t(profile.signature)}</p>
-        <ExternalLink href={profile.siteCode} className="inline-flex min-h-11 items-center lien">{t(ui.seeCode)}</ExternalLink>
+        <p>{`© ${year}. ${t(ui.rights)}`}</p>
       </div>
     </footer>
   )
