@@ -10,6 +10,7 @@ export function VideoPlayer({ video, name, className = '' }: { video: Video; nam
     <video
       controls
       playsInline
+      lang={video.lang}
       preload="none"
       poster={video.poster}
       width={video.width}
@@ -26,7 +27,7 @@ export function VideoPlayer({ video, name, className = '' }: { video: Video; nam
 
 /** Bouton « Voir la vidéo » : elle s'ouvre par-dessus la page, sans quitter le site. */
 export function VideoButton({ project, className = '' }: { project: Project; className?: string }) {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const [open, setOpen] = useState(false)
   const { video, name } = project
   if (!video) return null
@@ -34,7 +35,7 @@ export function VideoButton({ project, className = '' }: { project: Project; cla
     <>
       <button type="button" aria-haspopup="dialog" onClick={() => setOpen(true)} className={className}>
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" className="size-5 shrink-0"><path d="M8 4.8v14.4a.8.8 0 0 0 1.2.7l11.5-7.2a.8.8 0 0 0 0-1.4L9.2 4.1a.8.8 0 0 0-1.2.7Z" /></svg>
-        <span>{t(ui.watchVideo)}<span className="sr-only">{t({ en: ': ', fr: ' : ' })}{name}</span> <span className="font-normal">({video.length})</span></span>
+        <span>{t(ui.watchVideo)}<span className="sr-only">{t({ en: ': ', fr: ' : ' })}{name}</span> <span className="font-normal">({video.minutes} min{video.lang !== lang && `, ${t(ui.videoIn[video.lang])}`})</span></span>
       </button>
       {open && <VideoDialog video={video} name={name} onClose={() => setOpen(false)} />}
     </>

@@ -49,7 +49,12 @@ function CaseStudy({ index }: { index: number }) {
 
         <div className="mt-10">
           {project.video
-            ? <VideoPlayer video={project.video} name={project.name} className="rounded-lg border border-trait" />
+            ? (
+              <figure>
+                <VideoPlayer video={project.video} name={project.name} className="rounded-lg border border-trait" />
+                <figcaption className="mt-3 text-discret">{t(project.video.about)}</figcaption>
+              </figure>
+            )
             : <Shot shot={cover} sizes="(min-width: 1248px) 73rem, 100vw" eager />}
         </div>
 

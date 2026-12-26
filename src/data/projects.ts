@@ -1,4 +1,8 @@
-import type { Text } from '../i18n'
+import type { Lang, Text } from '../i18n'
+import mauVideo from '../assets/videos/mauritanie-explorer.mp4'
+import mauPoster from '../assets/videos/mauritanie-explorer.webp'
+import graVideo from '../assets/videos/gravity-lab.mp4'
+import graPoster from '../assets/videos/gravity-lab.webp'
 import mau1 from '../assets/projects/mauritanie-1.webp'
 import mau1s from '../assets/projects/mauritanie-1-720.webp'
 import mau2 from '../assets/projects/mauritanie-2.webp'
@@ -26,8 +30,8 @@ import lit2s from '../assets/projects/litha-2-720.webp'
 
 export type Shot = { src: string; small?: string; smallWidth?: number; width: number; height: number; alt: Text; phone?: boolean }
 
-/** Vidéo lue dans le site. `length` : durée en minutes et secondes. */
-export type Video = { src: string; poster: string; width: number; height: number; length: string }
+/** Vidéo lue dans le site. `lang` : langue parlée, annoncée sur le bouton quand ce n'est pas celle de la page. */
+export type Video = { src: string; poster: string; width: number; height: number; minutes: number; lang: Lang; about: Text }
 
 export type Project = {
   slug: string
@@ -68,6 +72,10 @@ export const projects: Project[] = [
     when: { en: 'July to November 2026', fr: 'Juillet à novembre 2026' },
     tools: ['React', 'TypeScript', 'Three.js', 'Leaflet', 'Chart.js', 'Fabric.js', 'GSAP'],
     links: { site: 'https://mauritanie-pjas.vercel.app/', code: 'https://github.com/mohameden19961/mauritanie' },
+    video: {
+      src: mauVideo, poster: mauPoster, width: 1920, height: 1080, minutes: 6, lang: 'fr',
+      about: { en: 'The Figma prototype, screen by screen. In French, with French subtitles.', fr: 'Le prototype Figma, écran par écran. En français, avec sous-titres.' },
+    },
     shots: [
       wide(mau1, mau1s, { en: 'Home page: dunes, the title “Welcome to Mauritania” and a globe with the flag.', fr: 'Accueil : des dunes, le titre « Welcome to Mauritania » et un globe aux couleurs du drapeau.' }),
       phone(mau3, { en: 'The same home page on a phone, in Arabic, read from right to left.', fr: 'Le même accueil sur téléphone, en arabe, lu de droite à gauche.' }),
@@ -191,6 +199,10 @@ export const projects: Project[] = [
     when: { en: 'December 2026', fr: 'Décembre 2026' },
     tools: ['React', 'TypeScript', 'React Three Fiber', 'Rapier', 'Playwright'],
     links: { site: 'https://gravity-lab-swart.vercel.app', code: 'https://github.com/mohameden19961/Award-Worthy-3D-' },
+    video: {
+      src: graVideo, poster: graPoster, width: 1920, height: 1080, minutes: 6, lang: 'en',
+      about: { en: 'A six-minute tour of the laboratory. In English, with subtitles.', fr: 'La visite du laboratoire en six minutes. En anglais, avec sous-titres en anglais.' },
+    },
     shots: [
       wide(gra1, gra1s, { en: 'Home page: a large glass sphere surrounded by smaller ones, with the title “The universe is your playground”.', fr: 'Accueil : une grande sphère de verre entourée de petites, avec le titre « The universe is your playground ».' }),
       wide(gra3, gra3s, { en: 'Orbit laboratory: planets turn around a star, with controls for speed and gravity.', fr: 'Laboratoire des orbites : des planètes tournent autour d’une étoile, avec des réglages de vitesse et de gravité.' }),

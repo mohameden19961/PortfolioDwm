@@ -21,6 +21,10 @@ export const ui = {
     fr: 'Cinq projets, avec ce que j’ai fait moi-même dans chacun.',
   },
   watchVideo: { en: 'Watch the video', fr: 'Voir la vidéo' },
+  videoIn: {
+    en: { en: 'in English', fr: 'en anglais' },
+    fr: { en: 'in French', fr: 'en français' },
+  },
   videoOf: { en: 'Video of', fr: 'Vidéo de' },
   readCase: { en: 'Read the case study', fr: 'Lire l’étude de cas' },
   openSite: { en: 'Open the site', fr: 'Ouvrir le site' },

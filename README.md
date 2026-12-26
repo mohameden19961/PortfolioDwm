@@ -23,12 +23,20 @@ Tous les textes sont dans `src/data/`, en deux langues (`en` et `fr`).
 | Fichier | Contenu |
 | --- | --- |
 | `profile.ts` | Nom, métier, disponibilité, liens, texte « À propos » |
-| `projects.ts` | Projets, études de cas, images |
+| `projects.ts` | Projets, études de cas, images, vidéos |
 | `design.ts` | Planches de la charte graphique (section Design) |
 | `journey.ts` | Classement GitHub, prix, compétences, certifications, étapes du parcours (année et mois de la grande horloge) |
 | `ui.ts` | Menu, boutons, titres des sections |
 
 Les couleurs sont au début de `src/index.css`.
+
+### Ajouter une vidéo
+
+Le fichier va dans `src/assets/videos/` avec une image d'attente, puis on remplit `video` du projet dans `projects.ts`. GitHub refuse les fichiers de plus de 100 Mo : cette commande réduit la vidéo et la rend lisible sur les téléphones.
+
+```bash
+ffmpeg -i original.mp4 -c:v libx264 -preset slow -crf 30 -maxrate 1800k -bufsize 3600k -refs 4 -level:v 4.0 -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart src/assets/videos/mon-projet.mp4
+```
 
 ## Modifier le CV
 
