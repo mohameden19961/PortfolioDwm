@@ -1,0 +1,31 @@
+/** Les outils des projets, et le nom de leur dessin dans `src/assets/skills.svg`. Un outil sans dessin n'est pas accepté. */
+export const toolIcons = {
+  'AI SDK': 'vercel',
+  'Chart.js': 'chartjs',
+  CSS: 'css3',
+  CustomTkinter: 'fenetre',
+  Express: 'express',
+  'Fabric.js': 'fabric',
+  'Framer Motion': 'framer',
+  GSAP: 'gsap',
+  HTML: 'html5',
+  JavaScript: 'javascript',
+  Leaflet: 'leaflet',
+  MySQL: 'mysql',
+  'Next.js': 'nextjs',
+  'Node.js': 'nodejs',
+  Nodemailer: 'courriel',
+  Playwright: 'playwright',
+  Python: 'python',
+  Rapier: 'physique',
+  React: 'react',
+  'React Three Fiber': 'cube',
+  'Tailwind CSS': 'tailwindcss',
+  'Three.js': 'threejs',
+  TypeScript: 'typescript',
+  Vitest: 'vitest',
+  Vue: 'vue',
+  'Web Components': 'webcomponents',
+} as const
+
+export type Tool = keyof typeof toolIcons

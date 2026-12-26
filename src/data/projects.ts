@@ -1,5 +1,6 @@
 import type { SceneName } from '../components/Scene'
 import type { Lang, Text } from '../i18n'
+import type { Tool } from './tools'
 import mauVideo from '../assets/videos/mauritanie-explorer.mp4'
 import mauPoster from '../assets/videos/mauritanie-explorer.webp'
 import graVideo from '../assets/videos/gravity-lab.mp4'
@@ -51,7 +52,7 @@ export type Project = {
   role: Text
   context: Text
   when: Text
-  tools: string[]
+  tools: Tool[]
   links: { site?: string; code?: string; npm?: string }
   shots: Shot[]
   /** Une vidéo prend la place de la première capture en haut de l'étude de cas : la montrer quand même avec les autres. */

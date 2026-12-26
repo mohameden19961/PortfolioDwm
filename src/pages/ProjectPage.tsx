@@ -4,9 +4,11 @@ import { Contact } from '../components/Contact'
 import { ProjectLinks } from '../components/ProjectCard'
 import { Scene } from '../components/Scene'
 import { Shot } from '../components/Shot'
+import { SkillList } from '../components/SkillList'
 import { StyleGuide } from '../components/StyleGuide'
 import { VideoPlayer } from '../components/Video'
 import { projects } from '../data/projects'
+import { toolIcons } from '../data/tools'
 import { ui } from '../data/ui'
 import { useLang, type Text } from '../i18n'
 import { NotFound } from './NotFound'
@@ -26,7 +28,6 @@ function CaseStudy({ index }: { index: number }) {
     [ui.myRole, t(project.role)],
     [ui.context, t(project.context)],
     [ui.when, t(project.when)],
-    [ui.tools, project.tools.join(', ')],
   ]
   const [cover, ...rest] = project.shots
   const others = project.keepCover ? project.shots : rest
@@ -49,10 +50,14 @@ function CaseStudy({ index }: { index: number }) {
         </div>
 
         <div className="page">
-        <dl className="mt-8 grid gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="mt-8 grid gap-x-10 gap-y-5 sm:grid-cols-3">
           {facts.map(([label, value]) => (
             <div key={label.en}><dt className="text-discret">{t(label)}</dt><dd className="mt-0.5 font-semibold">{value}</dd></div>
           ))}
+          <div className="sm:col-span-3">
+            <dt className="text-discret">{t(ui.tools)}</dt>
+            <dd className="mt-1.5"><SkillList columns list={project.tools.map((name) => ({ name: { en: name, fr: name }, icon: toolIcons[name] }))} /></dd>
+          </div>
         </dl>
         {project.note && <p className="mt-6 max-w-[70ch] text-discret">{t(project.note)}</p>}
 
