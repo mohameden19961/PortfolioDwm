@@ -12,6 +12,11 @@ export const profile = {
     en: 'Full-stack developer and UX/UI designer',
     fr: 'Développeur full stack et designer UX/UI',
   },
+  /** En bas de chaque page, après le nom : le métier et la ville. */
+  signature: {
+    en: 'full-stack developer and UX/UI designer in Nouakchott, Mauritania.',
+    fr: 'développeur full stack et designer UX/UI à Nouakchott, en Mauritanie.',
+  },
   /** Ce que Google affiche pour la page d'accueil : environ 60 signes pour le titre, 160 pour la description. */
   search: {
     title: {

@@ -125,7 +125,6 @@ export const ui = {
     fr: 'L’adresse a peut-être changé. Vous pouvez revenir à l’accueil ou ouvrir un des projets.',
   },
   home: { en: 'Back to the home page', fr: 'Revenir à l’accueil' },
-  builtWith: { en: 'Built with React, Vite and Tailwind CSS.', fr: 'Construit avec React, Vite et Tailwind CSS.' },
   seeCode: { en: 'See the code of this site', fr: 'Voir le code de ce site' },
   newTab: { en: '(new tab)', fr: '(nouvel onglet)' },
 }

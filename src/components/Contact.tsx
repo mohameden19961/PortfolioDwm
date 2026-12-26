@@ -62,7 +62,7 @@ export function Footer() {
   return (
     <footer className="bg-[#0a1b38] text-white [--accent:#fff]">
       <div className="page flex flex-wrap items-center justify-between gap-x-8 gap-y-1 py-6 text-base">
-        <p>{profile.name}. {t(ui.builtWith)}</p>
+        <p className="text-balance">{profile.name}, {t(profile.signature)}</p>
         <ExternalLink href={profile.siteCode} className="inline-flex min-h-11 items-center lien">{t(ui.seeCode)}</ExternalLink>
       </div>
     </footer>
