@@ -5,13 +5,13 @@ import { ui } from '../data/ui'
 import { useLang } from '../i18n'
 import { Dialog } from './Dialog'
 import { ExternalLink } from './ExternalLink'
+import { calm, timeIsUp } from '../motion'
 
 const COUNT = certificates.length
 /** Rythme, en millisecondes. */
 const TURN = 900
 const STAY = 3500 // temps passé sur chaque feuille, rotation comprise
 const STAY_CHOSEN = 8000 // temps laissé à une feuille choisie à la main
-const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 const mod = (n: number) => ((n % COUNT) + COUNT) % COUNT
 
 /**
@@ -48,7 +48,7 @@ function Row({ certificate: c, rank, active, bar, onOpen, onPoint }: { certifica
       style={{ '--rang': rank } as CSSProperties}
       className="certificat relative border-t border-trait py-3 max-lg:order-(--rang)"
     >
-      {active && <span key={bar.turn} data-running={bar.running} onAnimationEnd={bar.onEnd} className="temps temps-haut" style={{ '--temps': `${bar.stay}ms` } as CSSProperties} />}
+      {active && <span key={bar.turn} data-running={bar.running} onAnimationEnd={(e) => { if (timeIsUp(e, bar.stay)) bar.onEnd() }} className="temps temps-haut" style={{ '--temps': `${bar.stay}ms` } as CSSProperties} />}
       <button type="button" aria-haspopup="dialog" onClick={onOpen} className="group flex min-h-11 w-full items-center gap-3 text-left text-lg leading-snug font-semibold">
         <span className="text-accent lien group-hover:decoration-[3px]">{t(c.title)}</span>
       </button>

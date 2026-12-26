@@ -5,6 +5,7 @@ import { projects } from '../data/projects'
 import { ui } from '../data/ui'
 import { useLang } from '../i18n'
 import { Richat } from './Richat'
+import { calm, timeIsUp } from '../motion'
 
 const STEP = 360 / projects.length
 /** Rythme du plateau, en millisecondes. */
@@ -12,7 +13,6 @@ const TURN = 800 // durée d'une rotation
 const STAY = 3000 // temps passé sur chaque projet, rotation comprise
 const STAY_CHOSEN = 8000 // temps laissé à un projet choisi à la main
 const rad = (deg: number) => (deg * Math.PI) / 180
-const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /** Place d'un écran sur l'ellipse, selon son angle : 0 devant, 180 au fond. */
 function pose(deg: number) {
@@ -208,7 +208,7 @@ export function ProjectStage() {
                   <span
                     key={turn}
                     data-running={auto ? running : undefined}
-                    onAnimationEnd={() => show((active + 1) % projects.length, STAY)}
+                    onAnimationEnd={(e) => { if (timeIsUp(e, stay)) show((active + 1) % projects.length, STAY) }}
                     className="temps"
                     style={{ '--temps': `${stay}ms` } as CSSProperties}
                   />
