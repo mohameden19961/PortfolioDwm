@@ -66,7 +66,7 @@ function ThemeButton({ dark, onToggle, className, withText = false }: { dark: bo
 }
 
 export function Header() {
-  const { t, to, lang, other } = useLang()
+  const { t, to, lang, path, other } = useLang()
   const [open, setOpen] = useState(false)
   const button = useRef<HTMLButtonElement>(null)
   const current = useCurrent()
@@ -94,7 +94,8 @@ export function Header() {
       <div className="page flex min-h-16 items-center gap-2">
         <Link to={to('/')} onClick={() => setOpen(false)} className="mr-auto flex min-h-11 items-center gap-2.5 text-[1.0625rem] font-bold tracking-tight whitespace-nowrap">
           <Logo className="size-7 shrink-0" />
-          {profile.name}
+          {/* Sur téléphone, le nom est déjà écrit en grand juste dessous : il revient dès qu'on descend. */}
+          <span className={`transition-opacity max-[359px]:sr-only ${path === '/' && !current ? 'max-sm:opacity-0' : ''}`}>{profile.name}</span>
         </Link>
         <nav
           id="menu"

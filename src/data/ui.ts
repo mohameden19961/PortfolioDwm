@@ -16,6 +16,7 @@ export const ui = {
   contact: { en: 'Contact', fr: 'Contact' },
   seeProjects: { en: 'View my projects', fr: 'Voir mes projets' },
   openCv: { en: 'View my CV (PDF)', fr: 'Voir mon CV (PDF)' },
+  myCv: { en: 'My CV (PDF)', fr: 'Mon CV (PDF)' },
   projectsIntro: {
     en: 'Five projects, with what I did myself in each one.',
     fr: 'Cinq projets, avec ce que j’ai fait moi-même dans chacun.',
@@ -27,6 +28,7 @@ export const ui = {
   },
   videoOf: { en: 'Video of', fr: 'Vidéo de' },
   readCase: { en: 'Read the case study', fr: 'Lire l’étude de cas' },
+  caseStudy: { en: 'Case study', fr: 'Étude de cas' },
   openSite: { en: 'Open the site', fr: 'Ouvrir le site' },
   code: { en: 'Code', fr: 'Code' },
   npm: { en: 'npm package', fr: 'Paquet npm' },

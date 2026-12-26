@@ -16,7 +16,7 @@ export function useLang() {
   const t = (text: Text) => text[lang]
   const to = (p: string) => withLang(p, lang)
   const other = withLang(path, lang === 'fr' ? 'en' : 'fr')
-  return { lang, t, to, other }
+  return { lang, path, t, to, other }
 }
 
 /** Nombre écrit dans la langue de la page. En français, l'espace fine se voit mal : on prend une espace normale insécable. */

@@ -144,7 +144,7 @@ export function ProjectStage() {
 
   const project = projects[active]
   return (
-    <section aria-label={t(ui.preview)}>
+    <section aria-label={t(ui.preview)} className="min-w-0 max-sm:order-1">
       <div
         ref={stage}
         aria-hidden="true"
@@ -154,7 +154,7 @@ export function ProjectStage() {
         onPointerMove={move}
         onPointerUp={up}
         onPointerCancel={cancel}
-        className="relative mx-auto aspect-[100/68] cursor-grab max-lg:max-w-[36rem] touch-pan-y select-none active:cursor-grabbing"
+        className="relative mx-auto aspect-[100/68] cursor-grab touch-pan-y max-lg:max-w-[36rem] max-sm:left-1/2 max-sm:aspect-[100/62] max-sm:w-[116vw] max-sm:max-w-none max-sm:-translate-x-1/2 select-none active:cursor-grabbing"
       >
         <div className="absolute top-[55%] left-1/2 aspect-square w-[116%] -translate-x-1/2 -translate-y-1/2 scale-y-[.48]">
           <div ref={ground} className="size-full"><Richat className="size-full" /></div>
@@ -191,18 +191,19 @@ export function ProjectStage() {
         {...hover}
         onFocus={(e: FocusEvent) => setFocused(e.target.matches(':focus-visible'))}
         onBlur={() => setFocused(false)}
-        className="relative z-10 mt-6"
+        className="relative z-10 max-sm:-mt-6 sm:mt-6"
       >
-        <ul className="flex flex-wrap gap-x-5 max-md:max-w-[27rem] lg:max-xl:max-w-[27rem] xl:-mr-8 xl:flex-nowrap xl:justify-between xl:gap-x-3">
+        {/* Sur téléphone, cinq traits à la place des noms : le nom du projet affiché est écrit dessous. */}
+        <ul className="flex gap-x-1.5 sm:flex-wrap sm:gap-x-5 max-md:max-w-[27rem] max-sm:max-w-none lg:max-xl:max-w-[27rem] xl:-mr-8 xl:flex-nowrap xl:justify-between xl:gap-x-3">
           {projects.map((p, i) => (
-            <li key={p.slug}>
+            <li key={p.slug} className="max-sm:flex-1">
               <button
                 type="button"
                 aria-pressed={i === active}
                 onClick={() => show(i)}
-                className={`relative min-h-11 border-b-[3px] text-base font-semibold whitespace-nowrap xl:text-[.9375rem] ${i === active ? 'border-trait text-texte' : 'border-transparent text-discret hover:border-trait hover:text-texte'}`}
+                className={`relative min-h-11 border-b-[3px] text-base font-semibold whitespace-nowrap max-sm:w-full xl:text-[.9375rem] ${i === active ? 'border-trait text-texte' : 'border-transparent text-discret hover:border-trait hover:text-texte max-sm:border-colonne'}`}
               >
-                {p.name}
+                <span className="max-sm:sr-only">{p.name}</span>
                 {i === active && (
                   <span
                     key={turn}
@@ -216,18 +217,19 @@ export function ProjectStage() {
             </li>
           ))}
         </ul>
-        <div aria-live={running ? 'off' : 'polite'} className="mt-3">
-          <div className="grid max-w-[52ch] text-lg leading-snug">
+        <div aria-live={running ? 'off' : 'polite'} className="mt-3 max-sm:mt-1 max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-x-2">
+          <p className="font-bold tracking-tight whitespace-nowrap max-[359px]:text-base sm:hidden">{project.name}</p>
+          <div className="grid max-w-[52ch] text-lg leading-snug max-sm:hidden">
             <p className="[grid-area:1/1]">{t(project.pitch)}</p>
             {/* Les autres textes, invisibles, gardent la hauteur du plus long : la page ne bouge pas quand le projet change. */}
             {projects.map((p) => <p key={p.slug} aria-hidden="true" className="invisible [grid-area:1/1]">{t(p.pitch)}</p>)}
           </div>
-          <Link to={to(`/projects/${project.slug}`)} className="inline-flex min-h-11 items-center font-semibold text-accent lien">
-            {t(ui.readCase)}<span className="sr-only">{t({ en: ': ', fr: ' : ' })}{project.name}</span>
+          <Link to={to(`/projects/${project.slug}`)} className="inline-flex min-h-11 items-center font-semibold whitespace-nowrap text-accent max-[359px]:text-base lien">
+            <span className="sm:hidden">{t(ui.caseStudy)}</span><span className="max-sm:hidden">{t(ui.readCase)}</span><span className="sr-only">{t({ en: ': ', fr: ' : ' })}{project.name}</span>
           </Link>
         </div>
       </div>
-      <p className="mt-1 max-w-[56ch] text-[.9375rem] leading-snug text-discret">{t(profile.groundNote)}</p>
+      <p className="mt-1 max-w-[56ch] text-[.9375rem] max-sm:hidden leading-snug text-discret">{t(profile.groundNote)}</p>
     </section>
   )
 }

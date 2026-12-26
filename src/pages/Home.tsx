@@ -32,20 +32,25 @@ function Hero() {
   const { t, lang } = useLang()
   return (
     <section aria-labelledby="name" className="overflow-clip border-b border-trait">
-      <div className="page grid items-center gap-x-10 gap-y-10 pt-7 pb-14 sm:pt-12 lg:grid-cols-[minmax(0,.94fr)_minmax(0,1.06fr)] lg:py-14">
-        <div className="relative z-10">
-          <h1 id="name" className="text-[clamp(2.75rem,7.2vw,5.4rem)] leading-[.95] font-extrabold tracking-[-0.04em]">{profile.name}</h1>
-          <p className="mt-4 text-[clamp(1.25rem,2.4vw,1.75rem)] leading-tight font-semibold text-accent sm:mt-5">{t(profile.role)}</p>
-          <p className="mt-4 max-w-[46ch] sm:text-lg">{t(profile.intro)}</p>
-          <p className="mt-4 flex max-w-[46ch] items-start gap-3 font-semibold sm:mt-5">
-            <Mark className="mt-1 size-5 shrink-0" color="var(--or)" />
-            {t(profile.availability)}
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3 sm:mt-8">
-            <a href="#projects" className="bouton bouton-plein">{t(ui.seeProjects)}</a>
-            <ExternalLink href={profile.cv[lang]} className="bouton bouton-vide">{t(ui.openCv)}</ExternalLink>
+      {/* Sur téléphone : le nom, puis le plateau, puis les boutons et le texte. Au-delà, deux colonnes. */}
+      <div className="page grid items-center gap-x-10 pt-6 pb-10 max-sm:flex max-sm:flex-col max-sm:items-stretch sm:gap-y-10 sm:pt-12 sm:pb-14 lg:grid-cols-[minmax(0,.94fr)_minmax(0,1.06fr)] lg:py-14">
+        <div className="relative z-10 max-sm:contents">
+          <div className="max-sm:relative max-sm:z-10">
+            <h1 id="name" className="text-[10.6vw] leading-[.95] font-extrabold tracking-[-0.04em] whitespace-nowrap sm:text-[clamp(2.75rem,7.2vw,5.4rem)] sm:whitespace-normal">{profile.name}</h1>
+            <p className="mt-2.5 text-[4.6vw] leading-tight font-semibold text-accent sm:mt-5 sm:text-[clamp(1.25rem,2.4vw,1.75rem)]">{t(profile.role)}</p>
           </div>
-          <a href="#github" className="mt-4 inline-flex min-h-11 items-center font-semibold text-accent lien">{t(ui.githubShort)}</a>
+          <div className="max-sm:order-2 max-sm:flex max-sm:flex-col max-sm:gap-4">
+            <p className="max-w-[46ch] max-sm:order-2 sm:mt-4 sm:text-lg">{t(profile.intro)}</p>
+            <p className="flex max-w-[46ch] items-start gap-3 font-semibold max-sm:order-1 sm:mt-5">
+              <Mark className="mt-1 size-5 shrink-0" color="var(--or)" />
+              {t(profile.availability)}
+            </p>
+            <div className="mt-4 flex gap-3 sm:mt-8 sm:flex-wrap">
+              <a href="#projects" className="bouton bouton-plein max-sm:flex-1 max-sm:px-1 max-sm:text-[min(1.0625rem,4.35vw)] max-sm:whitespace-nowrap">{t(ui.seeProjects)}</a>
+              <ExternalLink href={profile.cv[lang]} className="bouton bouton-vide max-sm:flex-1 max-sm:px-1 max-sm:text-[min(1.0625rem,4.35vw)] max-sm:whitespace-nowrap"><span className="sm:hidden">{t(ui.myCv)}</span><span className="max-sm:hidden">{t(ui.openCv)}</span></ExternalLink>
+            </div>
+            <a href="#github" className="inline-flex min-h-11 items-center font-semibold text-accent max-sm:order-3 max-sm:text-balance sm:mt-4 lien">{t(ui.githubShort)}</a>
+          </div>
         </div>
         <ProjectStage />
       </div>
