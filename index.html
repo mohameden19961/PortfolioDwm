@@ -23,6 +23,38 @@
         if (location.pathname === '/fr' || location.pathname.startsWith('/fr/')) document.documentElement.lang = 'fr'
       } catch (e) {}
     </script>
+    <script>
+      // Juste après une mise en ligne, une ancienne page peut demander des fichiers qui n'existent plus.
+      // Au lieu de rester vide, elle se recharge : 4 fois au plus, après 1, 2, 4 puis 8 secondes.
+      (function () {
+        var MAX = 4, KEY = 'reloads', failed = false
+        addEventListener('error', function (e) {
+          var el = e.target, url = el.src || el.href || ''
+          if (failed || !/^(SCRIPT|LINK)$/.test(el.tagName) || url.indexOf(location.origin + '/assets/') !== 0) return
+          failed = true
+          var tries = MAX // sans mémoire de session, on ne recharge pas : ce serait sans fin
+          try {
+            var before = Number(sessionStorage.getItem(KEY)) || 0
+            sessionStorage.setItem(KEY, before + 1)
+            tries = before
+          } catch (x) {}
+          if (tries < MAX) setTimeout(function () { location.reload() }, 1000 * Math.pow(2, tries))
+          else addEventListener('load', giveUp)
+        }, true)
+        addEventListener('load', function () { if (!failed) forget() })
+        function forget() { try { sessionStorage.removeItem(KEY) } catch (x) {} }
+        function giveUp() {
+          forget()
+          var root = document.getElementById('root'), fr = document.documentElement.lang === 'fr'
+          if (root.childNodes.length) return
+          root.innerHTML = '<div role="alert" style="max-width:32rem;margin:20vh auto;padding:0 1.5rem;font:1.125rem/1.6 system-ui,sans-serif"><p></p><button type="button" style="min-height:48px;padding:0 1.5rem;font:inherit"></button></div>'
+          root.querySelector('p').textContent = fr ? 'La page ne s’est pas chargée. Réessayez dans quelques secondes.' : 'The page did not load. Try again in a few seconds.'
+          var button = root.querySelector('button')
+          button.textContent = fr ? 'Recharger la page' : 'Reload the page'
+          button.onclick = function () { location.reload() }
+        }
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
