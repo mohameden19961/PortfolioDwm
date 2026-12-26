@@ -260,7 +260,7 @@ export const projects: Project[] = [
     role: { en: 'Development', fr: 'Développement' },
     context: { en: 'Nuit de l’Info 2026, challenge by Litha Espresso', fr: 'Nuit de l’Info 2026, défi de Litha Espresso' },
     when: { en: '3 December 2026', fr: '3 décembre 2026' },
-    tools: ['TypeScript', 'Web Components', 'React', 'Vue', 'Vitest'],
+    tools: ['TypeScript', 'Web Components', 'React', 'Vue', 'Vitest', 'npm'],
     links: {
       site: 'https://litha-coffee-loader.vercel.app',
       code: 'https://github.com/mohameden19961/litha-espresso-loader',

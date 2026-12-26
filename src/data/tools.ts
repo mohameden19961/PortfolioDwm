@@ -15,6 +15,7 @@ export const toolIcons = {
   'Next.js': 'nextjs',
   'Node.js': 'nodejs',
   Nodemailer: 'courriel',
+  npm: 'npm',
   Playwright: 'playwright',
   Python: 'python',
   Rapier: 'physique',
