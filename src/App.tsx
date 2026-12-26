@@ -20,7 +20,9 @@ function useArrival(main: React.RefObject<HTMLElement | null>) {
     const target = hash && document.getElementById(hash.slice(1))
     // Résultat de recherche : l'élément exact arrive au milieu de l'écran, se colore un instant et reçoit le focus.
     const found = target && state?.found && how !== 'POP' && target.tagName !== 'SECTION'
-    if (target) target.scrollIntoView({ behavior: moved && !samePage ? 'instant' : undefined, block: found && target.offsetHeight < innerHeight * 0.6 ? 'center' : 'start' })
+    // Sous 1024 px, une étape du parcours se range juste sous l'horloge, qui montre alors sa date.
+    const underClock = target && target.matches('.etape-parcours') && !matchMedia('(min-width: 64rem)').matches
+    if (target) target.scrollIntoView({ behavior: moved && !samePage ? 'instant' : undefined, block: found && !underClock && target.offsetHeight < innerHeight * 0.6 ? 'center' : 'start' })
     else if (moved && !samePage) scrollTo({ top: 0, behavior: 'instant' })
     // Clic sur le nom depuis l'accueil : remonte en haut. « Retour » (POP) garde la place mémorisée par le navigateur.
     else if (!moved && !hash && how !== 'POP') scrollTo({ top: 0 })
