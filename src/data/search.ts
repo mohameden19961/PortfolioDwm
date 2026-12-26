@@ -1,5 +1,5 @@
 import type { Lang, Text } from '../i18n'
-import { alsoLearned, awards, certificates, github, skills, steps } from './journey'
+import { alsoLearned, awards, certificates, github, skillNames, skills, steps } from './journey'
 import { profile } from './profile'
 import { earlier, projects } from './projects'
 import { ui } from './ui'
@@ -36,10 +36,10 @@ const entries: Entry[] = [
     more: [same(p.tools.join(', ')), p.role, p.context, p.when, p.problem, ...p.work, p.hard, p.result, p.limits, ...(p.note ? [p.note] : [])],
   })),
   ...skills.flatMap((g) => g.rows.map((row): Entry => ({
-    kind: ui.kinds.skill, title: row.skills, href: same(`/#${anchor('skill', row.skills.en)}`), words: `${g.name.en} ${g.name.fr}`,
+    kind: ui.kinds.skill, title: skillNames(row.skills), href: same(`/#${anchor('skill', skillNames(row.skills).en)}`), words: `${g.name.en} ${g.name.fr}`,
     detail: { en: row.proofs.map((p) => p.label.en).join(', '), fr: row.proofs.map((p) => p.label.fr).join(', ') },
   }))),
-  { kind: ui.kinds.skill, title: ui.alsoLearned, detail: alsoLearned, href: same(`/#${anchor('skill', ui.alsoLearned.en)}`) },
+  { kind: ui.kinds.skill, title: ui.alsoLearned, detail: skillNames(alsoLearned), href: same(`/#${anchor('skill', ui.alsoLearned.en)}`) },
   { kind: ui.kinds.skill, title: ui.certificates, detail: certificates, href: same(`/#${anchor('skill', ui.certificates.en)}`), words: 'certifications diplomas diplômes' },
   { kind: ui.kinds.skill, title: ui.design, detail: ui.designIntro, href: same('/projects/mauritanie-explorer#design'), words: 'design system style guide charte graphique maquettes mockups couleurs colours colors' },
   ...awards.map((a): Entry => ({

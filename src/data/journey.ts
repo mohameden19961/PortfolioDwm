@@ -47,14 +47,21 @@ export const github = {
 
 /** `anchor` : l'endroit exact de l'étude de cas qui prouve la compétence. */
 type Proof = { label: Text; slug?: string; anchor?: string }
-type SkillGroup = { name: Text; rows: { skills: Text; proofs: Proof[] }[] }
+/** `icon` : le nom du dessin dans `src/assets/skills.svg`. */
+export type Skill = { name: Text; icon: string }
+type SkillGroup = { name: Text; rows: { skills: Skill[]; proofs: Proof[] }[] }
 
 const same = (s: string): Text => ({ en: s, fr: s })
+const tool = (name: string, icon = name.toLowerCase()): Skill => ({ name: same(name), icon })
+/** Les noms à la suite, séparés par des virgules : pour la recherche et les adresses. */
+export const skillNames = (list: Skill[]): Text => ({ en: list.map((s) => s.name.en).join(', '), fr: list.map((s) => s.name.fr).join(', ') })
+
 const mauritanie: Proof = { label: same('Mauritanie Explorer'), slug: 'mauritanie-explorer' }
 const pharmacie: Proof = { label: same('Pharmacie'), slug: 'pharmacie' }
 const humanity: Proof = { label: same('Humanity 2046'), slug: 'humanity-2046' }
 const gravity: Proof = { label: same('Gravity Lab'), slug: 'gravity-lab' }
 const litha: Proof = { label: same('Litha Coffee Loader'), slug: 'litha-coffee-loader' }
+const cinescope: Proof = { label: same('CinéScope'), slug: 'cinescope' }
 const internship: Proof = {
   label: { en: 'Internship at the State Digital Agency', fr: 'Stage à l’Agence Numérique de l’État' },
 }
@@ -63,34 +70,43 @@ export const skills: SkillGroup[] = [
   {
     name: { en: 'Interface', fr: 'Interface' },
     rows: [
-      { skills: same('React, TypeScript'), proofs: [mauritanie, humanity] },
-      { skills: same('Next.js, Tailwind CSS'), proofs: [humanity] },
-      { skills: { en: 'Components for npm', fr: 'Composants pour npm' }, proofs: [litha] },
+      { skills: [tool('React'), tool('TypeScript')], proofs: [mauritanie, humanity] },
+      { skills: [tool('Next.js', 'nextjs'), tool('Tailwind CSS', 'tailwindcss')], proofs: [humanity] },
+      { skills: [{ name: { en: 'Components for npm', fr: 'Composants pour npm' }, icon: 'npm' }], proofs: [litha] },
     ],
   },
   {
     name: { en: 'Server and data', fr: 'Serveur et données' },
     rows: [
-      { skills: same('Java, Spring Boot, PostgreSQL, Docker'), proofs: [internship] },
-      { skills: same('Python, MySQL'), proofs: [pharmacie] },
-      { skills: same('Node.js, Express'), proofs: [{ label: same('CinéScope'), slug: 'cinescope' }, { label: { en: 'Exam monitoring, group project', fr: 'Surveillance d’examens, projet de groupe' } }] },
-      { skills: same('PHP, MySQL'), proofs: [{ label: { en: 'Patient records, group project', fr: 'Dossiers patients, projet de groupe' } }] },
+      { skills: [tool('Java'), tool('Spring Boot', 'spring'), tool('Docker'), tool('PostgreSQL')], proofs: [internship] },
+      { skills: [tool('Python'), tool('MySQL')], proofs: [pharmacie] },
+      { skills: [tool('Node.js', 'nodejs'), tool('Express')], proofs: [cinescope, { label: { en: 'Exam monitoring, group project', fr: 'Surveillance d’examens, projet de groupe' } }] },
+      { skills: [tool('PHP'), tool('MySQL')], proofs: [{ label: { en: 'Patient records, group project', fr: 'Dossiers patients, projet de groupe' } }] },
     ],
   },
   {
     name: { en: 'Design', fr: 'Design' },
     rows: [
-      { skills: { en: 'UX research: personas, user journeys', fr: 'Recherche UX : personas, parcours' }, proofs: [humanity] },
-      { skills: { en: 'Figma, visual identity, design system', fr: 'Figma, charte graphique, design system' }, proofs: [{ ...mauritanie, anchor: '#design' }, humanity] },
-      { skills: { en: 'Accessibility (WCAG)', fr: 'Accessibilité (WCAG)' }, proofs: [humanity, gravity] },
+      { skills: [{ name: { en: 'UX research: personas, user journeys', fr: 'Recherche UX : personas, parcours' }, icon: 'parcours' }], proofs: [humanity] },
+      {
+        skills: [tool('Figma'), { name: { en: 'Visual identity', fr: 'Charte graphique' }, icon: 'palette' }, tool('Design system', 'composants')],
+        proofs: [{ ...mauritanie, anchor: '#design' }, humanity],
+      },
+      { skills: [{ name: { en: 'Accessibility (WCAG)', fr: 'Accessibilité (WCAG)' }, icon: 'accessibilite' }], proofs: [humanity, gravity] },
     ],
   },
 ]
 
-export const alsoLearned: Text = {
-  en: 'Flutter, Supabase, CI/CD with GitHub Actions, C++, WordPress, networks and security, machine learning, agile project management.',
-  fr: 'Flutter, Supabase, CI/CD avec GitHub Actions, C++, WordPress, réseaux et sécurité, machine learning, gestion de projet agile.',
-}
+export const alsoLearned: Skill[] = [
+  tool('Flutter'),
+  tool('Supabase'),
+  { name: { en: 'CI/CD with GitHub Actions', fr: 'CI/CD avec GitHub Actions' }, icon: 'githubactions' },
+  tool('C++', 'cplusplus'),
+  tool('WordPress'),
+  { name: { en: 'Networks and security', fr: 'Réseaux et sécurité' }, icon: 'securite' },
+  tool('Machine learning', 'apprentissage'),
+  { name: { en: 'Agile project management', fr: 'Gestion de projet agile' }, icon: 'agile' },
+]
 
 export const certificates: Text = {
   en: 'PIX (digital skills), HP LIFE (two certificates), Alison (development).',

@@ -1,4 +1,4 @@
-import { useCallback, useRef } from 'react'
+import { useCallback, useRef, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import ceremony from '../assets/people/ceremony.webp'
 import { About } from '../components/About'
@@ -7,9 +7,10 @@ import { Journey } from '../components/Journey'
 import { ProjectCard } from '../components/ProjectCard'
 import { ProjectStage } from '../components/ProjectStage'
 import { Ranking } from '../components/Ranking'
+import { SkillList } from '../components/SkillList'
 import { Mark } from '../components/Richat'
 import { Contact } from '../components/Contact'
-import { alsoLearned, awards, certificates, github, skills } from '../data/journey'
+import { alsoLearned, awards, certificates, github, skillNames, skills } from '../data/journey'
 import { profile } from '../data/profile'
 import { earlier, projects } from '../data/projects'
 import { anchor } from '../data/search'
@@ -145,6 +146,15 @@ function Awards() {
   )
 }
 
+function SkillGroup({ id, title, children }: { id?: string; title: string; children: ReactNode }) {
+  return (
+    <div id={id} className="grid gap-x-12 gap-y-4 lg:grid-cols-[14rem_minmax(0,1fr)]">
+      <h3 className="text-2xl">{title}</h3>
+      {children}
+    </div>
+  )
+}
+
 function Skills() {
   const { t, to } = useLang()
   return (
@@ -152,12 +162,11 @@ function Skills() {
       <Title id="skills-title" intro={t(ui.skillsIntro)}>{t(ui.skills)}</Title>
       <div className="grid gap-y-14">
         {skills.map((g) => (
-          <div key={g.name.en} className="grid gap-x-12 gap-y-4 lg:grid-cols-[14rem_minmax(0,1fr)]">
-            <h3 className="text-2xl">{t(g.name)}</h3>
+          <SkillGroup key={g.name.en} title={t(g.name)}>
             <ul>
               {g.rows.map((row) => (
-                <li key={row.skills.en} id={anchor('skill', row.skills.en)} className="grid gap-x-8 border-t border-trait py-3 sm:grid-cols-2">
-                  <p className="flex min-h-11 items-center font-semibold">{t(row.skills)}</p>
+                <li key={skillNames(row.skills).en} id={anchor('skill', skillNames(row.skills).en)} className="grid items-center gap-x-8 border-t border-trait py-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+                  <SkillList list={row.skills} />
                   <p className="flex flex-wrap items-center gap-x-5">
                     {row.proofs.map((p) => p.slug
                       ? <Link key={p.slug} to={to(`/projects/${p.slug}${p.anchor ?? ''}`)} className="inline-flex min-h-11 items-center text-accent lien">{t(p.label)}</Link>
@@ -166,14 +175,14 @@ function Skills() {
                 </li>
               ))}
             </ul>
-          </div>
+          </SkillGroup>
         ))}
-        {([[ui.alsoLearned, alsoLearned], [ui.certificates, certificates]] as const).map(([title, text]) => (
-          <div key={title.en} id={anchor('skill', title.en)} className="grid gap-x-12 gap-y-4 lg:grid-cols-[14rem_minmax(0,1fr)]">
-            <h3 className="text-2xl">{t(title)}</h3>
-            <p className="border-t border-trait pt-4"><span className="block max-w-[62ch]">{t(text)}</span></p>
-          </div>
-        ))}
+        <SkillGroup id={anchor('skill', ui.alsoLearned.en)} title={t(ui.alsoLearned)}>
+          <div className="border-t border-trait pt-3"><SkillList list={alsoLearned} /></div>
+        </SkillGroup>
+        <SkillGroup id={anchor('skill', ui.certificates.en)} title={t(ui.certificates)}>
+          <p className="border-t border-trait pt-4"><span className="block max-w-[62ch]">{t(certificates)}</span></p>
+        </SkillGroup>
       </div>
     </section>
   )
