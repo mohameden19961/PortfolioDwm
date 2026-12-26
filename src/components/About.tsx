@@ -122,7 +122,6 @@ export function About() {
             <div className="grid max-w-[56ch] gap-4 text-lg">
               {profile.about.map((p) => <p key={p.en}>{t(p)}</p>)}
             </div>
-            <p className="apropos-mention">{t(ui.aiPictures)}</p>
           </div>
         </div>
       </div>

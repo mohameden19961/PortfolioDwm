@@ -13,7 +13,6 @@ export const ui = {
   skills: { en: 'Skills', fr: 'Compétences' },
   path: { en: 'Experience', fr: 'Parcours' },
   about: { en: 'About me', fr: 'À propos' },
-  aiPictures: { en: 'Pictures made with AI from my photo.', fr: 'Images créées avec l’IA à partir de ma photo.' },
   contact: { en: 'Contact', fr: 'Contact' },
   seeProjects: { en: 'View my projects', fr: 'Voir mes projets' },
   openCv: { en: 'View my CV (PDF)', fr: 'Voir mon CV (PDF)' },

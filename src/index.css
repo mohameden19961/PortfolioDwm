@@ -161,7 +161,6 @@
   /* Le texte est sur une feuille aux coins ronds, posée sur le bas de la photo. */
   .apropos-page { position: relative; margin-top: -1.75rem; padding-block: 2rem 4rem; border-radius: 1.75rem 1.75rem 0 0; background: var(--brume); }
 }
-.apropos-mention { margin-top: 1.5rem; font-size: .9375rem; color: var(--discret); }
 /* Grand écran : le texte est sur le côté vide de la photo, toujours foncé puisque la photo est claire. */
 @media (min-width: 40rem) and (min-aspect-ratio: 5/4) {
   .apropos-plan { display: grid; align-items: center; min-height: 36rem; }
@@ -171,7 +170,6 @@
   .apropos-page { position: relative; padding-block: 2rem 6rem; max-width: 100rem; }
   .apropos-texte { width: min(34rem, 41vw); margin-left: auto; color: #0a1b38; }
   .apropos h2 { position: static; translate: none; margin-bottom: 1.5rem; font-size: clamp(2.25rem, 5vw, 3.75rem); }
-  .apropos-mention { color: #33455f; }
 }
 /* La section remplit l'écran, mais ne se fixe pas : la page ne doit jamais avoir l'air bloquée sous la molette. */
 @media (min-width: 64rem) and (min-aspect-ratio: 5/4) and (min-height: 40rem) {
