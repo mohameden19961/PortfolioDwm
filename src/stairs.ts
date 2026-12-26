@@ -6,23 +6,57 @@ const BODY = [17, 27] // taille du reste
 const COMFORT = 22 // taille du reste souhaitée, tant que le titre garde au moins BIG
 const BIG = 72
 
-/** Monte jusqu'à l'étape lue : on lit d'abord, puis on passe à la marche suivante. */
-export function climb(items: HTMLElement[], stairs: HTMLElement, jump: boolean) {
-  const top = stairs.getBoundingClientRect().top
-  const tops = items.map((item) => item.getBoundingClientRect().top - top)
-  let i = 0
-  while (i < items.length - 1 && tops[i + 1] <= 0) i++
-  const through = i < items.length - 1 ? -tops[i] / (tops[i + 1] - tops[i]) : 0
-  const way = Math.min(1, Math.max(0, (through - 0.4) / 0.5))
-  const k = jump ? Math.round(way) : way
-  const place = i + k * k * (3 - 2 * k)
-  stairs.style.setProperty('--ou', place.toFixed(4))
-  // Un seul texte à la fois : le premier s'efface avant que le suivant sorte de derrière l'escalier.
-  items.forEach((item, n) => {
-    const seen = n === i ? 1 - k / 0.4 : n === i + 1 ? (k - 0.4) / 0.4 : 0
-    item.style.setProperty('--vu', Math.min(1, Math.max(0, seen)).toFixed(3))
-  })
-  for (const group of [items, [...stairs.querySelectorAll('.marche')]]) group.forEach((item, n) => item.toggleAttribute('data-now', n === Math.round(place)))
+const EARLY = 0.4 // une étape commence quand il lui reste cette part de sa hauteur à parcourir
+const SPRING = 9 // vitesse de la montée : environ 0,6 s d'une marche à l'autre
+
+/**
+ * Le défilement choisit l'étape, l'escalier y monte d'un seul geste et s'y arrête.
+ * Il ne reste donc jamais entre deux marches, où que l'on cesse de défiler, et chaque texte se lit immobile.
+ * La fonction rendue place l'escalier et répond vrai tant qu'il bouge.
+ */
+export function climber() {
+  let goal = -1 // étape visée
+  let from = 0 // étape quittée
+  let place = 0
+  let speed = 0
+  let last = 0
+  return (items: HTMLElement[], stairs: HTMLElement, calm: boolean) => {
+    const line = stairs.getBoundingClientRect().top + items[0].offsetHeight * EARLY
+    let i = 0
+    while (i < items.length - 1 && items[i + 1].getBoundingClientRect().top <= line) i++
+
+    const time = performance.now()
+    if (goal < 0 || calm) {
+      place = from = i
+      speed = 0
+    } else if (i !== goal) {
+      if (place === goal) last = time
+      from = Math.round(place)
+    }
+    goal = i
+    // Ressort sans rebond : il repart en douceur même si l'étape visée change pendant la montée.
+    const dt = Math.min(0.1, (time - last) / 1000)
+    last = time
+    const away = place - goal
+    const push = speed + SPRING * away
+    const fade = Math.exp(-SPRING * dt)
+    place = goal + (away + push * dt) * fade
+    speed = (speed - SPRING * push * dt) * fade
+    if (Math.abs(place - goal) < 0.0005 && Math.abs(speed) < 0.01) {
+      place = goal
+      speed = 0
+    }
+
+    stairs.style.setProperty('--ou', place.toFixed(4))
+    // Un seul texte à la fois : celui que l'on quitte s'efface avant que le suivant sorte de derrière l'escalier.
+    items.forEach((item, n) => {
+      const seen = n === goal || n === from ? (0.45 - Math.abs(place - n)) / 0.35 : 0
+      item.style.setProperty('--vu', Math.min(1, Math.max(0, seen)).toFixed(3))
+      item.toggleAttribute('data-now', n === goal)
+    })
+    stairs.querySelectorAll('.marche').forEach((step, n) => step.toggleAttribute('data-now', n === Math.round(place)))
+    return place !== goal
+  }
 }
 
 /** Donne à chaque texte la plus grande taille qui le laisse entier à côté de l'escalier. */

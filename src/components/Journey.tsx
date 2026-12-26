@@ -4,7 +4,7 @@ import { steps, type Step } from '../data/journey'
 import { anchor } from '../data/search'
 import { ui } from '../data/ui'
 import { useLang, type Lang } from '../i18n'
-import { climb, fit } from '../stairs'
+import { climber, fit } from '../stairs'
 import { ExternalLink } from './ExternalLink'
 
 const FIRST = steps[0].at
@@ -22,9 +22,9 @@ const RUN = 600
 const toMonths = (at: Step['at']) => at[0] * 12 + at[1] - 1
 
 /**
+ * Grand écran : les années montent en escalier, une marche par étape (voir stairs.ts).
  * La grande année est une horloge poussée par le défilement (idée reprise de Gravity Lab) :
  * elle s'arrête sur chaque étape pendant la lecture, puis court mois par mois jusqu'à la suivante.
- * Grand écran : la course suit le défilement, dans le grand vide entre deux étapes.
  * Sous 1024 px, les étapes se touchent : la date reste celle de l'étape lue, et la course part d'un coup
  * quand la suivante arrive sous l'horloge. Deux dates différentes ne se lisent donc jamais ensemble.
  */
@@ -39,6 +39,7 @@ export function Journey() {
   useEffect(() => {
     const calm = matchMedia('(prefers-reduced-motion: reduce)')
     const wide = matchMedia('(min-width: 64rem)')
+    const climb = climber()
     let frame = 0
     // Course sous 1024 px : étape visée, mois affiché, mois et heure de départ.
     let aim = -1
@@ -51,7 +52,8 @@ export function Journey() {
       const items = [...list.current.children] as HTMLElement[]
       if (wide.matches && stairs.current) {
         aim = -1
-        return climb(items, stairs.current, calm.matches)
+        if (climb(items, stairs.current, calm.matches)) frame = requestAnimationFrame(update)
+        return
       }
       const line = year.current.parentElement!.getBoundingClientRect().bottom + UNDER_CLOCK
       const tops = items.map((el) => el.getBoundingClientRect().top)
@@ -133,7 +135,7 @@ export function Journey() {
       <div ref={track} className="piste">
         <div aria-hidden="true" className="verre" />
       {/* Un lien atteint au clavier amène son étape : sinon il pourrait être encore effacé. */}
-      <ol ref={list} onFocus={(e) => { const step = e.target.closest('li'); if (stairs.current?.offsetParent && step && e.target.matches(':focus-visible') && Number(step.style.getPropertyValue('--vu')) < 1) requestAnimationFrame(() => step.scrollIntoView()) }}>
+      <ol ref={list} onFocus={(e) => { const step = e.target.closest('li'); if (stairs.current?.offsetParent && step && e.target.matches(':focus-visible') && !step.hasAttribute('data-now')) requestAnimationFrame(() => step.scrollIntoView()) }}>
         {steps.map((s) => (
           <li key={s.title.en} id={anchor('step', s.title.en)} className="etape-parcours">
             <div className="fait">

@@ -253,8 +253,12 @@
   .reflet-an { bottom: auto; top: 0; transform: scaleY(-1); opacity: .32; mask-image: linear-gradient(transparent 25%, #000); }
   .quand { position: absolute; bottom: calc(100% + var(--large) * .36 * .73 + .9rem); left: 0; width: min(100%, var(--large)); text-align: center; font-weight: 600; font-size: 1.25rem; line-height: 1.2; color: var(--texte); opacity: 0; transition: opacity .3s; }
   .marche[data-now] .quand { opacity: 1; }
-  .etape-parcours { min-height: 90vh; scroll-margin-top: -2.5rem; color: inherit !important; }
-  .etape-parcours:last-child { min-height: calc(var(--haut) + 30vh); }
+  .etape-parcours { display: flow-root; min-height: 84vh; scroll-margin-top: -2.5rem; color: inherit !important; }
+  .etape-parcours:last-child { min-height: calc(var(--haut) + 25vh); }
+  /* Les marges négatives gardent chaque texte immobile avant et après son étape : il ne défile jamais pendant la lecture. */
+  .etape-parcours[style]:not(:first-child) .fait { margin-top: -45vh; }
+  .etape-parcours[style]:not(:last-child) .fait { margin-bottom: -100vh; }
+  .etape-parcours:not([data-now]) .fait { pointer-events: none; }
   /* Tailles calculées dans src/stairs.ts ; celles-ci servent avant le premier calcul. */
   .fait { --titre: 4rem; --corps: 1.0625rem; position: sticky; top: 6rem; font-size: var(--corps); opacity: var(--vu, 1); }
   .fait h3 { margin-top: .3em; font-size: var(--titre); line-height: 1; letter-spacing: -.04em; }
