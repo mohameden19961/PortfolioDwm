@@ -136,23 +136,38 @@
 }
 .lien-menu:hover span::after, .lien-menu:focus-visible span::after, .lien-menu[aria-current] span::after { transform: none; transform-origin: left; }
 
-/* À propos : la photo est le fond de la section. Deux images superposées : il regarde le visiteur, puis son texte. */
+/* À propos : la photo est le fond de la section. Le défilement pose par-dessus les images de la tête qui tourne. */
 .apropos { scroll-margin-top: -1.5rem; }
 .apropos-plan { position: relative; }
-.apropos-film { position: relative; overflow: hidden; aspect-ratio: 1400 / 984; background: #dcecf5; }
-.apropos-film img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.apropos-film picture + picture img { opacity: 0; transition: opacity .16s linear; }
-[data-regard-texte] picture + picture img { opacity: 1; }
+.apropos-film { position: relative; overflow: hidden; container-type: size; background: #dcecf5; }
+.apropos-cadre { position: absolute; aspect-ratio: 2560 / 1429; }
+.apropos-cadre img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.apropos-cadre .apropos-tete { inset: auto; left: 15%; top: 3.3582%; width: 34.375%; height: 85.0746%; opacity: 0; will-change: opacity; transition: opacity 80ms linear; }
+.apropos-cadre .apropos-tete[data-visible] { opacity: 1; }
+/* Entre les yeux et la tête qui tourne, l'écart est grand : un fondu montrerait deux visages mélangés. */
+.apropos-cadre .apropos-tete:nth-child(-n+4) { transition: none; }
 [data-theme=dark] .apropos-film { filter: brightness(.86); }
-/* Téléphone et tablette : le titre est à côté du visage, à hauteur des yeux ; le texte est dessous. */
-.apropos-page { padding-block: 1.75rem 4rem; }
-.apropos h2 { position: absolute; top: 24vw; left: 46vw; translate: 0 -50%; font-size: clamp(1.9rem, 9.5vw, 5rem); color: #0a1b38; }
+/* Téléphone et tablette debout : un grand portrait. --tour va de 0 (il regarde le visiteur) à 1 (il regarde le titre). */
+@media not ((min-width: 40rem) and (min-aspect-ratio: 5/4)) {
+  .apropos-plan { --haut: max(min(125vw, 70svh), 75vw); overflow-x: clip; }
+  .apropos-film { height: var(--haut); }
+  .apropos-cadre { --large: 115cqh * 2560 / 1429; width: calc(var(--large)); top: 0; left: min(0px, 54cqw - var(--large) * .4); }
+  .apropos-plan[data-film] .apropos-cadre {
+    left: 0; transform: translateX(min(0px, (50cqw - var(--large) * .2917) * (1 - var(--tour, 0)) + (54cqw - var(--large) * .4714) * var(--tour, 0)));
+    transition: transform .4s cubic-bezier(.2, .7, .3, 1);
+  }
+  .apropos h2 { position: absolute; top: calc(var(--haut) * -.53 + 1.75rem); left: 58vw; translate: 0 -50%; font-size: clamp(1.6rem, 8.3vw, 4.5rem); color: #0a1b38; white-space: nowrap; }
+  .apropos-plan[data-film] h2 { opacity: calc(var(--tour, 0) * 2 - 1); transform: translateX(calc((1 - var(--tour, 0)) * 45vw)); transition: transform .4s cubic-bezier(.2, .7, .3, 1), opacity .4s; }
+  /* Le texte est sur une feuille aux coins ronds, posée sur le bas de la photo. */
+  .apropos-page { position: relative; margin-top: -1.75rem; padding-block: 2rem 4rem; border-radius: 1.75rem 1.75rem 0 0; background: var(--brume); }
+}
 .apropos-mention { margin-top: 1.5rem; font-size: .9375rem; color: var(--discret); }
 /* Grand écran : le texte est sur le côté vide de la photo, toujours foncé puisque la photo est claire. */
-@media (min-width: 64rem) and (min-aspect-ratio: 5/4) {
+@media (min-width: 40rem) and (min-aspect-ratio: 5/4) {
   .apropos-plan { display: grid; align-items: center; min-height: 36rem; }
-  .apropos-film { position: absolute; inset: 0; aspect-ratio: auto; }
-  .apropos-film img { object-position: 40% 10%; }
+  .apropos-film { position: absolute; inset: 0; }
+  /* Comme « object-fit: cover » : la photo couvre toute la section, et les têtes suivent à leur place exacte. */
+  .apropos-cadre { --large: max(100cqw, 100cqh * 2560 / 1429); width: var(--large); left: calc((100cqw - var(--large)) * .4); top: calc((100cqh - var(--large) * 1429 / 2560) * .1); }
   .apropos-page { position: relative; padding-block: 2rem 6rem; max-width: 100rem; }
   .apropos-texte { width: min(34rem, 41vw); margin-left: auto; color: #0a1b38; }
   .apropos h2 { position: static; translate: none; margin-bottom: 1.5rem; font-size: clamp(2.25rem, 5vw, 3.75rem); }
@@ -161,7 +176,7 @@
 /* La section ne se fixe que si l'écran la montre en entier. Jamais sur téléphone : la barre d'adresse change la hauteur, la page sauterait. */
 @media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 64rem) and (min-aspect-ratio: 5/4) and (min-height: 40rem) {
   .apropos-plan { position: sticky; top: 4rem; min-height: calc(100svh - 4rem); }
-  .apropos-course { height: 70svh; }
+  .apropos-course { height: 100svh; }
 }
 
 /* Classement GitHub : les colonnes montent l'une après l'autre, la première en dernier. */
