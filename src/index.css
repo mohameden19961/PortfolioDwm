@@ -136,6 +136,34 @@
 }
 .lien-menu:hover span::after, .lien-menu:focus-visible span::after, .lien-menu[aria-current] span::after { transform: none; transform-origin: left; }
 
+/* À propos : la photo est le fond de la section. Deux images superposées : il regarde le visiteur, puis son texte. */
+.apropos { scroll-margin-top: -1.5rem; }
+.apropos-plan { position: relative; }
+.apropos-film { position: relative; overflow: hidden; aspect-ratio: 1400 / 984; background: #dcecf5; }
+.apropos-film img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.apropos-film picture + picture img { opacity: 0; transition: opacity .16s linear; }
+[data-regard-texte] picture + picture img { opacity: 1; }
+[data-theme=dark] .apropos-film { filter: brightness(.86); }
+/* Téléphone et tablette : le titre est à côté du visage, à hauteur des yeux ; le texte est dessous. */
+.apropos-page { padding-block: 1.75rem 4rem; }
+.apropos h2 { position: absolute; top: 24vw; left: 46vw; translate: 0 -50%; font-size: clamp(1.9rem, 9.5vw, 5rem); color: #0a1b38; }
+.apropos-mention { margin-top: 1.5rem; font-size: .9375rem; color: var(--discret); }
+/* Grand écran : le texte est sur le côté vide de la photo, toujours foncé puisque la photo est claire. */
+@media (min-width: 64rem) and (min-aspect-ratio: 5/4) {
+  .apropos-plan { display: grid; align-items: center; min-height: 36rem; }
+  .apropos-film { position: absolute; inset: 0; aspect-ratio: auto; }
+  .apropos-film img { object-position: 40% 10%; }
+  .apropos-page { position: relative; padding-block: 2rem 6rem; max-width: 100rem; }
+  .apropos-texte { width: min(34rem, 41vw); margin-left: auto; color: #0a1b38; }
+  .apropos h2 { position: static; translate: none; margin-bottom: 1.5rem; font-size: clamp(2.25rem, 5vw, 3.75rem); }
+  .apropos-mention { color: #33455f; }
+}
+/* La section ne se fixe que si l'écran la montre en entier. Jamais sur téléphone : la barre d'adresse change la hauteur, la page sauterait. */
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 64rem) and (min-aspect-ratio: 5/4) and (min-height: 40rem) {
+  .apropos-plan { position: sticky; top: 4rem; min-height: calc(100svh - 4rem); }
+  .apropos-course { height: 70svh; }
+}
+
 /* Classement GitHub : les colonnes montent l'une après l'autre, la première en dernier. */
 .colonne { transition: clip-path .7s cubic-bezier(.2, .7, .2, 1); clip-path: inset(0); }
 .etiquette { transition: opacity .4s; }

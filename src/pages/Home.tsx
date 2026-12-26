@@ -1,8 +1,8 @@
 import { useCallback, useRef } from 'react'
 import { Link } from 'react-router'
-import abdy from '../assets/people/abdy-mohameden.webp'
 import ceremony from '../assets/people/ceremony.webp'
 import guideFull from '../assets/design/charte-complete.webp'
+import { About } from '../components/About'
 import { ExternalLink } from '../components/ExternalLink'
 import { Journey } from '../components/Journey'
 import { ProjectCard } from '../components/ProjectCard'
@@ -53,23 +53,6 @@ function Hero() {
           </div>
         </div>
         <ProjectStage />
-      </div>
-    </section>
-  )
-}
-
-function About() {
-  const { t } = useLang()
-  return (
-    <section id="about" aria-labelledby="about-title" className="bg-brume">
-      <div className="page grid items-center gap-x-16 gap-y-10 py-20 sm:py-28 md:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
-        <img src={abdy} width={460} height={460} alt={t({ en: 'Portrait of Abdy Mohameden in front of a screen of code.', fr: 'Portrait d’Abdy Mohameden devant un écran de code.' })} loading="lazy" decoding="async" className="h-auto w-full max-w-48 rounded-full md:max-w-sm" />
-        <div>
-          <h2 id="about-title" className="text-[clamp(2.25rem,5vw,3.75rem)]">{t(ui.about)}</h2>
-          <div className="mt-6 grid max-w-[56ch] gap-4 text-lg">
-            {profile.about.map((p) => <p key={p.en}>{t(p)}</p>)}
-          </div>
-        </div>
       </div>
     </section>
   )
