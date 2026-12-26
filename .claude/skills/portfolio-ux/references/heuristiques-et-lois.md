@@ -1,6 +1,6 @@
 # Les 10 heuristiques et les 4 lois, appliquées à un portfolio
 
-Les heuristiques sont celles de Jakob Nielsen (NN/g). Ce sont des règles générales, pas des mesures : elles servent à trouver des problèmes, et un test avec des utilisateurs confirme.
+Les heuristiques sont celles de Jakob Nielsen (1994, texte relu sur nngroup.com). Les lois suivent les définitions de lawsofux.com. Ce sont des règles générales, pas des mesures : elles servent à trouver des problèmes, et un test avec des utilisateurs confirme.
 
 ## Les 10 heuristiques
 

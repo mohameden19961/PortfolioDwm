@@ -2,11 +2,25 @@
 
 ## Méthode et limites
 
-- **Page** : contenu de la page du portfolio, lu à travers l'index d'un moteur de recherche (21 sites).
+- **Direct** : site ouvert dans un navigateur à 1440 et 360 px de large, le 26 décembre 2026 (3 sites : Chiang, Robinson, Simon).
+- **Page** : contenu de la page du portfolio, lu à travers l'index d'un moteur de recherche (18 sites).
 - **Article** : site décrit par un article comparatif, non vérifié à la source (79 sites).
-- Aucun site n'a été ouvert en direct : le réseau de la session de recherche ne le permettait pas. Les remarques visuelles viennent donc des articles, et un site a pu changer depuis.
+- Les 97 autres sites n'ont pas été ouverts. Leurs remarques visuelles viennent des articles, et un site a pu changer depuis.
 - Beaucoup de ces articles sont écrits par des éditeurs de modèles (Colorlib, Elementor, Hostinger, UXfolio, UXPin). Leur sélection est une opinion.
 - Avant de s'inspirer d'un site précis, l'ouvrir.
+
+## Trois sites ouverts en direct
+
+| | Brittany Chiang | Lee Robinson | Bruno Simon |
+|---|---|---|---|
+| Premier écran | Nom, métier, « I build accessible, pixel-perfect experiences for the web. » | Pseudo, puis bio en deux longueurs au choix | Anneau de chargement encore affiché 5 s après la fin du chargement de la page |
+| Menu | 3 entrées, section active marquée | Aucun, la page est courte | Aucun menu classique |
+| Longueur sur ordinateur | 4,3 écrans, environ 650 mots | 1,4 écran, environ 170 mots | 1 écran, une scène 3D |
+| Poids reçu, au minimum | 2,5 Mo | 54 Ko | 4,4 Mo |
+| À reprendre | Phrase d'accueil, menu qui suit le défilement, lien d'évitement, technologies sous chaque poste | Bio « Default / Long », une seule grande illustration personnelle | Une démonstration directe du métier |
+| À ne pas reprendre | Aucun bouton principal au premier écran, sur téléphone le menu disparaît | Aucune section projets : possible quand on est déjà connu, risqué pour un débutant | Attente avant toute information : perdant pour un recruteur pressé |
+
+Mesures prises sur une machine sans carte graphique : le chargement de Bruno Simon est sans doute plus rapide sur un ordinateur ordinaire. Le poids ne compte que les fichiers dont la taille est annoncée.
 
 ## Ce qui revient
 
@@ -35,8 +49,8 @@
 
 ## Les 100 portfolios
 
-### Développeurs, lus sur leur page (17)
-Tania Rascia (à propos, projets, écrits, CV) · Lee Robinson (bio courte puis notes) · Brittany Chiang (parcours, contact en bas) · Maxime Heckel (travaux et expériences) · Emil Kowalski (projets et écrits sur une page) · Bruno Simon (monde 3D) · Aristide Benoist (projets numérotés, type et rôle) · Dennis Snellenberg (Work, About, Contact) · Robb Owen (« Let's work together ») · Henry Heffernan (système d'exploitation, formulaire et e-mail) · Kent C. Dodds (CV avec résultats) · Sarah Drasner (projets par catégorie) · Sara Soueidan (clients, conférences, recommandations) · Constance Souville (projets par année) · Jahir Fiquitiva (Now, Uses) · Chris Coyier (texte simple et captures) · Adham Dannaway (projets classés par type)
+### Développeurs, ouverts en direct ou lus sur leur page (17)
+Tania Rascia (à propos, projets, écrits, CV) · Lee Robinson (bio en deux longueurs, notes) · Brittany Chiang (colonne fixe, menu qui suit) · Maxime Heckel (travaux et expériences) · Emil Kowalski (projets et écrits sur une page) · Bruno Simon (monde 3D) · Aristide Benoist (projets numérotés, type et rôle) · Dennis Snellenberg (Work, About, Contact) · Robb Owen (« Let's work together ») · Henry Heffernan (système d'exploitation, formulaire et e-mail) · Kent C. Dodds (CV avec résultats) · Sarah Drasner (projets par catégorie) · Sara Soueidan (clients, conférences, recommandations) · Constance Souville (projets par année) · Jahir Fiquitiva (Now, Uses) · Chris Coyier (texte simple et captures) · Adham Dannaway (projets classés par type)
 
 ### Designers, lus sur leur page (4)
 Simon Pan (résultats et rôle précis) · Elizabeth Lin (CV à verbes d'action) · Austin Knight (« My role », indicateurs suivis) · Rachel How (section « Impact »)
