@@ -4,6 +4,7 @@ import { profile } from '../data/profile'
 import { ui } from '../data/ui'
 import { useLang } from '../i18n'
 import { Logo } from './Richat'
+import { Search } from './Search'
 
 const LINKS = ['about', 'projects', 'awards', 'skills', 'path', 'contact'] as const
 type MenuId = (typeof LINKS)[number]
@@ -65,6 +66,8 @@ function ThemeButton({ dark, onToggle, className, withText = false }: { dark: bo
   )
 }
 
+const [FIRST_NAME, LAST_NAME] = profile.name.split(' ')
+
 export function Header() {
   const { t, to, lang, path, other } = useLang()
   const [open, setOpen] = useState(false)
@@ -91,16 +94,17 @@ export function Header() {
   return (
     <header className="sticky top-0 z-20 border-b border-trait bg-fond">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-4 focus:z-30 focus:bg-fond focus:px-4 focus:py-3">{t(ui.skip)}</a>
-      <div className="page flex min-h-16 items-center gap-2">
+      <div className="page flex min-h-16 items-center gap-1 sm:gap-2">
         <Link to={to('/')} onClick={() => setOpen(false)} className="mr-auto flex min-h-11 items-center gap-2.5 text-[1.0625rem] font-bold tracking-tight whitespace-nowrap">
           <Logo className="size-7 shrink-0" />
-          {/* Sur téléphone, le nom est déjà écrit en grand juste dessous : il revient dès qu'on descend. */}
-          <span className={`transition-opacity max-[359px]:sr-only ${path === '/' && !current ? 'max-sm:opacity-0' : ''}`}>{profile.name}</span>
+          {/* Sur téléphone, le nom est déjà écrit en grand juste dessous : il revient dès qu'on descend. Sur les plus étroits, le prénom seul. */}
+          <span className={`transition-opacity ${path === '/' && !current ? 'max-sm:opacity-0' : ''}`}>{FIRST_NAME}<span className="max-[389px]:sr-only"> {LAST_NAME}</span></span>
         </Link>
+        <Search onOpen={() => setOpen(false)} />
         <nav
           id="menu"
           aria-label={t(ui.mainNav)}
-          className={`${open ? 'flex' : 'hidden'} absolute inset-x-0 top-full flex-col border-b border-trait bg-fond px-4 py-3 lg:static lg:flex lg:flex-row lg:gap-1 lg:border-0 lg:p-0`}
+          className={`${open ? 'flex' : 'hidden'} absolute inset-x-0 top-full flex-col border-b border-trait bg-fond px-4 py-3 lg:static lg:flex lg:flex-row lg:border-0 lg:p-0 xl:gap-1`}
         >
           {LINKS.map((id) => (
             <Link key={id} to={`${to('/')}#${id}`} onClick={() => setOpen(false)} aria-current={current === id ? 'true' : undefined} className="lien-menu flex min-h-12 items-center px-3 font-medium lg:min-h-11">
@@ -114,7 +118,7 @@ export function Header() {
           <span className="max-sm:sr-only">{t(ui.otherLang)}</span>
         </Link>
         <ThemeButton dark={dark} onToggle={toggleTheme} className="grid size-11 place-items-center rounded-full hover:bg-brume max-lg:hidden" />
-        <button ref={button} type="button" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)} className="flex min-h-11 items-center rounded-full border-2 border-accent px-4 font-semibold text-accent lg:hidden">
+        <button ref={button} type="button" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)} className="flex min-h-11 items-center rounded-full border-2 border-accent px-3 font-semibold text-accent sm:px-4 lg:hidden">
           {t(open ? ui.close : ui.menu)}
         </button>
       </div>

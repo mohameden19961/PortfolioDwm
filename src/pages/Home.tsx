@@ -12,6 +12,7 @@ import { Contact } from '../components/Contact'
 import { alsoLearned, awards, certificates, github, skills } from '../data/journey'
 import { profile } from '../data/profile'
 import { earlier, projects } from '../data/projects'
+import { anchor } from '../data/search'
 import { ui } from '../data/ui'
 import { formatNumber, useLang } from '../i18n'
 
@@ -69,7 +70,7 @@ function Projects() {
       <h3 className="mt-24 text-2xl">{t(ui.earlier)}</h3>
       <ul className="mt-6 grid gap-x-12 gap-y-6 md:grid-cols-3">
         {earlier.map((e) => (
-          <li key={e.name.en} className="border-t-2 border-texte pt-4">
+          <li key={e.name.en} id={anchor('early', e.name.en)} className="border-t-2 border-texte pt-4">
             {e.link
               ? <ExternalLink href={e.link} className="inline-flex min-h-11 items-center gap-1 font-semibold text-accent lien">{t(e.name)}</ExternalLink>
               : <p className="flex min-h-11 items-center font-semibold">{t(e.name)}</p>}
@@ -123,7 +124,7 @@ function Awards() {
         <Title id="awards-title" intro={t(ui.awardsIntro)}>{t(ui.awards)}</Title>
         <ul>
           {awards.map((a) => (
-            <li key={a.title} className="grid grid-cols-[3.25rem_minmax(0,1fr)] items-center gap-x-5 gap-y-1 border-t border-trait py-6 md:grid-cols-[4rem_12rem_minmax(0,1fr)_minmax(0,19rem)] md:gap-x-8">
+            <li key={a.title} id={anchor('award', a.title)} className="grid grid-cols-[3.25rem_minmax(0,1fr)] items-center gap-x-5 gap-y-1 border-t border-trait py-6 md:grid-cols-[4rem_12rem_minmax(0,1fr)_minmax(0,19rem)] md:gap-x-8">
               <Mark className="size-13 max-md:row-span-3 md:size-16" color={METALS[a.metal]} />
               <p className="text-2xl leading-none font-extrabold tracking-tight md:text-3xl">{t(a.place)}</p>
               <p lang="fr" className="text-lg leading-snug font-semibold">{a.title}</p>
@@ -151,7 +152,7 @@ function Skills() {
             <h3 className="text-2xl">{t(g.name)}</h3>
             <ul>
               {g.rows.map((row) => (
-                <li key={row.skills.en} className="grid gap-x-8 border-t border-trait py-3 sm:grid-cols-2">
+                <li key={row.skills.en} id={anchor('skill', row.skills.en)} className="grid gap-x-8 border-t border-trait py-3 sm:grid-cols-2">
                   <p className="flex min-h-11 items-center font-semibold">{t(row.skills)}</p>
                   <p className="flex flex-wrap items-center gap-x-5">
                     {row.proofs.map((p) => p.slug
@@ -164,7 +165,7 @@ function Skills() {
           </div>
         ))}
         {([[ui.alsoLearned, alsoLearned], [ui.certificates, certificates]] as const).map(([title, text]) => (
-          <div key={title.en} className="grid gap-x-12 gap-y-4 lg:grid-cols-[14rem_minmax(0,1fr)]">
+          <div key={title.en} id={anchor('skill', title.en)} className="grid gap-x-12 gap-y-4 lg:grid-cols-[14rem_minmax(0,1fr)]">
             <h3 className="text-2xl">{t(title)}</h3>
             <p className="border-t border-trait pt-4"><span className="block max-w-[62ch]">{t(text)}</span></p>
           </div>

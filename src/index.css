@@ -37,13 +37,13 @@
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; background: var(--fond); }
   /* L'en-tête est toujours visible : sans cette compensation, y entrer au clavier ferait défiler la page. */
-  header.sticky :is(a, button) { scroll-margin-block: -5.5rem 5.5rem; }
+  header.sticky :is(a, button, input) { scroll-margin-block: -5.5rem 5.5rem; }
   body { font-family: var(--font-sans); color: var(--texte); background: var(--fond); overflow-x: clip; font-size: 1.0625rem; line-height: 1.6; }
   h1, h2, h3 { text-wrap: balance; line-height: 1.08; letter-spacing: -0.025em; font-weight: 750; }
   p { text-wrap: pretty; }
   ::selection { background: var(--accent); color: var(--sur-accent); }
   :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-  main:focus { outline: none; }
+  main:focus, main [data-cible]:focus { outline: none; }
 }
 
 @layer components {
@@ -135,6 +135,16 @@
   transform: scaleX(0); transform-origin: right; transition: transform .35s cubic-bezier(.2, .7, .2, 1);
 }
 .lien-menu:hover span::after, .lien-menu:focus-visible span::after, .lien-menu[aria-current] span::after { transform: none; transform-origin: left; }
+
+/* Recherche : le mot tapé ressort dans les résultats. Entrée ouvre le premier, il est donc marqué tant qu'on écrit. */
+.recherche input::-webkit-search-cancel-button { display: none; }
+.recherche mark { background: color-mix(in srgb, var(--or) 26%, transparent); color: inherit; border-radius: 3px; }
+.recherche li a:is(:hover, :focus-visible), .recherche:has(input:focus) li:first-child a { background: var(--brume); }
+.recherche li a:focus-visible { outline-offset: -3px; }
+
+/* L'élément choisi dans la recherche se colore un instant, pour le trouver tout de suite dans la page. */
+.trouve { --marque: color-mix(in srgb, var(--or) 22%, transparent); background: var(--marque); box-shadow: 0 0 0 .75rem var(--marque); animation: trouve 2.6s both; }
+@keyframes trouve { 70% { background: var(--marque); box-shadow: 0 0 0 .75rem var(--marque); } to { background: transparent; box-shadow: 0 0 0 .75rem transparent; } }
 
 /* À propos : la photo est le fond de la section. Le défilement pose par-dessus les images de la tête qui tourne. */
 .apropos { scroll-margin-top: -1.5rem; }

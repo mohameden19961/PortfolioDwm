@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router'
 import { steps, type Step } from '../data/journey'
+import { anchor } from '../data/search'
 import { ui } from '../data/ui'
 import { useLang, type Lang } from '../i18n'
 import { ExternalLink } from './ExternalLink'
@@ -70,7 +71,7 @@ export function Journey() {
       </div>
       <ol ref={list}>
         {steps.map((s) => (
-          <li key={s.title.en} className="etape-parcours py-10 first:pt-8 lg:py-[13vh] lg:first:pt-[6vh]">
+          <li key={s.title.en} id={anchor('step', s.title.en)} className="etape-parcours scroll-mt-14 lg:scroll-mt-0 py-10 first:pt-8 lg:py-[13vh] lg:first:pt-[6vh]">
             <p className="text-discret">{t(s.dates)}</p>
             <h3 className="mt-2 text-[clamp(1.5rem,2.6vw,2.125rem)]">{t(s.title)}</h3>
             <p className="mt-2 font-semibold">{t(s.place)}</p>

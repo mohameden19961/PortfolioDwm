@@ -10,7 +10,7 @@ import { ProjectPage } from './pages/ProjectPage'
 
 /** Après un changement de page : va à l'ancre ou en haut, et place le focus pour les lecteurs d'écran. */
 function useArrival(main: React.RefObject<HTMLElement | null>) {
-  const { pathname, hash, key } = useLocation()
+  const { pathname, hash, key, state } = useLocation()
   const how = useNavigationType()
   const previous = useRef(pathname)
   useEffect(() => {
@@ -18,12 +18,25 @@ function useArrival(main: React.RefObject<HTMLElement | null>) {
     const moved = previous.current !== pathname
     previous.current = pathname
     const target = hash && document.getElementById(hash.slice(1))
-    if (target) target.scrollIntoView(moved && !samePage ? { behavior: 'instant' } : undefined)
+    // Résultat de recherche : l'élément exact arrive au milieu de l'écran, se colore un instant et reçoit le focus.
+    const found = target && state?.found && how !== 'POP' && target.tagName !== 'SECTION'
+    if (target) target.scrollIntoView({ behavior: moved && !samePage ? 'instant' : undefined, block: found && target.offsetHeight < innerHeight * 0.6 ? 'center' : 'start' })
     else if (moved && !samePage) scrollTo({ top: 0, behavior: 'instant' })
     // Clic sur le nom depuis l'accueil : remonte en haut. « Retour » (POP) garde la place mémorisée par le navigateur.
     else if (!moved && !hash && how !== 'POP') scrollTo({ top: 0 })
     if (moved && !samePage) main.current?.focus({ preventScroll: true })
-  }, [pathname, hash, key, how, main])
+    if (!target || !state?.found || how === 'POP') return
+    target.setAttribute('tabindex', '-1')
+    target.setAttribute('data-cible', '')
+    target.focus({ preventScroll: true })
+    if (!found) return
+    target.classList.add('trouve')
+    const timer = setTimeout(() => target.classList.remove('trouve'), 2600)
+    return () => {
+      clearTimeout(timer)
+      target.classList.remove('trouve')
+    }
+  }, [pathname, hash, key, how, state, main])
 }
 
 export function App() {

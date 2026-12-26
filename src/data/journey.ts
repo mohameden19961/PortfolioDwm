@@ -106,6 +106,8 @@ export type Step = {
   title: Text
   place: Text
   points?: Text[]
+  /** Autres mots qui trouvent cette étape dans la recherche. */
+  words?: string
   projects?: { name: string; slug: string }[]
   /** Site officiel du lieu, ouvert dans un nouvel onglet. */
   site?: { name: string; url: string }
@@ -133,6 +135,7 @@ export const steps: Step[] = [
     when: { en: 'October', fr: 'octobre' },
     dates: { en: 'October 2024 to July 2027', fr: 'Octobre 2024 à juillet 2027' },
     title: { en: 'Bachelor’s degree in Web and Multimedia Development', fr: 'Licence Développement Web et Multimédia' },
+    words: 'dwm supnum university université école school diploma diplôme',
     place: { en: 'Institut Supérieur du Numérique (SupNum), Nouakchott', fr: 'Institut Supérieur du Numérique (SupNum), Nouakchott' },
     points: [{ en: 'I am now in the third and last year.', fr: 'Je suis maintenant en troisième et dernière année.' }],
   },
@@ -157,6 +160,7 @@ export const steps: Step[] = [
     when: { en: 'June', fr: 'juin' },
     dates: { en: 'June to August 2026, 2 months', fr: 'Juin à août 2026, 2 mois' },
     title: { en: 'Developer intern', fr: 'Stagiaire développeur' },
+    words: 'stage internship job emploi',
     place: { en: 'Agence Numérique de l’État (State Digital Agency), Mauritania', fr: 'Agence Numérique de l’État (AN-ETAT), Mauritanie' },
     site: { name: 'anetat.mr', url: 'https://www.anetat.mr/' },
     points: [
