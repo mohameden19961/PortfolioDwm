@@ -5,18 +5,18 @@ import { ui } from '../data/ui'
 import { useLang } from '../i18n'
 import { Dialog } from './Dialog'
 import { ExternalLink } from './ExternalLink'
-import { Water } from './Richat'
 
 const COUNT = certificates.length
 /** Rythme, en millisecondes. */
 const TURN = 900
-const STAY = 4500
+const STAY = 3500 // temps passé sur chaque feuille, rotation comprise
+const STAY_CHOSEN = 8000 // temps laissé à une feuille choisie à la main
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 const mod = (n: number) => ((n % COUNT) + COUNT) % COUNT
 
 /**
  * Place d'une feuille dans la file : 0 devant, 1 juste derrière, et ainsi de suite.
- * Entre la dernière place et 0, la feuille de devant glisse dans l'eau, puis ressort au bout de la file.
+ * Entre la dernière place et 0, la feuille de devant glisse de côté et s'efface, puis revient au bout de la file.
  */
 function pose(place: number) {
   const p = mod(place)
@@ -29,11 +29,12 @@ function pose(place: number) {
     zIndex: String(front ? 100 : Math.round((COUNT - depth) * 10)),
     opacity: leaving ? Math.abs(leaving * 2 - 1).toFixed(2) : '1',
     '--loin': (depth * 0.13).toFixed(2),
+    '--devant': front ? '1' : Math.max(0, 1 - depth).toFixed(2),
   }
 }
 const START = certificates.map((_, i) => pose(i) as CSSProperties)
 
-function Row({ certificate: c, active, bar, onOpen, onPoint }: { certificate: Certificate; active: boolean; bar: { running?: boolean; onEnd: () => void }; onOpen: () => void; onPoint: () => void }) {
+function Row({ certificate: c, active, bar, onOpen, onPoint }: { certificate: Certificate; active: boolean; bar: { running?: boolean; stay: number; turn: number; onEnd: () => void }; onOpen: () => void; onPoint: () => void }) {
   const { t } = useLang()
   const wait = useRef(0)
   useEffect(() => () => clearTimeout(wait.current), [])
@@ -45,7 +46,7 @@ function Row({ certificate: c, active, bar, onOpen, onPoint }: { certificate: Ce
       onFocus={onPoint}
       className="relative border-t border-trait py-3"
     >
-      {active && <span data-running={bar.running} onAnimationEnd={bar.onEnd} className="temps temps-haut" style={{ '--temps': `${STAY}ms` } as CSSProperties} />}
+      {active && <span key={bar.turn} data-running={bar.running} onAnimationEnd={bar.onEnd} className="temps temps-haut" style={{ '--temps': `${bar.stay}ms` } as CSSProperties} />}
       <button type="button" aria-haspopup="dialog" onClick={onOpen} className="group flex min-h-11 w-full items-center gap-3 text-left text-lg leading-snug font-semibold">
         <span className="text-accent lien group-hover:decoration-[3px]">{t(c.title)}</span>
       </button>
@@ -56,14 +57,16 @@ function Row({ certificate: c, active, bar, onOpen, onPoint }: { certificate: Ce
 }
 
 /**
- * Les certificats, posés sur l'eau l'un derrière l'autre. La file avance seule jusqu'à ce qu'on choisisse,
- * et la liste à côté montre toujours tout : personne n'a besoin d'attendre pour savoir ce qu'il y a.
+ * Les certificats, debout l'un derrière l'autre. La file avance seule, et laisse plus de temps à celui qu'on choisit.
+ * La liste à côté montre toujours tout : personne n'a besoin d'attendre pour savoir ce qu'il y a.
  */
 export function Certificates() {
   const { t } = useLang()
   const [active, setActive] = useState(0)
-  const motion = useSyncExternalStore(() => () => {}, () => !calm(), () => false)
-  const [chosen, setChosen] = useState(false)
+  const auto = useSyncExternalStore(() => () => {}, () => !calm(), () => false)
+  const [stay, setStay] = useState(STAY)
+  const [turn, setTurn] = useState(0) // relance le trait, même si la même feuille est choisie deux fois
+  const [held, setHeld] = useState(false)
   const [over, setOver] = useState(false)
   const [focused, setFocused] = useState(false)
   const [seen, setSeen] = useState(false)
@@ -81,8 +84,10 @@ export function Certificates() {
     })
   }, [])
 
-  const show = useCallback((index: number) => {
+  const show = useCallback((index: number, time = STAY_CHOSEN) => {
     setActive(index)
+    setStay(time)
+    setTurn((n) => n + 1)
     cancelAnimationFrame(frame.current)
     const from = place.current
     const target = index + Math.round((from - index) / COUNT) * COUNT
@@ -95,7 +100,6 @@ export function Certificates() {
     }
     tick(start)
   }, [draw])
-  const choose = (index: number) => { setChosen(true); show(index) }
 
   useEffect(() => {
     const el = stage.current
@@ -108,6 +112,7 @@ export function Certificates() {
   const down = (e: PointerEvent) => {
     if (e.button !== 0) return
     cancelAnimationFrame(frame.current)
+    setHeld(true)
     drag.current = { x: e.clientX, from: place.current, moved: false }
   }
   const move = (e: PointerEvent<HTMLDivElement>) => {
@@ -123,21 +128,22 @@ export function Certificates() {
   const up = (e: PointerEvent) => {
     const d = drag.current
     drag.current = null
+    setHeld(false)
     if (!d) return
-    if (d.moved) return choose(mod(Math.round(place.current + Math.sign(place.current - d.from) * 0.3)))
+    if (d.moved) return show(mod(Math.round(place.current + Math.sign(place.current - d.from) * 0.3)))
     const sheet = (e.target as HTMLElement).closest<HTMLElement>('[data-sheet]')
     if (!sheet) return show(active)
     const index = Number(sheet.dataset.sheet)
-    choose(index)
+    show(index)
     if (index === active) setOpen(certificates[index])
   }
   const cancel = () => {
-    if (drag.current) show(active)
+    if (drag.current) show(active, stay)
     drag.current = null
+    setHeld(false)
   }
 
-  const auto = motion && !chosen
-  const running = auto && seen && !over && !focused && !open
+  const running = auto && seen && !over && !focused && !held && !open
   return (
     <div className="grid items-center gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
       <div
@@ -149,28 +155,21 @@ export function Certificates() {
         onPointerMove={move}
         onPointerUp={up}
         onPointerCancel={cancel}
-        className="relative mx-auto aspect-[100/76] w-full max-w-[40rem] cursor-grab touch-pan-y select-none active:cursor-grabbing lg:order-2 lg:max-w-none"
+        className="relative mx-auto aspect-[100/85] w-full max-w-[40rem] cursor-grab touch-pan-y select-none active:cursor-grabbing lg:order-2 lg:max-w-none"
       >
-        <div className="absolute top-[74%] left-1/2 aspect-square w-[112%] -translate-x-1/2 -translate-y-1/2 scale-y-[.34]">
-          <Water className="size-full" />
-          {/* Une onde part du pied de la feuille qui vient d'arriver devant. */}
-          <span key={active} className="onde" /><span key={`${active}-2`} className="onde onde-2" />
-        </div>
         {certificates.map((c, i) => (
-          <div key={c.slug} data-sheet={i} ref={(el) => { sheets.current[i] = el }} style={START[i]} className="feuille absolute bottom-[21%] left-[9%] w-[61%] origin-bottom cursor-pointer">
-            {[false, true].map((reflection) => (
-              <img
-                key={String(reflection)}
-                src={c.small}
-                width={SHEET.smallWidth}
-                height={Math.round((SHEET.smallWidth * SHEET.height) / SHEET.width)}
-                alt=""
-                draggable={false}
-                loading="lazy"
-                decoding="async"
-                className={reflection ? 'reflet' : 'h-auto w-full'}
-              />
-            ))}
+          <div key={c.slug} data-sheet={i} ref={(el) => { sheets.current[i] = el }} style={START[i]} className="feuille absolute bottom-[19%] left-[6%] w-[70%] origin-bottom cursor-pointer">
+            <span className="ombre" />
+            <img
+              src={c.small}
+              width={SHEET.smallWidth}
+              height={Math.round((SHEET.smallWidth * SHEET.height) / SHEET.width)}
+              alt=""
+              draggable={false}
+              loading="lazy"
+              decoding="async"
+              className="relative h-auto w-full"
+            />
           </div>
         ))}
       </div>
@@ -186,9 +185,9 @@ export function Certificates() {
             key={c.slug}
             certificate={c}
             active={i === active}
-            bar={{ running: auto ? running : undefined, onEnd: () => show(mod(active + 1)) }}
+            bar={{ running: auto ? running : undefined, stay, turn, onEnd: () => show(mod(active + 1), STAY) }}
             onPoint={() => { if (i !== active) show(i) }}
-            onOpen={() => { choose(i); setOpen(c) }}
+            onOpen={() => { show(i); setOpen(c) }}
           />
         ))}
       </ul>

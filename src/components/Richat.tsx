@@ -39,29 +39,6 @@ export function Richat({ className = '' }: { className?: string }) {
   )
 }
 
-/** Une nappe d'eau vue de dessus, au bord irrégulier comme l'Œil du Sahara de l'accueil : le désert là-haut, l'océan ici. */
-const DEPTHS = [[492, '--e1'], [446, '--e2'], [372, '--e3'], [262, '--e4']] as const
-/** Reflets : des arcs courts, posés à la main pour ne pas former de cercle. */
-const GLINTS = [
-  [462, 18, 30], [462, 96, 20], [458, 205, 34], [455, 300, 22], [408, 52, 26], [404, 140, 30], [410, 250, 20], [402, 322, 28],
-  [322, 8, 24], [316, 100, 34], [320, 196, 22], [314, 284, 30], [216, 40, 40], [210, 160, 36], [220, 262, 44],
-]
-const at = (r: number, deg: number) => {
-  const a = (deg * Math.PI) / 180
-  return `${(500 + r * Math.cos(a)).toFixed(1)} ${(500 + r * Math.sin(a)).toFixed(1)}`
-}
-const depths = DEPTHS.map(([r, fill]) => ({ fill, d: ring(r) }))
-const glints = GLINTS.map(([r, from, long]) => `M${at(r, from)}A${r} ${r} 0 0 1 ${at(r, from + long)}`).join('')
-
-export function Water({ className = '' }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 1000 1000" className={className} aria-hidden="true" focusable="false">
-      {depths.map((x) => <path key={x.fill} d={x.d} fill={`var(${x.fill})`} />)}
-      <path d={glints} fill="none" stroke="var(--e5)" strokeWidth="7" strokeLinecap="round" />
-    </svg>
-  )
-}
-
 /** Logo : un « A » en forme de tente, avec l'Œil du Sahara dessous. Même dessin que public/icon.svg. */
 export function Logo({ className = '' }: { className?: string }) {
   return (
