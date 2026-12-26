@@ -32,8 +32,8 @@ export function Ranking({ onCount }: { onCount: (n: number) => void }) {
     }
     el.setAttribute('data-wait', 'all')
     show(0)
-    const seen = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return
+    const seen = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return
       seen.disconnect()
       el.setAttribute('data-wait', 'first')
       const start = performance.now() + 500

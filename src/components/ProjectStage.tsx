@@ -92,7 +92,7 @@ export function ProjectStage() {
   useEffect(() => {
     const el = stage.current
     if (!el) return
-    const observer = new IntersectionObserver(([entry]) => setSeen(entry.isIntersecting), { threshold: 0.35 })
+    const observer = new IntersectionObserver((entries) => setSeen(entries[entries.length - 1].isIntersecting), { threshold: 0.35 })
     observer.observe(el)
     return () => observer.disconnect()
   }, [])

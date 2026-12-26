@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type FocusEvent, type PointerEvent } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type FocusEvent, type PointerEvent } from 'react'
 import { certificates, SHEET, type Certificate } from '../data/certificates'
 import { anchor } from '../data/search'
 import { ui } from '../data/ui'
@@ -32,19 +32,21 @@ function pose(place: number) {
     '--devant': front ? '1' : Math.max(0, 1 - depth).toFixed(2),
   }
 }
+const rows = (list: HTMLElement | null) => [...(list?.children ?? [])] as HTMLElement[]
 const START = certificates.map((_, i) => pose(i) as CSSProperties)
 
-function Row({ certificate: c, active, bar, onOpen, onPoint }: { certificate: Certificate; active: boolean; bar: { running?: boolean; stay: number; turn: number; onEnd: () => void }; onOpen: () => void; onPoint: () => void }) {
+function Row({ certificate: c, rank, active, bar, onOpen, onPoint }: { certificate: Certificate; rank: number; active: boolean; bar: { running?: boolean; stay: number; turn: number; onEnd: () => void }; onOpen: () => void; onPoint: (found?: boolean) => void }) {
   const { t } = useLang()
   const wait = useRef(0)
   useEffect(() => () => clearTimeout(wait.current), [])
   return (
     <li
       id={anchor('certificate', c.slug)}
-      onPointerEnter={(e) => { if (e.pointerType === 'mouse') wait.current = window.setTimeout(onPoint, 140) }}
+      onPointerEnter={(e) => { if (e.pointerType === 'mouse') wait.current = window.setTimeout(() => onPoint(), 140) }}
       onPointerLeave={() => clearTimeout(wait.current)}
-      onFocus={onPoint}
-      className="relative border-t border-trait py-3"
+      onFocus={(e) => onPoint(e.target === e.currentTarget)}
+      style={{ '--rang': rank } as CSSProperties}
+      className="certificat relative border-t border-trait py-3 max-lg:order-(--rang)"
     >
       {active && <span key={bar.turn} data-running={bar.running} onAnimationEnd={bar.onEnd} className="temps temps-haut" style={{ '--temps': `${bar.stay}ms` } as CSSProperties} />}
       <button type="button" aria-haspopup="dialog" onClick={onOpen} className="group flex min-h-11 w-full items-center gap-3 text-left text-lg leading-snug font-semibold">
@@ -58,7 +60,8 @@ function Row({ certificate: c, active, bar, onOpen, onPoint }: { certificate: Ce
 
 /**
  * Les certificats, debout l'un derrière l'autre. La file avance seule, et laisse plus de temps à celui qu'on choisit.
- * La liste à côté montre toujours tout : personne n'a besoin d'attendre pour savoir ce qu'il y a.
+ * La liste montre toujours tout : personne n'a besoin d'attendre pour savoir ce qu'il y a.
+ * Sous 1024 px elle est sous la file et tourne avec elle : le nom de la feuille de devant est toujours le premier.
  */
 export function Certificates() {
   const { t } = useLang()
@@ -73,6 +76,8 @@ export function Certificates() {
   const [open, setOpen] = useState<Certificate>()
   const stage = useRef<HTMLDivElement>(null)
   const sheets = useRef<(HTMLDivElement | null)[]>([])
+  const list = useRef<HTMLUListElement>(null)
+  const before = useRef<{ active: number; tops: number[] } | null>(null) // place des noms avant qu'ils ne tournent
   const place = useRef(0) // avance de la file : la feuille `place` est devant
   const frame = useRef(0)
   const drag = useRef<{ x: number; from: number; moved: boolean } | null>(null)
@@ -85,6 +90,7 @@ export function Certificates() {
   }, [])
 
   const show = useCallback((index: number, time = STAY_CHOSEN) => {
+    before.current = { active: mod(Math.round(place.current)), tops: rows(list.current).map((el) => el.offsetTop) }
     setActive(index)
     setStay(time)
     setTurn((n) => n + 1)
@@ -104,10 +110,34 @@ export function Certificates() {
   useEffect(() => {
     const el = stage.current
     if (!el) return
-    const observer = new IntersectionObserver(([entry]) => setSeen(entry.isIntersecting), { threshold: 0.5 })
+    // Le navigateur peut livrer plusieurs mesures d'un coup : seule la dernière dit où l'on en est.
+    const observer = new IntersectionObserver((entries) => setSeen(entries[entries.length - 1].isIntersecting), { threshold: 0.5 })
     observer.observe(el)
     return () => { observer.disconnect(); cancelAnimationFrame(frame.current) }
   }, [])
+
+  // Les noms glissent vers leur nouvelle place. Celui qui fait le tour de la liste s'efface puis revient, sans croiser les autres.
+  useLayoutEffect(() => {
+    const old = before.current
+    before.current = null
+    if (!old || calm()) return
+    const forward = mod(active - old.active) <= COUNT / 2
+    rows(list.current).forEach((el, i) => {
+      const gap = old.tops[i] - el.offsetTop
+      if (!gap) return
+      const around = forward ? gap < 0 : gap > 0
+      el.animate(around ? [{ opacity: 0 }, { opacity: 0, offset: 0.4 }, { opacity: 1 }] : [{ transform: `translateY(${gap}px)` }, { transform: 'none' }], { duration: TURN, easing: 'cubic-bezier(.2, .7, .2, 1)' })
+    })
+  }, [active, turn])
+
+  /** Montre la feuille d'un nom pointé. Si la file est hors de l'écran, rien ne bouge sous le doigt, sauf pour un résultat de recherche. */
+  const point = (index: number, found = false) => { if (found || (seen && index !== active)) show(index) }
+  /** Un doigt sur la liste : les noms restent en place le temps de lire. */
+  const rest = (e: PointerEvent) => {
+    if (e.pointerType === 'mouse') return
+    setStay(STAY_CHOSEN)
+    setTurn((n) => n + 1)
+  }
 
   const down = (e: PointerEvent) => {
     if (e.button !== 0) return
@@ -155,7 +185,7 @@ export function Certificates() {
         onPointerMove={move}
         onPointerUp={up}
         onPointerCancel={cancel}
-        className="relative mx-auto aspect-[100/85] w-full max-w-[40rem] cursor-grab touch-pan-y select-none active:cursor-grabbing lg:order-2 lg:max-w-none"
+        className="pile relative mx-auto aspect-[100/85] w-full max-w-[40rem] cursor-grab touch-pan-y select-none active:cursor-grabbing lg:order-2 lg:max-w-none"
       >
         {certificates.map((c, i) => (
           <div key={c.slug} data-sheet={i} ref={(el) => { sheets.current[i] = el }} style={START[i]} className="feuille absolute bottom-[19%] left-[6%] w-[70%] origin-bottom cursor-pointer">
@@ -175,19 +205,23 @@ export function Certificates() {
       </div>
 
       <ul
+        ref={list}
+        onPointerDown={rest}
         onPointerEnter={(e) => { if (e.pointerType === 'mouse') setOver(true) }}
         onPointerLeave={() => setOver(false)}
         onFocus={(e: FocusEvent) => setFocused(e.target.matches(':focus-visible'))}
         onBlur={() => setFocused(false)}
+        className="max-lg:flex max-lg:flex-col"
       >
         {certificates.map((c, i) => (
           <Row
             key={c.slug}
             certificate={c}
+            rank={mod(i - active)}
             active={i === active}
             bar={{ running: auto ? running : undefined, stay, turn, onEnd: () => show(mod(active + 1), STAY) }}
-            onPoint={() => { if (i !== active) show(i) }}
-            onOpen={() => { show(i); setOpen(c) }}
+            onPoint={(found) => point(i, found)}
+            onOpen={() => { point(i); setOpen(c) }}
           />
         ))}
       </ul>
