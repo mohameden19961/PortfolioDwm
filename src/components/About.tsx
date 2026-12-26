@@ -47,6 +47,7 @@ export function About() {
     if (!box || !pinned) return
     const heads = [...pinned.querySelectorAll<HTMLImageElement>('.apropos-tete')]
     const calm = matchMedia('(prefers-reduced-motion: reduce)')
+    const wide = matchMedia(WIDE)
     let idle = 0
     let next = 0
     let done = false
@@ -67,14 +68,14 @@ export function About() {
     }
     const follow = () => {
       clearTimeout(idle)
-      const { top, bottom, height } = box.getBoundingClientRect()
+      const { top, bottom } = box.getBoundingClientRect()
       if (calm.matches || top > innerHeight * 0.65 || bottom < 0) done = false
-      const start = parseFloat(getComputedStyle(pinned).top) || 0
-      const run = height - pinned.offsetHeight
-      // Section fixée : la tête suit la course. Sinon : elle tourne pendant que la photo monte, et finit quand elle touche le menu.
-      const progress = run > 1 ? clamp(((start - top) / run - 0.1) / 0.7) : clamp((innerHeight * 0.5 - top) / (innerHeight * 0.5 - 90))
+      // La page défile toujours normalement. La tête tourne une fois le visage bien visible :
+      // sur téléphone jusqu'à l'arrivée sous le menu, sur grand écran un peu plus loin, car le visage reste visible plus longtemps.
+      const [from, to] = wide.matches ? [innerHeight * 0.4, -60] : [innerHeight * 0.5, 90]
+      const progress = clamp((from - top) / (from - to))
       goal = calm.matches ? 0 : done ? heads.length : Math.round(progress * heads.length)
-      if (!calm.matches && goal < heads.length && top < innerHeight * 0.56) {
+      if (!calm.matches && goal < heads.length && top < from + innerHeight * 0.06) {
         idle = window.setTimeout(() => { done = true; follow() }, IDLE)
       }
       pinned.toggleAttribute('data-film', !calm.matches)
@@ -125,7 +126,6 @@ export function About() {
           </div>
         </div>
       </div>
-      <div className="apropos-course" />
     </section>
   )
 }

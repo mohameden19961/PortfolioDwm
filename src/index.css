@@ -173,10 +173,9 @@
   .apropos h2 { position: static; translate: none; margin-bottom: 1.5rem; font-size: clamp(2.25rem, 5vw, 3.75rem); }
   .apropos-mention { color: #33455f; }
 }
-/* La section ne se fixe que si l'écran la montre en entier. Jamais sur téléphone : la barre d'adresse change la hauteur, la page sauterait. */
-@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 64rem) and (min-aspect-ratio: 5/4) and (min-height: 40rem) {
-  .apropos-plan { position: sticky; top: 4rem; min-height: calc(100svh - 4rem); }
-  .apropos-course { height: 100svh; }
+/* La section remplit l'écran, mais ne se fixe pas : la page ne doit jamais avoir l'air bloquée sous la molette. */
+@media (min-width: 64rem) and (min-aspect-ratio: 5/4) and (min-height: 40rem) {
+  .apropos-plan { min-height: calc(100svh - 4rem); }
 }
 
 /* Classement GitHub : les colonnes montent l'une après l'autre, la première en dernier. */
