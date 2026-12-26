@@ -71,8 +71,8 @@ export const ui = {
   githubProfile: { en: 'My GitHub profile', fr: 'Mon profil GitHub' },
   design: { en: 'Design in Figma', fr: 'Design dans Figma' },
   designIntro: {
-    en: 'The style guide of the project: nine colours, one typeface, checked contrasts and touch targets of at least 44 px.',
-    fr: 'La charte graphique du projet : neuf couleurs, une seule police, des contrastes vérifiés et des cibles d’au moins 44 px.',
+    en: 'The style guide of the project: nine colours, one typeface, text that is easy to read and buttons big enough for a finger.',
+    fr: 'La charte graphique du projet : neuf couleurs, une seule police, des textes bien lisibles et des boutons assez grands pour le doigt.',
   },
   fullGuide: { en: 'Open the full style guide', fr: 'Ouvrir la charte complète' },
   ceremonyAlt: {

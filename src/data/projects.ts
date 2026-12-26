@@ -67,7 +67,7 @@ export type Project = {
   hard: Text
   result: Text
   limits: Text
-  /** Précision honnête sur l'équipe, l'aide reçue ou les commits. */
+  /** Un détail à savoir avant de lire l'étude de cas. */
   note?: Text
 }
 
@@ -121,8 +121,8 @@ export const projects: Project[] = [
       fr: 'Le site a commencé en juillet 2026 avec dix pages statiques, puis est passé à React et TypeScript. Il est en ligne en trois langues, en clair et en sombre.',
     },
     limits: {
-      en: 'All the code loads at once: 547 kB compressed. The next step is to load maps, charts and the 3D globe only on the pages that use them.',
-      fr: 'Tout le code se charge d’un coup : 547 Ko compressés. La prochaine étape est de charger les cartes, les graphiques et le globe 3D seulement sur les pages qui les utilisent.',
+      en: 'The first load is still heavy. Next step: load the maps, the charts and the 3D globe only on the pages that use them.',
+      fr: 'Le premier chargement est encore lourd. Prochaine étape : charger les cartes, les graphiques et le globe 3D seulement sur les pages qui les utilisent.',
     },
   },
   {
@@ -157,12 +157,12 @@ export const projects: Project[] = [
       fr: 'L’application doit toujours vendre le lot qui périme en premier, et jamais deux fois la même boîte. Elle choisit le lot par date de péremption et le bloque dans la base pendant la vente. Si la vente est annulée, le stock revient.',
     },
     result: {
-      en: 'Two versions released for Windows, on a database of 16 tables. The data in the pictures is sample data.',
-      fr: 'Deux versions publiées pour Windows, sur une base de 16 tables. Les données des images sont des données d’exemple.',
+      en: 'Two versions released for Windows, on a database of 16 tables. The pictures show sample data.',
+      fr: 'Deux versions publiées pour Windows, sur une base de 16 tables. Les images montrent des données d’exemple.',
     },
     limits: {
-      en: 'There are no automated tests yet, and the application runs only on Windows.',
-      fr: 'Il n’y a pas encore de tests automatiques, et l’application tourne seulement sous Windows.',
+      en: 'Automated tests, and a version for Mac and Linux.',
+      fr: 'Des tests automatiques, et une version pour Mac et Linux.',
     },
   },
   {
@@ -198,16 +198,12 @@ export const projects: Project[] = [
       fr: 'Seize objets sont réels et seize sont imaginés, et personne ne doit les confondre. Chaque objet imaginé a sa couleur, un symbole et une étiquette écrite : la différence ne dépend jamais de la couleur seule.',
     },
     result: {
-      en: 'Online after one night. The project’s own check on 11 pages at phone size found no sideways scrolling and no button under 44 pixels.',
-      fr: 'En ligne après une nuit. Le contrôle fait dans le projet sur 11 pages à la taille d’un téléphone n’a trouvé aucun défilement de côté ni bouton de moins de 44 pixels.',
+      en: 'Online after one night. On a phone, the pages fit the screen and the buttons are easy to tap.',
+      fr: 'En ligne après une nuit. Sur téléphone, les pages tiennent dans l’écran et les boutons sont faciles à toucher.',
     },
     limits: {
-      en: 'The test with three visitors was written but not run before the deadline.',
-      fr: 'Le test avec trois visiteurs a été écrit, mais pas réalisé avant la fin de la nuit.',
-    },
-    note: {
-      en: 'In the code history, most commits carry another account than mine: we worked as a team that night.',
-      fr: 'Dans l’historique du code, la plupart des commits portent un autre compte que le mien : nous étions en équipe cette nuit-là.',
+      en: 'A test with real visitors. It is ready, but the night was too short to run it.',
+      fr: 'Un test avec de vrais visiteurs. Il est prêt, mais la nuit était trop courte pour le faire.',
     },
   },
   {
@@ -242,16 +238,16 @@ export const projects: Project[] = [
       { en: 'Movements computed live by a physics engine, not recorded animations.', fr: 'Des mouvements calculés en direct par un moteur physique, pas des animations enregistrées.' },
     ],
     hard: {
-      en: 'A simulation can look right and be wrong. The results were compared with the exact formulas: a 9 metre fall on the Moon takes 3.333 seconds in theory and 3.333 seconds in the laboratory.',
-      fr: 'Une simulation peut sembler juste et être fausse. Les résultats ont été comparés aux formules exactes : une chute de 9 mètres sur la Lune dure 3,333 secondes en théorie et 3,333 secondes dans le laboratoire.',
+      en: 'A simulation can look right and be wrong, so it had to be compared with the exact formulas: a 9 metre fall on the Moon takes 3.333 seconds, in theory and in the laboratory.',
+      fr: 'Une simulation peut sembler juste et être fausse. Il fallait donc la comparer aux formules exactes : une chute de 9 mètres sur la Lune dure 3,333 secondes, en théorie comme dans le laboratoire.',
     },
     result: {
-      en: '190 automated tests pass, and the project’s automatic accessibility check reports no error on its eight pages.',
-      fr: '190 tests automatiques passent, et le contrôle automatique d’accessibilité du projet ne signale aucune erreur sur ses huit pages.',
+      en: 'Eight pages online and 190 automated tests. The automatic accessibility check finds no error.',
+      fr: 'Huit pages en ligne et 190 tests automatiques. Le contrôle automatique d’accessibilité ne trouve aucune erreur.',
     },
     limits: {
-      en: 'It has not been tested on real phones or in Safari, and the contact form only simulates sending.',
-      fr: 'Le site n’a pas été testé sur de vrais téléphones ni dans Safari, et le formulaire de contact simule seulement l’envoi.',
+      en: 'A trial on real phones and in Safari, and a contact form that really sends the messages.',
+      fr: 'Un essai sur de vrais téléphones et dans Safari, et un formulaire de contact qui envoie vraiment les messages.',
     },
   },
   {
@@ -289,16 +285,16 @@ export const projects: Project[] = [
       fr: 'Un écran d’attente animé ne doit pas ralentir la page qu’il attend. La bibliothèque n’a aucune dépendance, pèse environ 12 Ko compressés, et son animation s’arrête dès que plus rien ne bouge.',
     },
     result: {
-      en: 'The package can be installed from npm, with a documentation site and 47 automated tests that pass.',
-      fr: 'Le paquet s’installe depuis npm, avec un site de documentation et 47 tests automatiques qui passent.',
+      en: 'The package can be installed from npm, with a documentation site and 47 automated tests.',
+      fr: 'Le paquet s’installe depuis npm, avec un site de documentation et 47 tests automatiques.',
     },
     limits: {
-      en: 'When the application does not know its progress, the glass fills at an estimated speed.',
-      fr: 'Quand l’application ne connaît pas sa progression, le verre se remplit à une vitesse estimée.',
+      en: 'A time left that is always exact. When the application does not give its progress, the glass fills at an estimated speed.',
+      fr: 'Un temps restant toujours exact. Quand l’application ne donne pas sa progression, le verre se remplit à une vitesse estimée.',
     },
     note: {
-      en: 'I coded on a friend’s computer that night, so the commits carry my friend’s name.',
-      fr: 'Cette nuit-là, j’ai codé sur l’ordinateur d’un ami : les commits portent donc son nom.',
+      en: 'I coded on a friend’s computer that night, which is why my friend’s name appears on GitHub.',
+      fr: 'Cette nuit-là, j’ai codé sur l’ordinateur d’un ami : c’est pour cela que son nom apparaît sur GitHub.',
     },
   },
   {
@@ -331,16 +327,16 @@ export const projects: Project[] = [
       { en: 'Light and dark colours, and a contact form with six types of message.', fr: 'Des couleurs claires et sombres, et un formulaire de contact avec six types de message.' },
     ],
     hard: {
-      en: 'A web page cannot send an e-mail without showing its password to everyone. The form talks to a small function on the server, which checks the message, sends it and keeps the password out of the page. Making it work online, and not only on my computer, took several corrections.',
-      fr: 'Une page web ne peut pas envoyer d’e-mail sans montrer son mot de passe à tout le monde. Le formulaire parle donc à une petite fonction sur le serveur, qui vérifie le message, l’envoie et garde le mot de passe hors de la page. La faire marcher en ligne, et pas seulement sur mon ordinateur, a demandé plusieurs corrections.',
+      en: 'A web page cannot send an e-mail without showing its password to everyone. The form talks to a small function on the server, which checks the message, sends it and keeps the password out of the page. Making it work online, and not only on my computer, took several tries.',
+      fr: 'Une page web ne peut pas envoyer d’e-mail sans montrer son mot de passe à tout le monde. Le formulaire parle donc à une petite fonction sur le serveur, qui vérifie le message, l’envoie et garde le mot de passe hors de la page. La faire marcher en ligne, et pas seulement sur mon ordinateur, a demandé plusieurs essais.',
     },
     result: {
-      en: 'Online after three days, written in plain JavaScript without a framework. On a phone, the page fits the screen without sideways scrolling.',
-      fr: 'En ligne après trois jours, en JavaScript simple, sans framework. Sur téléphone, la page tient dans l’écran, sans défilement de côté.',
+      en: 'Online after three days, written in plain JavaScript without a framework. The site adapts to phones.',
+      fr: 'En ligne après trois jours, en JavaScript simple, sans framework. Le site s’adapte au téléphone.',
     },
     limits: {
-      en: 'TVmaze covers series, not films, and its summaries are in English while the site is in French. The favourites stay on one device.',
-      fr: 'TVmaze couvre les séries, pas les films, et ses résumés sont en anglais alors que le site est en français. Les favoris restent sur un seul appareil.',
+      en: 'Films as well as series, summaries in French, and favourites that follow you from one device to another.',
+      fr: 'Des films en plus des séries, des résumés en français, et des favoris qui suivent d’un appareil à l’autre.',
     },
   },
 ]
