@@ -136,6 +136,20 @@
 }
 .lien-menu:hover span::after, .lien-menu:focus-visible span::after, .lien-menu[aria-current] span::after { transform: none; transform-origin: left; }
 
+/* À propos : les points des anneaux forment le portrait. Le script donne --photo ; sans lui, la photo est visible. */
+.apropos-plan { position: relative; }
+.apropos-points { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.apropos-photo { opacity: var(--photo, 1); }
+@media print { .apropos-photo { opacity: 1; } .apropos-points { display: none; } }
+/* La section ne se fixe que si l'écran la montre en entier. Jamais sur téléphone : la barre d'adresse change la hauteur, la page sauterait. */
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  @media (min-width: 64rem) and (min-height: 36rem), (min-width: 48rem) and (max-width: 63.99rem) and (min-height: 56rem) {
+    .apropos-plan { position: sticky; top: 4rem; display: grid; align-items: center; min-height: calc(100svh - 4rem); }
+    .apropos-plan > .page { padding-block: 2rem; }
+    .apropos-course { height: 100svh; }
+  }
+}
+
 /* Classement GitHub : les colonnes montent l'une après l'autre, la première en dernier. */
 .colonne { transition: clip-path .7s cubic-bezier(.2, .7, .2, 1); clip-path: inset(0); }
 .etiquette { transition: opacity .4s; }
