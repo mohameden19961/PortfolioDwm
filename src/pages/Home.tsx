@@ -126,11 +126,18 @@ function Awards() {
   const { t } = useLang()
   return (
     <section id="awards" aria-labelledby="awards-title" className="bg-brume">
-      <div className="page py-20 sm:py-28">
+      {/* La photo ouvre la section sur toute la largeur, puis se fond dans son fond : aucun texte ne passe sur un visage. */}
+      <figure className="relative">
+        <img src={ceremony} width={1072} height={268} alt={t(ui.ceremonyAlt)} loading="lazy" decoding="async" className="photo-prix" />
+        <figcaption className="page text-discret max-md:pt-2 md:absolute md:inset-x-0 md:top-full md:pt-4">
+          <span className="block md:ml-auto md:max-w-[15rem] lg:max-w-[19rem]">{t(ui.ceremony)}</span>
+        </figcaption>
+      </figure>
+      <div className="page pt-10 pb-20 sm:pb-28 md:pt-4">
         <Title id="awards-title" intro={t(ui.awardsIntro)}>{t(ui.awards)}</Title>
         <ul>
           {awards.map((a) => (
-            <li key={a.title} id={anchor('award', a.title)} className="grid grid-cols-[3.25rem_minmax(0,1fr)] items-center gap-x-5 gap-y-1 border-t border-trait py-6 md:grid-cols-[4rem_12rem_minmax(0,1fr)_minmax(0,19rem)] md:gap-x-8">
+            <li key={a.title} id={anchor('award', a.title)} className="grid grid-cols-[3.25rem_minmax(0,1fr)] items-center gap-x-5 gap-y-1 border-t border-trait py-6 md:grid-cols-[4rem_9rem_minmax(0,1fr)_minmax(0,15rem)] lg:grid-cols-[4rem_12rem_minmax(0,1fr)_minmax(0,19rem)] md:gap-x-8">
               <Mark className="size-13 max-md:row-span-3 md:size-16" color={METALS[a.metal]} />
               <p className="text-2xl leading-none font-extrabold tracking-tight md:text-3xl">{t(a.place)}</p>
               <p lang="fr" className="text-lg leading-snug font-semibold">{a.title}</p>
@@ -138,10 +145,6 @@ function Awards() {
             </li>
           ))}
         </ul>
-        <figure className="mt-10 max-w-4xl">
-          <img src={ceremony} width={1080} height={270} alt={t(ui.ceremonyAlt)} loading="lazy" decoding="async" className="h-auto w-full rounded-lg" />
-          <figcaption className="mt-3 text-discret">{t(ui.ceremony)}</figcaption>
-        </figure>
       </div>
     </section>
   )

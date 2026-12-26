@@ -145,6 +145,20 @@
 }
 .cinema::backdrop { background: rgb(10 27 56 / .72); }
 
+/* Prix : la photo de la cérémonie. Entière sur ordinateur ; sur téléphone, les deux personnes du centre. */
+.photo-prix {
+  width: 100%; height: max(25vw, 14rem); object-fit: cover; object-position: 62% 50%;
+  mask-image: linear-gradient(#000 66%, transparent);
+}
+[data-theme=dark] .photo-prix { filter: brightness(.86); }
+/* Très grand écran : la photo ne grandit plus, elle deviendrait floue. Ses côtés se fondent aussi. */
+@media (min-width: 121rem) {
+  .photo-prix {
+    width: 120rem; height: 30rem; margin-inline: auto;
+    mask-image: linear-gradient(#000 66%, transparent), linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-composite: intersect;
+  }
+}
+
 /* Menu : un trait se dessine sous le mot au survol, et reste sous la section en cours de lecture. */
 .lien-menu span { position: relative; padding-block: .35rem; }
 .lien-menu span::after {
