@@ -29,8 +29,6 @@ export type Shot = { src: string; small?: string; smallWidth?: number; width: nu
 export type Project = {
   slug: string
   name: string
-  /** Position de l'étape sur la carte de l'accueil, en % (x, y). */
-  stop: { x: number; y: number }
   /** Une phrase : ce que le projet permet de faire. */
   pitch: Text
   role: Text
@@ -57,7 +55,6 @@ export const projects: Project[] = [
   {
     slug: 'mauritanie-explorer',
     name: 'Mauritanie Explorer',
-    stop: { x: 11, y: 15 },
     pitch: {
       en: 'A guide to Mauritania in 19 pages and three languages, with a layout that turns around for Arabic.',
       fr: 'Un guide de la Mauritanie en 19 pages et trois langues, avec une mise en page qui se retourne pour l’arabe.',
@@ -98,7 +95,6 @@ export const projects: Project[] = [
   {
     slug: 'pharmacie',
     name: 'Pharmacie',
-    stop: { x: 61, y: 31 },
     pitch: {
       en: 'A Windows application to run a pharmacy: sales, stock, prescriptions and reports.',
       fr: 'Une application Windows pour gérer une pharmacie : ventes, stock, ordonnances et rapports.',
@@ -138,7 +134,6 @@ export const projects: Project[] = [
   {
     slug: 'humanity-2046',
     name: 'Humanity 2046',
-    stop: { x: 44, y: 50 },
     pitch: {
       en: 'An online museum of human achievements from 2006 to 2046, half real, half imagined.',
       fr: 'Un musée en ligne des réussites humaines de 2006 à 2046, moitié réelles, moitié imaginées.',
@@ -183,7 +178,6 @@ export const projects: Project[] = [
   {
     slug: 'gravity-lab',
     name: 'Gravity Lab',
-    stop: { x: 57, y: 69 },
     pitch: {
       en: 'A physics laboratory in the browser: drop, throw and launch objects, and watch real laws at work.',
       fr: 'Un laboratoire de physique dans le navigateur : on lâche, on lance, et les vraies lois s’appliquent.',
@@ -223,7 +217,6 @@ export const projects: Project[] = [
   {
     slug: 'litha-coffee-loader',
     name: 'Litha Coffee Loader',
-    stop: { x: 9, y: 83 },
     pitch: {
       en: 'A loading screen for any website: a coffee machine fills a glass while the page gets ready.',
       fr: 'Un écran d’attente pour tout site web : une machine remplit un verre de café pendant le chargement.',

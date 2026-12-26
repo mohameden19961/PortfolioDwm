@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { HeroMap } from '../components/HeroMap'
+import { ProjectStage } from '../components/ProjectStage'
 import { ui } from '../data/ui'
 import { useLang } from '../i18n'
 import { usePageMeta } from '../usePageMeta'
@@ -15,7 +15,7 @@ export function NotFound() {
           <p className="mt-5 max-w-[46ch] text-lg">{t(ui.notFoundText)}</p>
           <Link to={to('/')} className="bouton bouton-plein mt-8">{t(ui.home)}</Link>
         </div>
-        <HeroMap />
+        <ProjectStage />
       </div>
     </section>
   )

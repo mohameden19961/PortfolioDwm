@@ -28,19 +28,11 @@ function ring(base: number) {
 const fills = RINGS.map((x) => ({ ...x, d: ring(x.r) }))
 const contours = CONTOURS.map((r) => ring(r))
 
-export function Richat({ className = '', animated = false }: { className?: string; animated?: boolean }) {
+export function Richat({ className = '' }: { className?: string }) {
   return (
     <svg viewBox="0 0 1000 1000" className={className} aria-hidden="true" focusable="false">
-      {fills.map((x, i) => (
-        <path
-          key={x.r}
-          d={x.d}
-          fill={`var(${x.fill})`}
-          className={animated ? 'anneau' : undefined}
-          style={animated ? { animationDelay: `${(fills.length - 1 - i) * 45}ms` } : undefined}
-        />
-      ))}
-      <g fill="none" stroke="var(--courbe)" strokeWidth="1.2" opacity=".45" className={animated ? 'anneau' : undefined} style={animated ? { animationDelay: '420ms' } : undefined}>
+      {fills.map((x) => <path key={x.r} d={x.d} fill={`var(${x.fill})`} />)}
+      <g fill="none" stroke="var(--courbe)" strokeWidth="1.2" opacity=".45">
         {contours.map((d, i) => <path key={i} d={d} strokeDasharray={i % 3 === 1 ? '3 7' : undefined} />)}
       </g>
     </svg>

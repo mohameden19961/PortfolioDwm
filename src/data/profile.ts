@@ -20,9 +20,9 @@ export const profile = {
     en: 'Looking for a final-year internship, February to July 2027',
     fr: 'Je cherche un stage de fin d’études, de février à juillet 2027',
   },
-  mapNote: {
-    en: 'The map is the Richat Structure, the “Eye of the Sahara”, in Mauritania. Each stop is one of my projects.',
-    fr: 'La carte, c’est la structure de Richat, « l’Œil du Sahara », en Mauritanie. Chaque étape est un de mes projets.',
+  groundNote: {
+    en: 'The ground is the Richat Structure, the “Eye of the Sahara”, in Mauritania. Choose a name or drag to turn it.',
+    fr: 'Le sol est la structure de Richat, « l’Œil du Sahara », en Mauritanie. Choisissez un nom ou faites glisser pour tourner.',
   },
   about: [
     {

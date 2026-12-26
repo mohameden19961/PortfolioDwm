@@ -14,8 +14,8 @@ export const awards: Award[] = [
   {
     metal: 'gold',
     place: { en: '1st place', fr: '1re place' },
-    title: 'Ramadan 2026',
-    event: { en: 'Four weeks of challenges', fr: 'Quatre semaines de défis' },
+    title: 'Défis du Ramadan 2026',
+    event: { en: 'SupNum, four weeks of challenges', fr: 'SupNum, quatre semaines de défis' },
     detail: {
       en: 'With team Rowad: web, networks, operations research',
       fr: 'Avec l’équipe Rowad : web, réseau, recherche opérationnelle',
@@ -83,17 +83,67 @@ export const alsoLearned: Text = {
   fr: 'Flutter, Supabase, CI/CD avec GitHub Actions, C++, WordPress, réseaux et sécurité, machine learning, gestion de projet agile.',
 }
 
-type Step = { dates: Text; title: Text; place: Text; points?: Text[]; open?: boolean }
+export const certificates: Text = {
+  en: 'PIX (digital skills), HP LIFE (two certificates), Alison (development).',
+  fr: 'PIX (compétences numériques), HP LIFE (deux certificats), Alison (développement).',
+}
 
-/** Parcours, du plus récent au plus ancien. */
+export type Step = {
+  /** Année et mois (1 à 12) : fait avancer la grande horloge. */
+  at: [year: number, month: number]
+  /** Ce qui s'affiche sous l'année quand l'horloge s'arrête ici. */
+  when: Text
+  dates: Text
+  title: Text
+  place: Text
+  points?: Text[]
+  projects?: { name: string; slug: string }[]
+  open?: boolean
+}
+
+/** Parcours, du plus ancien au plus récent : l'horloge avance vers le stage à venir. */
 export const steps: Step[] = [
   {
-    open: true,
-    dates: { en: 'February to July 2027', fr: 'Février à juillet 2027' },
-    title: { en: 'Final-year internship', fr: 'Stage de fin d’études' },
-    place: { en: 'This place is open: it could be with you', fr: 'La place est libre : pourquoi pas chez vous' },
+    at: [2021, 9],
+    when: same('Lycée'),
+    dates: { en: '2021 to 2024', fr: '2021 à 2024' },
+    title: { en: 'Secondary school, mathematics', fr: 'Lycée, série mathématiques' },
+    place: { en: 'Lycée Zemzem, Mauritania', fr: 'Lycée Zemzem, Mauritanie' },
   },
   {
+    at: [2024, 7],
+    when: { en: 'Baccalaureate', fr: 'Baccalauréat' },
+    dates: same('2024'),
+    title: { en: 'Baccalaureate, Mathematics (series C)', fr: 'Baccalauréat, série Mathématiques (C)' },
+    place: { en: 'Lycée Zemzem, Mauritania', fr: 'Lycée Zemzem, Mauritanie' },
+  },
+  {
+    at: [2024, 10],
+    when: { en: 'October', fr: 'octobre' },
+    dates: { en: 'October 2024 to July 2027', fr: 'Octobre 2024 à juillet 2027' },
+    title: { en: 'Bachelor’s degree in Web and Multimedia Development', fr: 'Licence Développement Web et Multimédia' },
+    place: { en: 'Institut Supérieur du Numérique (SupNum), Nouakchott', fr: 'Institut Supérieur du Numérique (SupNum), Nouakchott' },
+    points: [{ en: 'I am now in the third and last year.', fr: 'Je suis maintenant en troisième et dernière année.' }],
+  },
+  {
+    at: [2025, 12],
+    when: { en: 'December', fr: 'décembre' },
+    dates: { en: 'December 2025', fr: 'Décembre 2025' },
+    title: { en: 'Two medals in one night', fr: 'Deux médailles en une nuit' },
+    place: { en: 'Nuit de l’Info, team CodePulse', fr: 'Nuit de l’Info, équipe CodePulse' },
+    points: [{ en: 'Gold in one challenge and silver in another.', fr: 'L’or dans un défi et l’argent dans un autre.' }],
+  },
+  {
+    at: [2026, 3],
+    when: same('Ramadan'),
+    dates: { en: 'Ramadan 2026, four weeks', fr: 'Ramadan 2026, quatre semaines' },
+    title: { en: 'First place in the Ramadan challenges', fr: 'Première place aux défis du Ramadan' },
+    place: { en: 'SupNum, team Rowad', fr: 'SupNum, équipe Rowad' },
+    points: [{ en: 'Web, networks, operations research and web solutions.', fr: 'Web, réseau, recherche opérationnelle et solutions web.' }],
+  },
+  {
+    at: [2026, 6],
+    when: { en: 'June', fr: 'juin' },
     dates: { en: 'June 2026, 4 weeks', fr: 'Juin 2026, 4 semaines' },
     title: { en: 'Developer intern', fr: 'Stagiaire développeur' },
     place: { en: 'Agence Numérique de l’État (State Digital Agency), Mauritania', fr: 'Agence Numérique de l’État (AN-ETAT), Mauritanie' },
@@ -109,13 +159,23 @@ export const steps: Step[] = [
     ],
   },
   {
-    dates: { en: 'October 2024 to July 2027', fr: 'Octobre 2024 à juillet 2027' },
-    title: { en: 'Bachelor’s degree in Web and Multimedia Development', fr: 'Licence Développement Web et Multimédia' },
-    place: { en: 'Institut Supérieur du Numérique (SupNum), Nouakchott. Third year in progress', fr: 'Institut Supérieur du Numérique (SupNum), Nouakchott. Troisième année en cours' },
+    at: [2026, 12],
+    when: { en: 'December', fr: 'décembre' },
+    dates: { en: 'December 2026', fr: 'Décembre 2026' },
+    title: { en: 'One night, two projects online', fr: 'Une nuit, deux projets en ligne' },
+    place: { en: 'Nuit de l’Info, team CodePulse', fr: 'Nuit de l’Info, équipe CodePulse' },
+    points: [{ en: 'And a bronze medal in a design challenge.', fr: 'Et une médaille de bronze dans un défi de design.' }],
+    projects: [
+      { name: 'Humanity 2046', slug: 'humanity-2046' },
+      { name: 'Litha Coffee Loader', slug: 'litha-coffee-loader' },
+    ],
   },
   {
-    dates: { en: '2024', fr: '2024' },
-    title: { en: 'Baccalaureate, Mathematics (series C)', fr: 'Baccalauréat, série Mathématiques (C)' },
-    place: { en: 'Lycée Zemzem', fr: 'Lycée Zemzem' },
+    at: [2027, 2],
+    when: { en: 'February to July', fr: 'février à juillet' },
+    dates: { en: 'February to July 2027', fr: 'Février à juillet 2027' },
+    title: { en: 'Final-year internship', fr: 'Stage de fin d’études' },
+    place: { en: 'This place is open: it could be with you.', fr: 'La place est libre : pourquoi pas chez vous ?' },
+    open: true,
   },
 ]

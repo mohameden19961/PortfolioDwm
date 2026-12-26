@@ -58,11 +58,14 @@
   .bouton-vide:hover { background: var(--accent); color: var(--sur-accent); }
 }
 
-/* La carte s'ouvre une fois, du centre vers l'extérieur, puis reste calme. */
-@keyframes ouvrir { from { transform: scale(.55); opacity: 0; } }
-@keyframes poser { from { opacity: 0; transform: translateY(8px); } }
-.anneau { transform-origin: 500px 500px; animation: ouvrir .8s cubic-bezier(.2,.8,.2,1) backwards; }
-.etape { animation: poser .4s ease-out backwards; }
+/* Plateau tournant : les écrans du fond pâlissent, comme dans la brume. */
+.ecran { border-radius: .7rem; box-shadow: 0 .6rem 1.6rem rgb(10 27 56 / .22); }
+.ecran img { border-radius: .7rem; }
+.ecran::after { content: ""; position: absolute; inset: 0; border-radius: .7rem; background: var(--brume); opacity: var(--loin, 0); }
+
+/* Parcours : l'étape en cours de lecture ressort, les autres restent lisibles. */
+.etape-parcours { transition: color .25s; }
+.etape-parcours:not([data-now]) { color: var(--discret); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

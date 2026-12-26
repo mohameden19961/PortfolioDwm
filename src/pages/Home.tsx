@@ -2,11 +2,12 @@ import { Link } from 'react-router'
 import abdy from '../assets/people/abdy.webp'
 import ceremony from '../assets/people/ceremony.webp'
 import { ExternalLink } from '../components/ExternalLink'
-import { HeroMap } from '../components/HeroMap'
+import { Journey } from '../components/Journey'
 import { ProjectCard } from '../components/ProjectCard'
+import { ProjectStage } from '../components/ProjectStage'
 import { Mark } from '../components/Richat'
 import { Contact } from '../components/Contact'
-import { alsoLearned, awards, skills, steps } from '../data/journey'
+import { alsoLearned, awards, certificates, skills } from '../data/journey'
 import { profile } from '../data/profile'
 import { earlier, projects } from '../data/projects'
 import { ui } from '../data/ui'
@@ -28,9 +29,9 @@ function Hero() {
   const { t, lang } = useLang()
   return (
     <section aria-labelledby="name" className="overflow-clip border-b border-trait">
-      <div className="page grid items-center gap-x-10 gap-y-10 pt-7 pb-14 sm:pt-12 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,1fr)] lg:py-14">
+      <div className="page grid items-center gap-x-10 gap-y-10 pt-7 pb-14 sm:pt-12 lg:grid-cols-[minmax(0,.94fr)_minmax(0,1.06fr)] lg:py-14">
         <div className="relative z-10">
-          <h1 id="name" className="text-[clamp(2.75rem,8.2vw,6rem)] leading-[.95] font-extrabold tracking-[-0.04em]">{profile.name}</h1>
+          <h1 id="name" className="text-[clamp(2.75rem,7.2vw,5.4rem)] leading-[.95] font-extrabold tracking-[-0.04em]">{profile.name}</h1>
           <p className="mt-4 text-[clamp(1.25rem,2.4vw,1.75rem)] leading-tight font-semibold text-accent sm:mt-5">{t(profile.role)}</p>
           <p className="mt-4 max-w-[46ch] sm:text-lg">{t(profile.intro)}</p>
           <p className="mt-4 flex max-w-[46ch] items-start gap-3 font-semibold sm:mt-5">
@@ -42,10 +43,7 @@ function Hero() {
             <a href={profile.cv[lang]} download className="bouton bouton-vide">{t(ui.downloadCv)}</a>
           </div>
         </div>
-        <div>
-          <HeroMap />
-          <p className="relative z-10 mt-9 max-w-[44ch] text-[.9375rem] lg:mt-12 leading-snug text-discret lg:ml-2">{t(profile.mapNote)}</p>
-        </div>
+        <ProjectStage />
       </div>
     </section>
   )
@@ -124,10 +122,12 @@ function Skills() {
             </ul>
           </div>
         ))}
-        <div className="grid gap-x-12 gap-y-4 lg:grid-cols-[14rem_minmax(0,1fr)]">
-          <h3 className="text-2xl">{t(ui.alsoLearned)}</h3>
-          <p className="max-w-[62ch] border-t border-trait pt-5">{t(alsoLearned)}</p>
-        </div>
+        {([[ui.alsoLearned, alsoLearned], [ui.certificates, certificates]] as const).map(([title, text]) => (
+          <div key={title.en} className="grid gap-x-12 gap-y-4 lg:grid-cols-[14rem_minmax(0,1fr)]">
+            <h3 className="text-2xl">{t(title)}</h3>
+            <p className="border-t border-trait pt-4"><span className="block max-w-[62ch]">{t(text)}</span></p>
+          </div>
+        ))}
       </div>
     </section>
   )
@@ -139,26 +139,7 @@ function Path() {
     <section id="path" aria-labelledby="path-title" className="border-t border-trait">
       <div className="page py-20 sm:py-28">
         <Title id="path-title">{t(ui.path)}</Title>
-        <ol className="relative">
-          <span aria-hidden="true" className="absolute top-3 bottom-8 left-[.6875rem] border-l-[3px] border-dashed border-or" />
-          {steps.map((s) => (
-            <li key={s.title.en} className="relative grid gap-x-12 gap-y-1 pb-12 pl-12 last:pb-0 lg:grid-cols-[13rem_minmax(0,1fr)]">
-              <span aria-hidden="true" className={`absolute top-1 left-0 size-6 rounded-full border-[5px] border-or ${s.open ? 'bg-or' : 'bg-fond'}`} />
-              <p className="text-discret">{t(s.dates)}</p>
-              <div>
-                <h3 className="text-2xl">{t(s.title)}</h3>
-                <p className="mt-1.5">
-                  {s.open ? <a href="#contact" className="inline-flex min-h-11 items-center font-semibold text-accent lien">{t(s.place)}</a> : t(s.place)}
-                </p>
-                {s.points && (
-                  <ul className="mt-3 grid max-w-[66ch] list-disc gap-2 pl-5 marker:text-or">
-                    {s.points.map((p) => <li key={p.en}>{t(p)}</li>)}
-                  </ul>
-                )}
-              </div>
-            </li>
-          ))}
-        </ol>
+        <Journey />
       </div>
     </section>
   )

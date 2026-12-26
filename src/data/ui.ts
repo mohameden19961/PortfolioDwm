@@ -2,6 +2,7 @@
 export const ui = {
   skip: { en: 'Skip to content', fr: 'Aller au contenu' },
   menu: { en: 'Menu', fr: 'Menu' },
+  preview: { en: 'Project preview', fr: 'Aperçu des projets' },
   close: { en: 'Close', fr: 'Fermer' },
   mainNav: { en: 'Main menu', fr: 'Menu principal' },
   otherLang: { en: 'Français', fr: 'English' },
@@ -41,6 +42,8 @@ export const ui = {
     en: 'Each skill points to the work that shows it.',
     fr: 'Chaque compétence renvoie au travail qui la montre.',
   },
+  certificates: { en: 'Certificates', fr: 'Certifications' },
+  writeToMe: { en: 'Write to me', fr: 'M’écrire' },
   alsoLearned: { en: 'Also learned', fr: 'Appris aussi' },
   contactTitle: {
     en: 'Do you need an intern from February 2027?',
@@ -64,7 +67,7 @@ export const ui = {
   hard: { en: 'The hard part', fr: 'La partie difficile' },
   result: { en: 'The result', fr: 'Le résultat' },
   limits: { en: 'What is still missing', fr: 'Ce qui manque encore' },
-  notFoundTitle: { en: 'This page is not on the map', fr: 'Cette page n’est pas sur la carte' },
+  notFoundTitle: { en: 'This page does not exist', fr: 'Cette page n’existe pas' },
   notFoundText: {
     en: 'The address may have changed. You can go back to the home page or open one of the projects.',
     fr: 'L’adresse a peut-être changé. Vous pouvez revenir à l’accueil ou ouvrir un des projets.',
