@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { steps, type Step } from '../data/journey'
 import { ui } from '../data/ui'
 import { useLang, type Lang } from '../i18n'
+import { ExternalLink } from './ExternalLink'
 
 const FIRST = steps[0].at
 const LAST = steps[steps.length - 1].at
@@ -73,6 +74,11 @@ export function Journey() {
             <p className="text-discret">{t(s.dates)}</p>
             <h3 className="mt-2 text-[clamp(1.5rem,2.6vw,2.125rem)]">{t(s.title)}</h3>
             <p className="mt-2 font-semibold">{t(s.place)}</p>
+            {s.site && (
+              <ExternalLink href={s.site.url} className="mt-3 inline-flex min-h-11 items-center gap-1 rounded-full border border-trait px-4 font-semibold text-accent hover:border-accent">
+                {s.site.name}
+              </ExternalLink>
+            )}
             {s.points?.map((p) => <p key={p.en} className="mt-3 max-w-[56ch]">{t(p)}</p>)}
             {s.projects && (
               <p className="mt-2 flex flex-wrap gap-x-5">

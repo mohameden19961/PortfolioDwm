@@ -106,6 +106,8 @@ export type Step = {
   place: Text
   points?: Text[]
   projects?: { name: string; slug: string }[]
+  /** Site officiel du lieu, ouvert dans un nouvel onglet. */
+  site?: { name: string; url: string }
   open?: boolean
 }
 
@@ -152,9 +154,10 @@ export const steps: Step[] = [
   {
     at: [2026, 6],
     when: { en: 'June', fr: 'juin' },
-    dates: { en: 'June 2026, 4 weeks', fr: 'Juin 2026, 4 semaines' },
+    dates: { en: '2 months, from June 2026', fr: '2 mois, à partir de juin 2026' },
     title: { en: 'Developer intern', fr: 'Stagiaire développeur' },
     place: { en: 'Agence Numérique de l’État (State Digital Agency), Mauritania', fr: 'Agence Numérique de l’État (AN-ETAT), Mauritanie' },
+    site: { name: 'anetat.mr', url: 'https://www.anetat.mr/' },
     points: [
       {
         en: 'In a team of four students, we built a register of the applications used by the administration: multi-criteria search, a map of their dependencies and dashboards.',
