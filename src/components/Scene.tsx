@@ -96,7 +96,7 @@ function Pharmacy() {
         <Pack x={110} y={188} w={58} h={78} c={orange} /><Pack x={186} y={188} w={58} h={78} c={green} /><Pack x={250} y={188} w={58} h={78} c={green} /><Pack x={314} y={188} w={58} h={78} c={green} />
         <Flask x={452} y={188} w={50} h={98} c={amber} /><Flask x={512} y={188} w={44} h={74} c={amber} />
         <Pill x={600} y={188} c={blue} /><Pill x={664} y={188} c={blue} /><Pill x={632} y={168} c={orange} />
-        <Pack x={790} y={188} w={84} h={42} c={navy} /><Pack x={800} y={146} w={64} h={30} c={blue} />
+        <Pack x={766} y={188} w={84} h={42} c={navy} /><Pack x={776} y={146} w={64} h={30} c={blue} />
         <Pack x={1004} y={188} w={46} h={70} c={orange} /><Pill x={1054} y={188} c={blue} /><Flask x={1558} y={188} w={36} h={70} c={amber} />
         <path fill="var(--s2)" d="M0 200H1600V260H0Z" />
         <path fill="var(--s3)" d="M0 200H1600V208H0ZM198 208H202V260H198ZM398 208H402V260H398ZM598 208H602V260H598ZM798 208H802V260H798ZM998 208H1002V260H998ZM1198 208H1202V260H1198ZM1398 208H1402V260H1398Z" />
@@ -134,7 +134,7 @@ function Museum() {
         <path fill="var(--s5)" d="M196 380H304V396H292V500H208V396H196Z" />
       </Focal>
       <Ground>
-        {[20, 200, 380, 560, 740, 1566].map((x) => (
+        {[-9, 161, 331, 501, 671, 1566].map((x) => (
           <g key={x}>
             <path fill="var(--s1)" d={`M${x} 190V120a62 62 0 0 1 124 0V190Z`} />
             <path fill="var(--s2)" d={`M${x + 14} 190V120a48 48 0 0 1 96 0V190Z`} />
@@ -142,19 +142,19 @@ function Museum() {
         ))}
         <path fill="var(--s3)" d="M0 186H1600V260H0Z" />
         <path fill="var(--s4)" d="M0 186H1600V192H0ZM0 214H1600V217H0ZM280 192L180 260H188L286 192ZM520 192L462 260H470L526 192ZM760 192L744 260H752L766 192ZM1000 192L1026 260H1034L1006 192ZM1240 192L1308 260H1316L1246 192ZM1480 192L1590 260H1598L1486 192Z" />
-        <Exhibit x={124}>
+        <Exhibit x={90}>
           <rect x="33" y="84" width="30" height="56" rx="6" fill="var(--s5)" /><rect x="37" y="91" width="22" height="38" rx="2" fill="var(--s7)" /><circle cx="48" cy="134.5" r="2.5" fill="var(--s7)" />
         </Exhibit>
-        <Exhibit x={304}>
+        <Exhibit x={260}>
           <path fill="var(--s10)" d="M48 80C58 90 60 104 58 122H38C36 104 38 90 48 80Z" /><path fill="var(--s6)" d="M38 108L28 128H38ZM58 108L68 128H58ZM43 124H53L48 142Z" /><circle cx="48" cy="102" r="5" fill="var(--s7)" />
         </Exhibit>
-        <Exhibit x={484}>
+        <Exhibit x={430}>
           <path fill="var(--s8)" stroke="var(--s6)" strokeWidth="2.5" d="M48 104C38 94 26 93 16 97V134C26 130 38 131 48 140C58 131 70 130 80 134V97C70 93 58 94 48 104Z" /><path fill="none" stroke="var(--s5)" strokeWidth="2.5" strokeLinecap="round" d="M23 106C30 104 36 106 41 110M23 116C30 114 36 116 41 120M73 106C66 104 60 106 55 110M73 116C66 114 60 116 55 120" />
         </Exhibit>
-        <Exhibit x={664} imagined>
+        <Exhibit x={600} imagined>
           <path fill="var(--s10)" d="M20 140A28 28 0 0 1 76 140Z" /><path fill="var(--s7)" d="M41 140V128A7 7 0 0 1 55 128V140Z" /><path stroke="var(--s6)" strokeWidth="3" d="M48 112V88" /><path fill="var(--s6)" d="M48 86L64 92L48 98Z" />
         </Exhibit>
-        <Exhibit x={844} imagined>
+        <Exhibit x={770} imagined>
           <path fill="var(--s10)" d="M22 120H74C70 134 60 140 48 140C36 140 26 134 22 120Z" /><path stroke="var(--s5)" strokeWidth="3" d="M48 120V96" /><path fill="var(--s6)" d="M48 104C34 104 28 96 28 86C42 86 48 94 48 104ZM48 98C48 88 54 82 68 82C68 92 60 98 48 98Z" />
         </Exhibit>
         <g fill="var(--s5)">
