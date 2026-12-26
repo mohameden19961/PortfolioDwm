@@ -56,4 +56,4 @@ Elle demande une installation de LaTeX avec `latexmk`. Sans LaTeX, on peut aussi
 
 Le site est sur https://abdy-mohameden.vercel.app. Le projet Vercel est relié à ce dépôt : chaque envoi (`git push`) sur la branche principale met le site à jour. 
 
-Pendant la construction, `prerender.mjs` écrit chaque page en HTML complet, avec son titre, sa description, `sitemap.xml` et `robots.txt`, pour que Google puisse tout lire (`src/head.ts` et `src/entry-server.tsx`).
+Pendant la construction, `prerender.mjs` écrit chaque page en HTML complet, avec son titre, sa description, `sitemap.xml` et `robots.txt`, pour que Google puisse tout lire (`src/head.ts` et `src/entry-server.tsx`). Le fichier `public/258018d8a0b61adb15a0d3a842f3acd3.txt` est la clé IndexNow, qui permet de prévenir Bing après un changement : il doit rester public.
