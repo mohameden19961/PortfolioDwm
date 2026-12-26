@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { Route, Routes, useLocation } from 'react-router'
+import { Route, Routes, useLocation, useNavigationType } from 'react-router'
 import { Footer } from './components/Contact'
 import { Header } from './components/Header'
 import { useHead } from './head'
@@ -11,6 +11,7 @@ import { ProjectPage } from './pages/ProjectPage'
 /** Après un changement de page : va à l'ancre ou en haut, et place le focus pour les lecteurs d'écran. */
 function useArrival(main: React.RefObject<HTMLElement | null>) {
   const { pathname, hash, key } = useLocation()
+  const how = useNavigationType()
   const previous = useRef(pathname)
   useEffect(() => {
     const samePage = splitPath(previous.current).path === splitPath(pathname).path
@@ -19,8 +20,10 @@ function useArrival(main: React.RefObject<HTMLElement | null>) {
     const target = hash && document.getElementById(hash.slice(1))
     if (target) target.scrollIntoView(moved && !samePage ? { behavior: 'instant' } : undefined)
     else if (moved && !samePage) scrollTo({ top: 0, behavior: 'instant' })
+    // Clic sur le nom depuis l'accueil : remonte en haut. « Retour » (POP) garde la place mémorisée par le navigateur.
+    else if (!moved && !hash && how !== 'POP') scrollTo({ top: 0 })
     if (moved && !samePage) main.current?.focus({ preventScroll: true })
-  }, [pathname, hash, key, main])
+  }, [pathname, hash, key, how, main])
 }
 
 export function App() {
