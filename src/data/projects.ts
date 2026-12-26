@@ -26,6 +26,9 @@ import lit2s from '../assets/projects/litha-2-720.webp'
 
 export type Shot = { src: string; small?: string; smallWidth?: number; width: number; height: number; alt: Text; phone?: boolean }
 
+/** Vidéo lue dans le site. `length` : durée en minutes et secondes. */
+export type Video = { src: string; poster: string; width: number; height: number; length: string }
+
 export type Project = {
   slug: string
   name: string
@@ -37,6 +40,7 @@ export type Project = {
   tools: string[]
   links: { site?: string; code?: string; npm?: string }
   shots: Shot[]
+  video?: Video
   problem: Text
   work: Text[]
   hard: Text

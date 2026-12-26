@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router'
 import { Contact } from '../components/Contact'
 import { ProjectLinks } from '../components/ProjectCard'
 import { Shot } from '../components/Shot'
+import { VideoPlayer } from '../components/Video'
 import { profile } from '../data/profile'
 import { projects } from '../data/projects'
 import { ui } from '../data/ui'
@@ -46,7 +47,11 @@ function CaseStudy({ index }: { index: number }) {
         </dl>
         {project.note && <p className="mt-6 max-w-[70ch] text-discret">{t(project.note)}</p>}
 
-        <div className="mt-10"><Shot shot={cover} sizes="(min-width: 1248px) 73rem, 100vw" eager /></div>
+        <div className="mt-10">
+          {project.video
+            ? <VideoPlayer video={project.video} name={project.name} className="rounded-lg border border-trait" />
+            : <Shot shot={cover} sizes="(min-width: 1248px) 73rem, 100vw" eager />}
+        </div>
 
         <div className="mt-14">
           <section className={block}><h2 className={h2}>{t(ui.problem)}</h2><p className="max-w-[66ch] text-lg">{t(project.problem)}</p></section>

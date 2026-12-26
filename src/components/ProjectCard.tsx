@@ -4,6 +4,7 @@ import { ui } from '../data/ui'
 import { useLang } from '../i18n'
 import { ExternalLink } from './ExternalLink'
 import { Shot } from './Shot'
+import { VideoButton } from './Video'
 
 export function ProjectLinks({ project, className = '' }: { project: Project; className?: string }) {
   const { t } = useLang()
@@ -41,6 +42,7 @@ export function ProjectCard({ project, lead = false }: { project: Project; lead?
         <p className="mt-4 max-w-[52ch]"><span className="font-semibold">{t(ui.myRole)}{t({ en: ': ', fr: ' : ' })}</span>{t(project.role)}.</p>
         <p className="mt-1 max-w-[52ch] text-discret">{project.tools.slice(0, 4).join(', ')}</p>
         <div className="mt-3 flex flex-wrap items-center gap-x-6">
+          <VideoButton project={project} className="relative z-10 mr-2 mb-1 inline-flex min-h-11 items-center gap-2 rounded-full bg-accent pr-5 pl-4 font-semibold text-sur-accent hover:bg-texte hover:text-fond" />
           <span aria-hidden="true" className="inline-flex min-h-11 items-center font-semibold text-accent lien">{t(ui.readCase)}</span>
           <ProjectLinks project={project} className="relative z-10" />
         </div>
