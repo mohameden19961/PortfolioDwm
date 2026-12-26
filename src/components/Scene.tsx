@@ -74,14 +74,27 @@ function Pill({ x, y, c }: { x: number; y: number; c: string }) {
   )
 }
 
+/** La coupe d'Hygie, symbole de la pharmacie : le serpent tourne autour du pied, passe derrière la coupe et se penche pour boire. */
+function Hygieia({ cup, snake }: { cup: string; snake: string }) {
+  return (
+    <g transform="translate(207 6) scale(.86)">
+      <path fill="none" stroke={snake} strokeWidth="8" d="M75 22C73 12 65 7 54 7C41 7 31 16 31 29C31 48 68 44 68 57C68 67 34 61 34 71" />
+      <path fill={cup} d="M13 30H87A2.5 2.5 0 0 1 87 35H86C84 48 70 55 54 56V84C54 92 71 90 72 97H28C29 90 46 92 46 84V56C30 55 16 48 14 35H13A2.5 2.5 0 0 1 13 30Z" />
+      <path fill="none" stroke={snake} strokeWidth="8" strokeLinecap="round" d="M34 70C34 80 58 73 67 81" />
+      <path fill={snake} d="M69 17C70 11 81 11 82 18C83 24 80 30 76 30S68 23 69 17Z" />
+      <circle cx="77.5" cy="19" r="1.8" fill="var(--s10)" />
+    </g>
+  )
+}
+
 /** Une armoire de pharmacie et son comptoir. La boîte orange est celle qui périme en premier : c'est elle qu'on vend. */
 function Pharmacy() {
   const [navy, blue, green, orange, amber] = ['var(--s4)', 'var(--s5)', 'var(--s6)', 'var(--s7)', 'var(--s11)']
   return (
     <>
       <Focal>
-        <rect x="40" y="10" width="420" height="490" rx="18" fill="var(--s10)" />
-        <path fill={green} d="M240 24H260V42H278V62H260V80H240V62H222V42H240Z" />
+        <rect x="40" width="420" height="500" rx="18" fill="var(--s10)" />
+        <Hygieia cup="var(--s12)" snake={navy} />
         <rect x="62" y="96" width="376" height="318" fill="var(--s9)" />
         <Pack x={78} y={192} w={50} h={78} c={blue} /><Pack x={132} y={192} w={38} h={62} c={navy} /><Pack x={174} y={192} w={56} h={70} c={green} />
         <Flask x={250} y={192} w={42} h={80} c={amber} /><Flask x={298} y={192} w={42} h={66} c={amber} /><Pack x={356} y={192} w={64} h={52} c={blue} />

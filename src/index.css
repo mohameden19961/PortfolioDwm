@@ -78,11 +78,11 @@
 
 .scene-pharmacy {
   --ciel: #f3fafb; --horizon: #d2ebec;
-  --s1: #e3f2f2; --s2: #8cc6c4; --s3: #72b1b0; --s4: #17406e; --s5: #4391cf; --s6: #1d9473; --s7: #f0953a; --s8: #ffffff; --s9: #b9dcdf; --s10: #fbfefe; --s11: #c0763a;
+  --s1: #e3f2f2; --s2: #8cc6c4; --s3: #72b1b0; --s4: #17406e; --s5: #4391cf; --s6: #1d9473; --s7: #f0953a; --s8: #ffffff; --s9: #b9dcdf; --s10: #fbfefe; --s11: #c0763a; --s12: #1d9473;
 }
 [data-theme=dark] .scene-pharmacy {
   --ciel: #0a1428; --horizon: #12303d;
-  --s1: #3b6a74; --s2: #1f4a54; --s3: #173b44; --s4: #7590b8; --s5: #2f6fa6; --s6: #1f7f66; --s7: #d98a3a; --s8: #c5d6de; --s9: #0f2833; --s10: #27505b; --s11: #8d5a33;
+  --s1: #3b6a74; --s2: #1f4a54; --s3: #173b44; --s4: #7590b8; --s5: #2f6fa6; --s6: #1f7f66; --s7: #d98a3a; --s8: #c5d6de; --s9: #0f2833; --s10: #27505b; --s11: #8d5a33; --s12: #3dbd96;
 }
 .scene-museum {
   --ciel: #f5f7fe; --horizon: #dce4f6;
