@@ -41,4 +41,4 @@ Elle demande une installation de LaTeX avec `latexmk`. Sans LaTeX, on peut aussi
 
 ## Mettre en ligne
 
-Sur Vercel, importer le dépôt et garder les réglages proposés pour Vite. `vercel.json` permet d'ouvrir directement une étude de cas.
+Le site est sur https://abdy-mohameden.vercel.app. Le projet Vercel est relié à ce dépôt : chaque envoi (`git push`) sur la branche principale met le site à jour. `vercel.json` permet d'ouvrir directement une étude de cas.

@@ -35,8 +35,8 @@
 % --- À compléter si besoin, puis relancer la compilation ---
 % Le téléphone est vide car le PDF est public sur le site.
 \newcommand{\telephone}{}
-% Adresse du portfolio, une fois le site en ligne (exemple : https://...).
-\newcommand{\portfolio}{}
+% Adresse du portfolio, sans https:// (vide : rien ne s'affiche).
+\newcommand{\portfolio}{abdy-mohameden.vercel.app}
 
 \newcommand{\entete}[2]{%
   {\huge\bfseries Abdy Mohameden}\par\vspace{0.2em}
@@ -44,4 +44,4 @@
   #2\ifdefempty{\telephone}{}{\ | \telephone}\ | \href{mailto:abdymohameden439@gmail.com}{abdymohameden439@gmail.com}\par
   \href{https://www.linkedin.com/in/abdy-mohameden-06953a329/}{linkedin.com/in/abdy-mohameden-06953a329} |
   \href{https://github.com/mohameden19961}{github.com/mohameden19961}%
-  \ifdefempty{\portfolio}{}{\ | \href{\portfolio}{\portfolio}}\par}
+  \ifdefempty{\portfolio}{}{\ | \href{https://\portfolio}{\portfolio}}\par}
