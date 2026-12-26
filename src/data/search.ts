@@ -57,7 +57,7 @@ const entries: Entry[] = [
   section('awards', ui.awardsIntro, 'medals podiums médailles hackathon'),
   section('skills', ui.skillsIntro, 'tools outils stack technologies'),
   section('path', profile.availability, 'education studies school career formation études école expérience'),
-  section('contact', same(profile.email), 'e-mail mail address hire message internship job freelance adresse courriel recruter écrire stage emploi', [ui.contactTitle, ui.contactText]),
+  section('contact', same(profile.email), 'e-mail email mail address hire message internship job freelance adresse courriel recruter écrire stage emploi', [ui.contactTitle, ui.contactText]),
   { kind: ui.kinds.link, title: ui.openCv, detail: profile.role, href: profile.cv, words: 'resume résumé curriculum vitae download télécharger' },
   { kind: ui.kinds.link, title: same('LinkedIn'), detail: same(profile.name), href: same(profile.linkedin), words: 'profile profil' },
   { kind: ui.kinds.link, title: ui.githubProfile, detail: same('mohameden19961'), href: same(profile.github), words: 'code' },

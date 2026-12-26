@@ -59,14 +59,18 @@ function Hero() {
 
 function Projects() {
   const { t } = useLang()
+  // Le premier en grand, puis deux par ligne ; s'il en reste un seul à la fin, il prend toute la largeur.
   const [first, ...rest] = projects
+  const alone = rest.length % 2 ? rest[rest.length - 1] : undefined
+  const pairs = alone ? rest.slice(0, -1) : rest
   return (
     <section id="projects" aria-labelledby="projects-title" className="page py-20 sm:py-28">
       <Title id="projects-title" intro={t(ui.projectsIntro)}>{t(ui.projects)}</Title>
       <ProjectCard project={first} lead />
       <div className="mt-20 grid gap-x-12 gap-y-16 md:grid-cols-2">
-        {rest.map((p) => <ProjectCard key={p.slug} project={p} />)}
+        {pairs.map((p) => <ProjectCard key={p.slug} project={p} />)}
       </div>
+      {alone && <div className="mt-16 md:mt-20"><ProjectCard project={alone} lead /></div>}
       <h3 className="mt-24 text-2xl">{t(ui.earlier)}</h3>
       <ul className="mt-6 grid gap-x-12 gap-y-6 md:grid-cols-3">
         {earlier.map((e) => (

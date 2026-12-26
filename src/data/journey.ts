@@ -73,7 +73,7 @@ export const skills: SkillGroup[] = [
     rows: [
       { skills: same('Java, Spring Boot, PostgreSQL, Docker'), proofs: [internship] },
       { skills: same('Python, MySQL'), proofs: [pharmacie] },
-      { skills: same('Node.js, Express'), proofs: [{ label: { en: 'Exam monitoring, group project', fr: 'Surveillance d’examens, projet de groupe' } }] },
+      { skills: same('Node.js, Express'), proofs: [{ label: same('CinéScope'), slug: 'cinescope' }, { label: { en: 'Exam monitoring, group project', fr: 'Surveillance d’examens, projet de groupe' } }] },
       { skills: same('PHP, MySQL'), proofs: [{ label: { en: 'Patient records, group project', fr: 'Dossiers patients, projet de groupe' } }] },
     ],
   },

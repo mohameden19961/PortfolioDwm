@@ -108,6 +108,14 @@
   --ciel: #0a1428; --horizon: #33241f;
   --s1: #7a5436; --s2: #573a25; --s3: #452c1b; --s4: #6d4329; --s5: #24150c; --s6: #ea8a35; --s7: #4a2814; --s8: #a06d42; --s9: #ecdcc2; --s10: #ffffff1f; --s11: #8b6c50; --s12: #9a8a78; --s13: #46b978;
 }
+.scene-cinema {
+  --ciel: #fff9f7; --horizon: #fbe1dc;
+  --s1: #f3c9c4; --s2: #cf2f45; --s3: #a81f35; --s4: #fffdfa; --s5: #22305c; --s6: #d8475a; --s7: #b9304a; --s8: #f2b53c; --s9: #3f7fd0; --s10: #1f9476; --s11: #ea7f3a; --s12: #8c2238; --s13: #dd9a22; --s14: #22305c;
+}
+[data-theme=dark] .scene-cinema {
+  --ciel: #0a1428; --horizon: #33192a;
+  --s1: #42202f; --s2: #a52a3f; --s3: #7c1c30; --s4: #e9e2dc; --s5: #17213f; --s6: #8f2f42; --s7: #6d2133; --s8: #e0a63c; --s9: #3568ab; --s10: #1f7f66; --s11: #cf7038; --s12: #3c1522; --s13: #b98426; --s14: #6076b0;
+}
 
 /* Plateau tournant : les écrans du fond pâlissent, comme dans la brume. */
 .ecran { border-radius: .7rem; box-shadow: 0 .6rem 1.6rem rgb(10 27 56 / .22); }

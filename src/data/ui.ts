@@ -35,8 +35,8 @@ export const ui = {
   openCv: { en: 'View my CV (PDF)', fr: 'Voir mon CV (PDF)' },
   myCv: { en: 'My CV (PDF)', fr: 'Mon CV (PDF)' },
   projectsIntro: {
-    en: 'Five projects, with what I did myself in each one.',
-    fr: 'Cinq projets, avec ce que j’ai fait moi-même dans chacun.',
+    en: 'Six projects, with what I did myself in each one.',
+    fr: 'Six projets, avec ce que j’ai fait moi-même dans chacun.',
   },
   watchVideo: { en: 'Watch the video', fr: 'Voir la vidéo' },
   videoIn: {

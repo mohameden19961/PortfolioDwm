@@ -30,6 +30,13 @@ import lit1 from '../assets/projects/litha-1.webp'
 import lit1s from '../assets/projects/litha-1-720.webp'
 import lit2 from '../assets/projects/litha-2.webp'
 import lit2s from '../assets/projects/litha-2-720.webp'
+import cin1 from '../assets/projects/cinescope-1.webp'
+import cin1s from '../assets/projects/cinescope-1-720.webp'
+import cin2 from '../assets/projects/cinescope-2.webp'
+import cin2s from '../assets/projects/cinescope-2-720.webp'
+import cin3 from '../assets/projects/cinescope-3.webp'
+import cin4 from '../assets/projects/cinescope-4.webp'
+import cin4s from '../assets/projects/cinescope-4-720.webp'
 
 export type Shot = { src: string; small?: string; smallWidth?: number; width: number; height: number; alt: Text; phone?: boolean }
 
@@ -291,6 +298,48 @@ export const projects: Project[] = [
     note: {
       en: 'I coded on a friend’s computer that night, so the commits carry my friend’s name.',
       fr: 'Cette nuit-là, j’ai codé sur l’ordinateur d’un ami : les commits portent donc son nom.',
+    },
+  },
+  {
+    slug: 'cinescope',
+    name: 'CinéScope',
+    pitch: {
+      en: 'Find the next series to watch: live ratings, genres, search and a list of favourites.',
+      fr: 'Trouver la prochaine série à regarder : notes en direct, genres, recherche et favoris.',
+    },
+    role: { en: 'Idea, design and choices. The code was written with the help of AI', fr: 'Idée, design et choix. Le code a été écrit avec l’aide de l’IA' },
+    context: { en: 'Personal project', fr: 'Projet personnel' },
+    when: { en: '8 to 10 December 2026', fr: '8 au 10 décembre 2026' },
+    tools: ['JavaScript', 'HTML', 'CSS', 'Node.js', 'Express', 'Nodemailer'],
+    links: { site: 'https://cinescopeabdy.vercel.app', code: 'https://github.com/mohameden19961/cinescope' },
+    scene: 'cinema',
+    shots: [
+      wide(cin1, cin1s, { en: 'Catalogue: posters with their rating and a heart to save them, below seven genres and a sort menu.', fr: 'Catalogue : des affiches avec leur note et un cœur pour les garder, sous sept genres et un menu de tri.' }),
+      phone(cin3, { en: 'The same catalogue on a phone, two posters per row.', fr: 'Le même catalogue sur téléphone, deux affiches par ligne.' }),
+      wide(cin2, cin2s, { en: 'Home page: the title “Trouvez votre prochain coup de cœur”, the search box and the best-rated series.', fr: 'Accueil : le titre « Trouvez votre prochain coup de cœur », la recherche et la série la mieux notée.' }),
+      wide(cin4, cin4s, { en: 'Details of a series: poster, genres, rating, summary and two lists to save it.', fr: 'Fiche d’une série : affiche, genres, note, résumé et deux listes pour la garder.' }),
+    ],
+    problem: {
+      en: 'You want to start a series tonight, but which one? The ratings, the genre and the summary should be side by side, with a place to keep the titles that look good.',
+      fr: 'On veut commencer une série ce soir, mais laquelle ? Les notes, le genre et le résumé doivent être au même endroit, avec une liste pour garder les titres qui donnent envie.',
+    },
+    work: [
+      { en: 'A catalogue that loads 240 titles at once from the TVmaze database, with seven genres, three ways to sort and a button to load more.', fr: 'Un catalogue qui charge 240 titres d’un coup depuis la base TVmaze, avec sept genres, trois tris et un bouton pour en charger plus.' },
+      { en: 'A search that updates while you type, and a “Surprise” button that opens a random series.', fr: 'Une recherche qui se met à jour pendant la frappe, et un bouton « Surprise » qui ouvre une série au hasard.' },
+      { en: 'Favourites and a “watch later” list, still there after closing the page, with no account to create.', fr: 'Des favoris et une liste « à voir plus tard », gardés après la fermeture de la page, sans compte à créer.' },
+      { en: 'Light and dark colours, and a contact form with six types of message.', fr: 'Des couleurs claires et sombres, et un formulaire de contact avec six types de message.' },
+    ],
+    hard: {
+      en: 'A web page cannot send an e-mail without showing its password to everyone. The form talks to a small function on the server, which checks the message, sends it and keeps the password out of the page. Making it work online, and not only on my computer, took several corrections.',
+      fr: 'Une page web ne peut pas envoyer d’e-mail sans montrer son mot de passe à tout le monde. Le formulaire parle donc à une petite fonction sur le serveur, qui vérifie le message, l’envoie et garde le mot de passe hors de la page. La faire marcher en ligne, et pas seulement sur mon ordinateur, a demandé plusieurs corrections.',
+    },
+    result: {
+      en: 'Online after three days, written in plain JavaScript without a framework. On a phone, the page fits the screen without sideways scrolling.',
+      fr: 'En ligne après trois jours, en JavaScript simple, sans framework. Sur téléphone, la page tient dans l’écran, sans défilement de côté.',
+    },
+    limits: {
+      en: 'TVmaze covers series, not films, and its summaries are in English while the site is in French. The favourites stay on one device.',
+      fr: 'TVmaze couvre les séries, pas les films, et ses résumés sont en anglais alors que le site est en français. Les favoris restent sur un seul appareil.',
     },
   },
 ]

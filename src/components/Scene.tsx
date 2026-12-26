@@ -255,8 +255,71 @@ function Coffee() {
   )
 }
 
+/** Affiche de 80 × 122 : une couleur, un dessin simple et deux lignes de texte. */
+function Poster({ x, y, c, children }: { x: number; y: number; c: string; children: ReactNode }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <rect width="80" height="122" rx="5" fill={c} />
+      {children}
+      <path stroke="var(--s4)" strokeWidth="5" strokeLinecap="round" d="M14 100H52M14 111H38" opacity=".85" />
+    </g>
+  )
+}
+
+/** Dossiers vus de derrière, posés jusqu'au bas du dessin. */
+function Seats({ from, step, top, chosen }: { from: number; step: number; top: number; chosen?: number }) {
+  const w = step - 12
+  return Array.from({ length: Math.ceil((1600 - from) / step) }, (_, i) => {
+    const gold = i === chosen
+    return (
+      <g key={i} transform={`translate(${from + step * i} ${top})`}>
+        <path fill={gold ? 'var(--s8)' : 'var(--s6)'} d={`M0 260V26Q0 0 26 0H${w - 26}Q${w} 0 ${w} 26V260Z`} />
+        <path fill={gold ? 'var(--s13)' : 'var(--s7)'} d={`M12 260V34Q12 14 32 14H${w - 32}Q${w - 12} 14 ${w - 12} 34V260Z`} />
+      </g>
+    )
+  })
+}
+
+/** Une salle de cinéma : l'écran montre les affiches du catalogue, le cœur marque le favori, et la place dorée est libre. */
+function Cinema() {
+  const [navy, blue, green, orange, gold, light] = ['var(--s5)', 'var(--s9)', 'var(--s10)', 'var(--s11)', 'var(--s8)', 'var(--s4)']
+  return (
+    <>
+      <Focal>
+        <g transform="translate(22 22) scale(.956)">
+          <rect x="8" y="40" width="484" height="460" fill="var(--s1)" />
+          <rect x="40" y="62" width="420" height="312" rx="8" fill={light} />
+          <Poster x={66} y={86} c={blue}><circle cx="40" cy="44" r="18" fill={gold} /><ellipse cx="40" cy="44" rx="31" ry="8" fill="none" stroke={light} strokeWidth="4" transform="rotate(-18 40 44)" /></Poster>
+          <Poster x={162} y={86} c={orange}><path fill={light} d="M8 82L34 38L48 60L56 48L72 82Z" /><circle cx="58" cy="28" r="9" fill={gold} /></Poster>
+          <Poster x={258} y={86} c={navy}><circle cx="36" cy="42" r="17" fill="none" stroke={light} strokeWidth="6" /><path stroke={light} strokeWidth="8" strokeLinecap="round" d="M50 56L62 70" /></Poster>
+          <Poster x={354} y={86} c={green}><path fill={light} d="M20 78V46L40 26L60 46V78Z" /><path fill={gold} d="M34 78V58H46V78Z" /></Poster>
+          <Poster x={66} y={228} c={green}><path fill={light} d="M44 18L20 56H37L32 84L60 42H42Z" /></Poster>
+          <Poster x={162} y={228} c={navy}><path fill={gold} d="M16 66V34L29 48L40 26L51 48L64 34V66Z" /><path stroke={gold} strokeWidth="6" strokeLinecap="round" d="M19 78H61" /></Poster>
+          <rect x="251" y="221" width="94" height="136" rx="10" fill={gold} />
+          <Poster x={258} y={228} c="var(--s2)"><path fill={light} d="M40 76C18 60 14 48 14 40C14 28 23 22 30 22C35 22 38 25 40 29C42 25 45 22 50 22C57 22 66 28 66 40C66 48 62 60 40 76Z" /></Poster>
+          <Poster x={354} y={228} c={blue}><path fill={light} d="M22 82V44A18 18 0 0 1 58 44V82L49 74L40 82L31 74Z" /><circle cx="33" cy="46" r="4" fill={navy} /><circle cx="47" cy="46" r="4" fill={navy} /></Poster>
+          <path fill="var(--s2)" d="M0 30H62C60 170 52 330 26 500H0ZM500 30H438C440 170 448 330 474 500H500Z" />
+          <path fill="none" stroke="var(--s3)" strokeWidth="7" strokeLinecap="round" d="M18 70C18 220 14 360 8 480M42 70C40 220 34 340 20 470M482 70C482 220 486 360 492 480M458 70C460 220 466 340 480 470" />
+          <path fill="var(--s2)" d="M0 14H500V52Q469 92 437.500 52Q406 92 375 52Q344 92 312.500 52Q281 92 250 52Q219 92 187.500 52Q156 92 125 52Q94 92 62.500 52Q31 92 0 52Z" />
+          <path fill="var(--s3)" d="M0 14H500V28H0Z" />
+        </g>
+      </Focal>
+      <Ground>
+        <path fill="var(--s12)" d="M0 172H1600V260H0Z" />
+        <g fill="var(--s14)" transform="translate(0 8)"><circle cx="558" cy="92" r="21" /><path d="M524 150C524 126 538 116 558 116C578 116 592 126 592 150Z" /><circle cx="652" cy="98" r="19" /><path d="M620 150C620 130 634 121 652 121C670 121 684 130 684 150Z" /></g>
+        <g transform="translate(700 76) scale(.75)">
+          <path fill={light} d="M4 26H60L52 92H12Z" /><path fill="var(--s2)" d="M14 26H24L26 92H19ZM40 26H50L45 92H38Z" />
+          <g fill={gold}><circle cx="12" cy="22" r="10" /><circle cx="27" cy="14" r="12" /><circle cx="43" cy="16" r="11" /><circle cx="54" cy="24" r="8" /></g>
+        </g>
+        <Seats from={-34} step={92} top={138} />
+        <Seats from={-70} step={136} top={192} chosen={7} />
+      </Ground>
+    </>
+  )
+}
+
 /** Le dessin en haut de chaque étude de cas. Ses couleurs, claires et sombres, sont dans index.css. */
-const art = { sahara: Sahara, pharmacy: Pharmacy, museum: Museum, space: Space, coffee: Coffee }
+const art = { sahara: Sahara, pharmacy: Pharmacy, museum: Museum, space: Space, coffee: Coffee, cinema: Cinema }
 export type SceneName = keyof typeof art
 
 export function Scene({ name }: { name: SceneName }) {

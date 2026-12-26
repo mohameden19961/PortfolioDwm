@@ -193,15 +193,15 @@ export function ProjectStage() {
         onBlur={() => setFocused(false)}
         className="relative z-10 max-sm:-mt-6 sm:mt-6"
       >
-        {/* Sur téléphone, cinq traits à la place des noms : le nom du projet affiché est écrit dessous. */}
-        <ul className="flex gap-x-1.5 sm:flex-wrap sm:gap-x-5 max-md:max-w-[27rem] max-sm:max-w-none lg:max-xl:max-w-[27rem] xl:-mr-8 xl:flex-nowrap xl:justify-between xl:gap-x-3">
+        {/* Sur téléphone, des traits à la place des noms : le nom du projet affiché est écrit dessous. */}
+        <ul className="flex gap-x-1.5 sm:flex-wrap sm:gap-x-5 max-md:max-w-[27rem] max-sm:max-w-none md:max-lg:flex-nowrap md:max-lg:justify-between md:max-lg:gap-x-2 lg:max-xl:max-w-[27rem] xl:-mr-8 xl:flex-nowrap xl:justify-between xl:gap-x-2">
           {projects.map((p, i) => (
             <li key={p.slug} className="max-sm:flex-1">
               <button
                 type="button"
                 aria-pressed={i === active}
                 onClick={() => show(i)}
-                className={`relative min-h-11 border-b-[3px] text-base font-semibold whitespace-nowrap max-sm:w-full xl:text-[.9375rem] ${i === active ? 'border-trait text-texte' : 'border-transparent text-discret hover:border-trait hover:text-texte max-sm:border-colonne'}`}
+                className={`relative min-h-11 border-b-[3px] text-base font-semibold whitespace-nowrap max-sm:w-full md:max-lg:text-[.9375rem] md:max-lg:tracking-[-.015em] xl:text-sm xl:tracking-[-.015em] ${i === active ? 'border-trait text-texte' : 'border-transparent text-discret hover:border-trait hover:text-texte max-sm:border-colonne'}`}
               >
                 <span className="max-sm:sr-only">{p.name}</span>
                 {i === active && (
