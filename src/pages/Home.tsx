@@ -2,6 +2,7 @@ import { useCallback, useRef, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import ceremony from '../assets/people/ceremony.webp'
 import { About } from '../components/About'
+import { Certificates } from '../components/Certificates'
 import { ExternalLink } from '../components/ExternalLink'
 import { Journey } from '../components/Journey'
 import { ProjectCard } from '../components/ProjectCard'
@@ -10,7 +11,7 @@ import { Ranking } from '../components/Ranking'
 import { SkillList } from '../components/SkillList'
 import { Mark } from '../components/Richat'
 import { Contact } from '../components/Contact'
-import { alsoLearned, awards, certificates, github, skillNames, skills } from '../data/journey'
+import { alsoLearned, awards, github, skillNames, skills } from '../data/journey'
 import { profile } from '../data/profile'
 import { earlier, projects } from '../data/projects'
 import { anchor } from '../data/search'
@@ -180,9 +181,18 @@ function Skills() {
         <SkillGroup id={anchor('skill', ui.alsoLearned.en)} title={t(ui.alsoLearned)}>
           <div className="border-t border-trait pt-3"><SkillList list={alsoLearned} /></div>
         </SkillGroup>
-        <SkillGroup id={anchor('skill', ui.certificates.en)} title={t(ui.certificates)}>
-          <p className="border-t border-trait pt-4"><span className="block max-w-[62ch]">{t(certificates)}</span></p>
-        </SkillGroup>
+      </div>
+    </section>
+  )
+}
+
+function Proofs() {
+  const { t } = useLang()
+  return (
+    <section id="certificates" aria-labelledby="certificates-title" className="overflow-clip bg-brume">
+      <div className="page py-20 sm:py-28">
+        <Title id="certificates-title" intro={t(ui.certificatesIntro)}>{t(ui.certificates)}</Title>
+        <Certificates />
       </div>
     </section>
   )
@@ -191,7 +201,7 @@ function Skills() {
 function Path() {
   const { t } = useLang()
   return (
-    <section id="path" aria-labelledby="path-title" className="border-t border-trait">
+    <section id="path" aria-labelledby="path-title">
       <div className="page py-20 sm:py-28">
         <Title id="path-title">{t(ui.path)}</Title>
         <Journey />
@@ -201,5 +211,5 @@ function Path() {
 }
 
 export function Home() {
-  return <><Hero /><About /><Projects /><Github /><Awards /><Skills /><Path /><Contact /></>
+  return <><Hero /><About /><Projects /><Github /><Awards /><Skills /><Proofs /><Path /><Contact /></>
 }

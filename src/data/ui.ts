@@ -18,6 +18,7 @@ export const ui = {
     project: { en: 'Project', fr: 'Projet' },
     skill: { en: 'Skill', fr: 'Compétence' },
     award: { en: 'Award', fr: 'Prix' },
+    certificate: { en: 'Certificate', fr: 'Certification' },
     step: { en: 'Experience', fr: 'Parcours' },
     section: { en: 'Section', fr: 'Rubrique' },
     link: { en: 'Link', fr: 'Lien' },
@@ -87,6 +88,13 @@ export const ui = {
     fr: 'Chaque compétence renvoie au travail qui la montre.',
   },
   certificates: { en: 'Certificates', fr: 'Certifications' },
+  certificatesIntro: {
+    en: 'Four courses and exams. Open any of them to read the document.',
+    fr: 'Quatre cours et examens. Ouvrez-en un pour lire le document.',
+  },
+  certificateOf: { en: 'Certificate:', fr: 'Certificat :' },
+  checkAt: { en: 'Check it on', fr: 'Vérifier sur' },
+  fullImage: { en: 'Full-size image', fr: 'Image en grand' },
   writeToMe: { en: 'Write to me', fr: 'M’écrire' },
   alsoLearned: { en: 'Also learned', fr: 'Appris aussi' },
   contactTitle: {

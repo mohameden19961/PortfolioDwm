@@ -1,5 +1,6 @@
 import type { Lang, Text } from '../i18n'
-import { alsoLearned, awards, certificates, github, skillNames, skills, steps } from './journey'
+import { certificates } from './certificates'
+import { alsoLearned, awards, github, skillNames, skills, steps } from './journey'
 import { profile } from './profile'
 import { earlier, projects } from './projects'
 import { ui } from './ui'
@@ -24,10 +25,10 @@ export const fold = (s: string) =>
   Array.from({ length: s.length }, (_, i) => s[i].normalize('NFD')[0].toLowerCase()[0]).join('').replace(/\s/g, ' ').replace(/’/g, "'")
 
 /** Adresse d'un élément précis de l'accueil : `skill-react-typescript`. */
-export const anchor = (kind: 'skill' | 'award' | 'step' | 'early', name: string) =>
+export const anchor = (kind: 'skill' | 'award' | 'step' | 'early' | 'certificate', name: string) =>
   `${kind}-${fold(name).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`
 
-const section = (id: 'about' | 'projects' | 'awards' | 'skills' | 'path' | 'contact', detail: Text, words: string, more?: Text[]): Entry =>
+const section = (id: 'about' | 'projects' | 'awards' | 'skills' | 'certificates' | 'path' | 'contact', detail: Text, words: string, more?: Text[]): Entry =>
   ({ kind: ui.kinds.section, title: ui[id], detail, href: same(`/#${id}`), words, more })
 
 const entries: Entry[] = [
@@ -40,8 +41,11 @@ const entries: Entry[] = [
     detail: { en: row.proofs.map((p) => p.label.en).join(', '), fr: row.proofs.map((p) => p.label.fr).join(', ') },
   }))),
   { kind: ui.kinds.skill, title: ui.alsoLearned, detail: skillNames(alsoLearned), href: same(`/#${anchor('skill', ui.alsoLearned.en)}`) },
-  { kind: ui.kinds.skill, title: ui.certificates, detail: certificates, href: same(`/#${anchor('skill', ui.certificates.en)}`), words: 'certifications diplomas diplômes' },
   { kind: ui.kinds.skill, title: ui.design, detail: ui.designIntro, href: same('/projects/mauritanie-explorer#design'), words: 'design system style guide charte graphique maquettes mockups couleurs colours colors' },
+  ...certificates.map((c): Entry => ({
+    kind: ui.kinds.certificate, title: c.title, href: same(`/#${anchor('certificate', c.slug)}`), words: 'certificate certificat certification',
+    detail: { en: `${c.issuer.en}. ${c.date.en}`, fr: `${c.issuer.fr}. ${c.date.fr}` }, more: [c.about],
+  })),
   ...awards.map((a): Entry => ({
     kind: ui.kinds.award, title: same(a.title), href: same(`/#${anchor('award', a.title)}`), words: 'award medal hackathon prix médaille concours',
     detail: { en: `${a.place.en}, ${a.event.en}`, fr: `${a.place.fr}, ${a.event.fr}` }, more: [a.detail],
@@ -56,6 +60,7 @@ const entries: Entry[] = [
   section('projects', ui.projectsIntro, 'work travaux portfolio'),
   section('awards', ui.awardsIntro, 'medals podiums médailles hackathon'),
   section('skills', ui.skillsIntro, 'tools outils stack technologies'),
+  section('certificates', ui.certificatesIntro, 'certifications diplomas diplômes'),
   section('path', profile.availability, 'education studies school career formation études école expérience'),
   section('contact', same(profile.email), 'e-mail email mail address hire message internship job freelance adresse courriel recruter écrire stage emploi', [ui.contactTitle, ui.contactText]),
   { kind: ui.kinds.link, title: ui.openCv, detail: profile.role, href: profile.cv, words: 'resume résumé curriculum vitae download télécharger' },
@@ -127,6 +132,7 @@ export function search(query: string, lang: Lang, limit = 7): Result[] {
   let found = rank((e, w) => {
     const title = fold(e.title[lang])
     if (title.startsWith(w)) return 14
+    if (fold(e.title[other]) === w) return 12
     if (startsWord(title, w)) return 10
     const near = fold(`${e.title[other]} ${e.words ?? ''} ${e.detail[lang]}`)
     if (startsWord(near, w)) return 6

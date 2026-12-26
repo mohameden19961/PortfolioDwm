@@ -28,8 +28,9 @@ Tous les textes sont dans `src/data/`, en deux langues (`en` et `fr`).
 | --- | --- |
 | `profile.ts` | Nom, métier, disponibilité, liens, texte « À propos », titre et description pour Google (`search`) |
 | `projects.ts` | Projets, études de cas, images, vidéos |
+| `certificates.ts` | Certificats, liens de vérification, images |
 | `design.ts` | Planches de la charte graphique (étude de cas de Mauritanie Explorer) |
-| `journey.ts` | Classement GitHub, prix, compétences, certifications, étapes du parcours (année et mois de la grande horloge) |
+| `journey.ts` | Classement GitHub, prix, compétences, étapes du parcours (année et mois de la grande horloge) |
 | `ui.ts` | Menu, boutons, titres des sections |
 | `search.ts` | Recherche : ce qu'elle trouve et les mots proches (« stage », « internship »). Un nouveau projet, prix ou étape y entre tout seul |
 

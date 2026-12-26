@@ -22,6 +22,7 @@
   --r1: #eaf2ff; --r2: #d5e5ff; --r3: #a9caff; --r4: #e3eeff; --r5: #6ea4ff;
   --r6: #c3daff; --r7: #0b54e8; --r8: #8db8ff; --r9: #0a3fae; --r10: #dbe9ff;
   --courbe: #0b54e8; --colonne: #7e94bb;
+  --e1: #cfe9f5; --e2: #a9d8ee; --e3: #7cc3e4; --e4: #55aed8; --e5: #f2fbff;
   color-scheme: light;
 }
 [data-theme=dark] {
@@ -31,6 +32,7 @@
   --r1: #0f1f40; --r2: #142a56; --r3: #1c3c7d; --r4: #12244a; --r5: #2a5fc4;
   --r6: #173268; --r7: #4f8df5; --r8: #1f4896; --r9: #a9caff; --r10: #0f2350;
   --courbe: #86b4ff; --colonne: #516894;
+  --e1: #12304f; --e2: #15406a; --e3: #185284; --e4: #1b659e; --e5: #7fb9dd;
   color-scheme: dark;
 }
 
@@ -128,10 +130,22 @@
 .temps[data-running=false] { animation-play-state: paused; }
 @keyframes remplir { from { transform: scaleX(0); } }
 
+/* Certificats : des feuilles debout sur l'eau, avec leur reflet, et une onde quand l'une arrive devant. */
+.temps-haut { inset: -2px auto auto 0; width: 100%; }
+.feuille img { border-radius: .5rem; box-shadow: 0 .5rem 1.6rem rgb(10 27 56 / .2); }
+.feuille::after { content: ""; position: absolute; inset: 0; border-radius: .5rem; background: var(--brume); opacity: var(--loin, 0); }
+.feuille .reflet {
+  position: absolute; top: 100%; left: 0; width: 100%; height: auto; transform: scaleY(-1); opacity: .34; box-shadow: none; pointer-events: none;
+  mask-image: linear-gradient(to top, #000, transparent 34%);
+}
+.onde { position: absolute; top: 58%; left: 40%; width: 74%; height: 74%; translate: -50% -50%; border: 5px solid var(--e5); border-radius: 50%; opacity: 0; animation: onde 2.6s .35s ease-out; }
+.onde-2 { animation-delay: .85s; }
+@keyframes onde { from { transform: scale(.35); opacity: .9; } to { transform: none; opacity: 0; } }
+
 /* Vidéo ouverte par-dessus la page : la plus grande possible, sans dépasser la hauteur de l'écran. */
 .cinema {
-  margin: auto; padding: 0; border: 0; border-radius: .9rem; overflow: hidden; touch-action: pinch-zoom;
-  width: min(100vw - 1.5rem, 72rem, (100dvh - 6rem) * var(--forme, 16 / 9)); max-width: none; max-height: none;
+  margin: auto; padding: 0; border: 0; border-radius: .9rem; overflow: hidden auto; overscroll-behavior: contain; touch-action: pan-y pinch-zoom;
+  width: min(100vw - 1.5rem, 72rem, max(24rem, (100dvh - var(--autour, 6rem)) * var(--forme, 16 / 9))); max-width: none; max-height: calc(100dvh - 1rem);
   background: var(--fond); color: var(--texte); box-shadow: 0 1.5rem 5rem rgb(10 27 56 / .45);
 }
 .cinema::backdrop { background: rgb(10 27 56 / .72); }

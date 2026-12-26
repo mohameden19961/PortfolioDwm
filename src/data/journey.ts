@@ -108,11 +108,6 @@ export const alsoLearned: Skill[] = [
   { name: { en: 'Agile project management', fr: 'Gestion de projet agile' }, icon: 'agile' },
 ]
 
-export const certificates: Text = {
-  en: 'PIX (digital skills), HP LIFE (two certificates), Alison (development).',
-  fr: 'PIX (compétences numériques), HP LIFE (deux certificats), Alison (développement).',
-}
-
 export type Step = {
   /** Année et mois (1 à 12) : fait avancer la grande horloge. */
   at: [year: number, month: number]
