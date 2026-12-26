@@ -36,6 +36,8 @@
 
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; background: var(--fond); }
+  /* L'en-tête est toujours visible : sans cette compensation, y entrer au clavier ferait défiler la page. */
+  header.sticky :is(a, button) { scroll-margin-block: -5.5rem 5.5rem; }
   body { font-family: var(--font-sans); color: var(--texte); background: var(--fond); overflow-x: clip; font-size: 1.0625rem; line-height: 1.6; }
   h1, h2, h3 { text-wrap: balance; line-height: 1.08; letter-spacing: -0.025em; font-weight: 750; }
   p { text-wrap: pretty; }
