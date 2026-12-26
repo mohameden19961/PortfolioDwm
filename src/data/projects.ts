@@ -9,6 +9,8 @@ import mau1s from '../assets/projects/mauritanie-1-720.webp'
 import mau2 from '../assets/projects/mauritanie-2.webp'
 import mau2s from '../assets/projects/mauritanie-2-720.webp'
 import mau3 from '../assets/projects/mauritanie-3.webp'
+import mau4 from '../assets/projects/mauritanie-4.webp'
+import mau4s from '../assets/projects/mauritanie-4-720.webp'
 import pha1 from '../assets/projects/pharmacie-1.webp'
 import pha1s from '../assets/projects/pharmacie-1-850.webp'
 import pha2 from '../assets/projects/pharmacie-2.webp'
@@ -45,6 +47,8 @@ export type Project = {
   tools: string[]
   links: { site?: string; code?: string; npm?: string }
   shots: Shot[]
+  /** Une vidéo prend la place de la première capture en haut de l'étude de cas : la montrer quand même avec les autres. */
+  keepCover?: boolean
   /** Le dessin de fond en haut de l'étude de cas. */
   scene: SceneName
   video?: Video
@@ -82,9 +86,11 @@ export const projects: Project[] = [
     scene: 'sahara',
     shots: [
       wide(mau1, mau1s, { en: 'Home page: dunes, the title “Welcome to Mauritania” and a globe with the flag.', fr: 'Accueil : des dunes, le titre « Welcome to Mauritania » et un globe aux couleurs du drapeau.' }),
-      phone(mau3, { en: 'The same home page on a phone, in Arabic, read from right to left.', fr: 'Le même accueil sur téléphone, en arabe, lu de droite à gauche.' }),
-      wide(mau2, mau2s, { en: 'Economy page: four key figures and bars by sector.', fr: 'Page Économie : quatre chiffres clés et des barres par secteur.' }),
+      phone(mau3, { en: 'The same home page on a phone.', fr: 'Le même accueil sur téléphone.' }),
+      wide(mau4, mau4s, { en: 'Interactive map: markers for the regions and the places to visit, with the Richat Structure open.', fr: 'Carte interactive : des repères pour les régions et les lieux à visiter, avec la structure de Richat ouverte.' }),
+      wide(mau2, mau2s, { en: 'Demographics page: four key figures, the population since 1960 and the urbanisation rate.', fr: 'Page Démographie : quatre chiffres clés, la population depuis 1960 et le taux d’urbanisation.' }),
     ],
+    keepCover: true,
     problem: {
       en: 'Someone who wants to discover Mauritania needs history, maps, figures and places to visit together, in a language they read.',
       fr: 'Une personne qui veut découvrir la Mauritanie a besoin de l’histoire, des cartes, des chiffres et des lieux à visiter au même endroit, dans une langue qu’elle lit.',

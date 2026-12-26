@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { Link, useParams } from 'react-router'
 import { Contact } from '../components/Contact'
 import { ProjectLinks } from '../components/ProjectCard'
@@ -26,7 +27,10 @@ function CaseStudy({ index }: { index: number }) {
     [ui.when, t(project.when)],
     [ui.tools, project.tools.join(', ')],
   ]
-  const [cover, ...others] = project.shots
+  const [cover, ...rest] = project.shots
+  const others = project.keepCover ? project.shots : rest
+  // Deux captures par ligne. Chacune prend une largeur selon sa forme (plus 2 px de bord) : elles ont la même hauteur.
+  const rows = others.flatMap((_, i) => i % 2 ? [] : [others.slice(i, i + 2)])
   const h2 = 'text-[clamp(1.625rem,3vw,2.125rem)]'
   const block = 'grid gap-x-12 gap-y-3 border-t border-trait py-9 lg:grid-cols-[18rem_minmax(0,1fr)]'
 
@@ -69,10 +73,14 @@ function CaseStudy({ index }: { index: number }) {
             <ul className="grid max-w-[66ch] list-disc gap-3 pl-5 text-lg marker:text-or">{project.work.map((w) => <li key={w.en}>{t(w)}</li>)}</ul>
           </section>
           {others.length > 0 && (
-            <div className="flex flex-col items-start gap-6 border-t border-trait py-9 md:flex-row">
-              {others.map((s) => (
-                <div key={s.src} className={s.phone ? 'w-full max-w-[17rem] md:w-[23%] md:shrink-0' : 'w-full md:flex-1'}>
-                  <Shot shot={s} sizes={others.length > 1 ? '(min-width: 768px) 45rem, 100vw' : '(min-width: 1248px) 73rem, 100vw'} />
+            <div className="grid gap-6 border-t border-trait py-9">
+              {rows.map((row) => (
+                <div key={row[0].src} className="flex flex-col items-start gap-6 md:flex-row">
+                  {row.map((s) => (
+                    <div key={s.src} style={{ '--forme': s.width / s.height } as CSSProperties} className={`w-full md:max-w-none md:min-w-0 md:flex-[var(--forme)_1_2px] ${s.phone ? 'max-w-[17rem]' : ''}`}>
+                      <Shot shot={s} sizes={row.length === 1 ? '(min-width: 1248px) 73rem, 100vw' : row.some((r) => r.phone) ? '(min-width: 1248px) 56rem, (min-width: 768px) 76vw, 100vw' : '(min-width: 1248px) 36rem, (min-width: 768px) 50vw, 100vw'} />
+                    </div>
+                  ))}
                 </div>
               ))}
             </div>
