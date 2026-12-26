@@ -192,14 +192,14 @@ export function ProjectStage() {
         onBlur={() => setFocused(false)}
         className="relative z-10 mt-6"
       >
-        <ul className="flex max-w-[27rem] flex-wrap gap-x-5">
+        <ul className="flex flex-wrap gap-x-5 max-md:max-w-[27rem] lg:max-xl:max-w-[27rem] xl:-mr-8 xl:flex-nowrap xl:justify-between xl:gap-x-3">
           {projects.map((p, i) => (
             <li key={p.slug}>
               <button
                 type="button"
                 aria-pressed={i === active}
                 onClick={() => show(i)}
-                className={`relative min-h-11 border-b-[3px] text-base font-semibold ${i === active ? 'border-trait text-texte' : 'border-transparent text-discret hover:border-trait hover:text-texte'}`}
+                className={`relative min-h-11 border-b-[3px] text-base font-semibold whitespace-nowrap xl:text-[.9375rem] ${i === active ? 'border-trait text-texte' : 'border-transparent text-discret hover:border-trait hover:text-texte'}`}
               >
                 {p.name}
                 {i === active && (
