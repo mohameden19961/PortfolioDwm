@@ -118,7 +118,7 @@ export function ProjectStage() {
         onPointerMove={move}
         onPointerUp={up}
         onPointerCancel={cancel}
-        className="relative aspect-[100/68] cursor-grab touch-pan-y select-none active:cursor-grabbing"
+        className="relative mx-auto aspect-[100/68] cursor-grab max-lg:max-w-[36rem] touch-pan-y select-none active:cursor-grabbing"
       >
         <div className="absolute top-[55%] left-1/2 aspect-square w-[116%] -translate-x-1/2 -translate-y-1/2 scale-y-[.48]">
           <div ref={ground} className="size-full"><Richat className="size-full" /></div>

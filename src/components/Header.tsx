@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { profile } from '../data/profile'
 import { ui } from '../data/ui'
 import { useLang } from '../i18n'
-import { Mark } from './Richat'
+import { Logo } from './Richat'
 
 const LINKS = ['projects', 'awards', 'skills', 'path', 'contact'] as const
 
@@ -48,7 +48,7 @@ export function Header() {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-4 focus:z-30 focus:bg-fond focus:px-4 focus:py-3">{t(ui.skip)}</a>
       <div className="page flex min-h-16 items-center gap-2">
         <Link to={to('/')} onClick={() => setOpen(false)} className="mr-auto flex min-h-11 items-center gap-2.5 text-[1.0625rem] font-bold tracking-tight whitespace-nowrap">
-          <Mark className="size-6 shrink-0" />
+          <Logo className="size-7 shrink-0" />
           {profile.name}
         </Link>
         <nav

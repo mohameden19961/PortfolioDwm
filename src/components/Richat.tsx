@@ -39,7 +39,18 @@ export function Richat({ className = '' }: { className?: string }) {
   )
 }
 
-/** Petite version pour le logo et les médailles. */
+/** Logo : un « A » en forme de tente, avec l'Œil du Sahara dessous. Même dessin que public/icon.svg. */
+export function Logo({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 48 48" className={className} aria-hidden="true" focusable="false">
+      <rect width="48" height="48" rx="11" fill="#0b54e8" />
+      <path d="M10.5 37.5 24 10.5l13.5 27" fill="none" stroke="#fff" strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="24" cy="33.5" r="5" fill="#ffc24d" />
+    </svg>
+  )
+}
+
+/** Petite version de l'Œil du Sahara, pour les médailles. */
 export function Mark({ className = '', color = 'var(--accent)' }: { className?: string; color?: string }) {
   return (
     <svg viewBox="0 0 48 48" className={className} aria-hidden="true" focusable="false">
