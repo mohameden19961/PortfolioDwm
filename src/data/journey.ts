@@ -154,7 +154,7 @@ export const steps: Step[] = [
   {
     at: [2026, 6],
     when: { en: 'June', fr: 'juin' },
-    dates: { en: '2 months, from June 2026', fr: '2 mois, à partir de juin 2026' },
+    dates: { en: 'June to August 2026, 2 months', fr: 'Juin à août 2026, 2 mois' },
     title: { en: 'Developer intern', fr: 'Stagiaire développeur' },
     place: { en: 'Agence Numérique de l’État (State Digital Agency), Mauritania', fr: 'Agence Numérique de l’État (AN-ETAT), Mauritanie' },
     site: { name: 'anetat.mr', url: 'https://www.anetat.mr/' },
