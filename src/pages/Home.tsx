@@ -1,13 +1,17 @@
+import { useCallback, useRef } from 'react'
 import { Link } from 'react-router'
 import abdy from '../assets/people/abdy.webp'
 import ceremony from '../assets/people/ceremony.webp'
+import guideFull from '../assets/design/charte-complete.webp'
+import { Contributions } from '../components/Contributions'
 import { ExternalLink } from '../components/ExternalLink'
 import { Journey } from '../components/Journey'
 import { ProjectCard } from '../components/ProjectCard'
 import { ProjectStage } from '../components/ProjectStage'
 import { Mark } from '../components/Richat'
 import { Contact } from '../components/Contact'
-import { alsoLearned, awards, certificates, skills } from '../data/journey'
+import { sheets, type Sheet } from '../data/design'
+import { alsoLearned, awards, certificates, github, skills } from '../data/journey'
 import { profile } from '../data/profile'
 import { earlier, projects } from '../data/projects'
 import { ui } from '../data/ui'
@@ -42,6 +46,7 @@ function Hero() {
             <a href="#projects" className="bouton bouton-plein">{t(ui.seeProjects)}</a>
             <a href={profile.cv[lang]} download className="bouton bouton-vide">{t(ui.downloadCv)}</a>
           </div>
+          <a href="#github" className="mt-4 inline-flex min-h-11 items-center font-semibold text-accent lien">{t(ui.githubShort)}</a>
         </div>
         <ProjectStage />
       </div>
@@ -70,6 +75,72 @@ function Projects() {
           </li>
         ))}
       </ul>
+    </section>
+  )
+}
+
+function SheetImage({ sheet, className = '' }: { sheet: Sheet; className?: string }) {
+  const { t } = useLang()
+  const { big, phone } = sheet
+  return (
+    <picture className={phone ? className : `max-sm:hidden ${className}`}>
+      {phone && <source media="(max-width: 639px)" srcSet={phone.src} width={phone.width} height={phone.height} />}
+      <img src={big.src} width={big.width} height={big.height} alt={t(sheet.alt)} loading="lazy" decoding="async" className="h-auto w-full" />
+    </picture>
+  )
+}
+
+function Design() {
+  const { t, to } = useLang()
+  return (
+    <section id="design" aria-labelledby="design-title" className="bg-brume">
+      <div className="page py-20 sm:py-28">
+        <Title id="design-title" intro={t(ui.designIntro)}>{t(ui.design)}</Title>
+        <div lang="fr" className="overflow-hidden rounded-lg bg-[#f4f8f5] pb-4 shadow-[0_.6rem_1.6rem_rgb(10_27_56/.14)] sm:pb-6">
+          <SheetImage sheet={sheets.title} />
+          <div className="grid items-start gap-y-5 pt-5 sm:gap-y-2 md:grid-cols-2">
+            <div className="grid gap-y-5 sm:gap-y-2"><SheetImage sheet={sheets.colours} /><SheetImage sheet={sheets.icons} /></div>
+            <div className="grid gap-y-5 sm:gap-y-2"><SheetImage sheet={sheets.parts} /><SheetImage sheet={sheets.type} /></div>
+          </div>
+        </div>
+        <p className="mt-6 flex flex-wrap gap-x-8">
+          <ExternalLink href={guideFull} className="inline-flex min-h-11 items-center gap-1 font-semibold text-accent lien">{t(ui.fullGuide)}</ExternalLink>
+          <Link to={to('/projects/mauritanie-explorer')} className="inline-flex min-h-11 items-center font-semibold text-accent lien">{t(ui.readCase)}</Link>
+        </p>
+      </div>
+    </section>
+  )
+}
+
+function Github() {
+  const { t, lang } = useLang()
+  const count = useRef<HTMLSpanElement>(null)
+  const total = github.contributions.toLocaleString(lang)
+  // Le nombre court avec les points ; les lecteurs d'écran lisent toujours la valeur finale.
+  const onCount = useCallback((n: number) => { if (count.current) count.current.textContent = n.toLocaleString(lang) }, [lang])
+  return (
+    <section id="github" aria-labelledby="github-title" className="overflow-clip">
+      <div className="page grid items-center gap-x-14 gap-y-12 py-20 sm:py-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)]">
+        <div>
+          <h2 id="github-title" className="max-w-[12ch] text-[clamp(2.25rem,5vw,3.75rem)]">{t(ui.githubTitle)}</h2>
+          <p className="mt-8">
+            <span className="sr-only">{total} </span>
+            <span ref={count} aria-hidden="true" className="block text-[clamp(4.75rem,11.5vw,9rem)] leading-[.9] font-extrabold tracking-[-0.05em] text-accent">{total}</span>
+            <span className="mt-3 block text-xl font-semibold">{t(ui.githubCount)}</span>
+          </p>
+          <p className="mt-6 max-w-[42ch] text-lg">{t(ui.githubRead)}</p>
+          <p className="mt-4 max-w-[46ch] text-discret">
+            {lang === 'fr'
+              ? `Classement committers.top du ${t(github.date)} : ${github.accounts} comptes en Mauritanie, contributions publiques sur un an.`
+              : `Ranking by committers.top, ${t(github.date)}: ${github.accounts} accounts in Mauritania, public contributions over one year.`}
+          </p>
+          <p className="mt-3 flex flex-wrap gap-x-8">
+            <ExternalLink href={github.source} className="inline-flex min-h-11 items-center gap-1 font-semibold text-accent lien">{t(ui.ranking)}</ExternalLink>
+            <ExternalLink href={profile.github} className="inline-flex min-h-11 items-center gap-1 font-semibold text-accent lien">{t(ui.githubProfile)}</ExternalLink>
+          </p>
+        </div>
+        <Contributions onCount={onCount} />
+      </div>
     </section>
   )
 }
@@ -165,5 +236,5 @@ function About() {
 export function Home() {
   const { t } = useLang()
   usePageMeta(`${profile.name}, ${t(profile.role)}`, `${t(profile.intro)} ${t(profile.availability)}.`)
-  return <><Hero /><Projects /><Awards /><Skills /><Path /><About /><Contact /></>
+  return <><Hero /><Projects /><Design /><Github /><Awards /><Skills /><Path /><About /><Contact /></>
 }

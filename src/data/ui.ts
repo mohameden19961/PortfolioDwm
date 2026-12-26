@@ -30,6 +30,25 @@ export const ui = {
     en: 'Four team challenges, four podiums.',
     fr: 'Quatre défis en équipe, quatre podiums.',
   },
+  githubShort: {
+    en: '1st in Mauritania for public contributions on GitHub',
+    fr: '1er de Mauritanie en contributions publiques sur GitHub',
+  },
+  githubTitle: { en: 'First in Mauritania on GitHub', fr: 'Premier de Mauritanie sur GitHub' },
+  githubCount: { en: 'public contributions in one year', fr: 'contributions publiques en un an' },
+  githubRead: {
+    en: 'One dot is one contribution. The gold line shows where second place stops.',
+    fr: 'Un point, c’est une contribution. La ligne dorée montre où s’arrête le deuxième.',
+  },
+  secondPlace: { en: '2nd place:', fr: '2e place :' },
+  ranking: { en: 'See the ranking', fr: 'Voir le classement' },
+  githubProfile: { en: 'My GitHub profile', fr: 'Mon profil GitHub' },
+  design: { en: 'Design in Figma', fr: 'Design dans Figma' },
+  designIntro: {
+    en: 'The style guide of Mauritanie Explorer, a pair project: nine colours, one typeface, checked contrasts and touch targets of at least 44 px.',
+    fr: 'La charte graphique de Mauritanie Explorer, projet en binôme : neuf couleurs, une seule police, des contrastes vérifiés et des cibles d’au moins 44 px.',
+  },
+  fullGuide: { en: 'Open the full style guide', fr: 'Ouvrir la charte complète' },
   ceremonyAlt: {
     en: 'Award ceremony: people seated at a table, one of them applauding.',
     fr: 'Cérémonie de remise des prix : des personnes assises à une table, l’une applaudit.',
