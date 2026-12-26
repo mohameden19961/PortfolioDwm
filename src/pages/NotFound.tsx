@@ -2,11 +2,9 @@ import { Link } from 'react-router'
 import { ProjectStage } from '../components/ProjectStage'
 import { ui } from '../data/ui'
 import { useLang } from '../i18n'
-import { usePageMeta } from '../usePageMeta'
 
 export function NotFound() {
   const { t, to } = useLang()
-  usePageMeta(t(ui.notFoundTitle), t(ui.notFoundText))
   return (
     <section className="overflow-clip">
       <div className="page grid items-center gap-10 py-14 lg:grid-cols-2">

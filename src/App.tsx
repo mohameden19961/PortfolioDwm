@@ -2,6 +2,8 @@ import { useEffect, useRef } from 'react'
 import { Route, Routes, useLocation } from 'react-router'
 import { Footer } from './components/Contact'
 import { Header } from './components/Header'
+import { useHead } from './head'
+import { splitPath } from './i18n'
 import { Home } from './pages/Home'
 import { NotFound } from './pages/NotFound'
 import { ProjectPage } from './pages/ProjectPage'
@@ -11,8 +13,7 @@ function useArrival(main: React.RefObject<HTMLElement | null>) {
   const { pathname, hash, key } = useLocation()
   const previous = useRef(pathname)
   useEffect(() => {
-    const strip = (p: string) => p.replace(/^\/fr(?=\/|$)/, '') || '/'
-    const samePage = strip(previous.current) === strip(pathname)
+    const samePage = splitPath(previous.current).path === splitPath(pathname).path
     const moved = previous.current !== pathname
     previous.current = pathname
     const target = hash && document.getElementById(hash.slice(1))
@@ -24,6 +25,7 @@ function useArrival(main: React.RefObject<HTMLElement | null>) {
 
 export function App() {
   const main = useRef<HTMLElement>(null)
+  useHead()
   useArrival(main)
   return (
     <>

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import abdy from '../assets/people/abdy.webp'
+import abdy from '../assets/people/abdy-mohameden.webp'
 import { github } from '../data/journey'
 import { profile } from '../data/profile'
 import { ui } from '../data/ui'

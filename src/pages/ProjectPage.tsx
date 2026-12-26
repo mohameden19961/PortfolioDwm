@@ -3,11 +3,9 @@ import { Contact } from '../components/Contact'
 import { ProjectLinks } from '../components/ProjectCard'
 import { Shot } from '../components/Shot'
 import { VideoPlayer } from '../components/Video'
-import { profile } from '../data/profile'
 import { projects } from '../data/projects'
 import { ui } from '../data/ui'
 import { useLang, type Text } from '../i18n'
-import { usePageMeta } from '../usePageMeta'
 import { NotFound } from './NotFound'
 
 export function ProjectPage() {
@@ -20,7 +18,6 @@ function CaseStudy({ index }: { index: number }) {
   const { t, to } = useLang()
   const project = projects[index]
   const next = projects[(index + 1) % projects.length]
-  usePageMeta(`${project.name}, ${profile.name}`, t(project.pitch))
 
   const facts: [Text, string][] = [
     [ui.myRole, t(project.role)],

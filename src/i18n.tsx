@@ -4,14 +4,18 @@ export type Lang = 'en' | 'fr'
 /** Un texte dans les deux langues du site. */
 export type Text = { en: string; fr: string }
 
-/** L'anglais est à la racine (/), le français sous /fr. */
+/** L'anglais est à la racine (/), le français sous /fr. Sépare la langue du reste de l'adresse. */
+export function splitPath(pathname: string): { lang: Lang; path: string } {
+  const lang = /^\/fr(?=\/|$)/.test(pathname) ? 'fr' : 'en'
+  return { lang, path: (lang === 'fr' ? pathname.slice(3) : pathname).replace(/\/$/, '') || '/' }
+}
+export const withLang = (path: string, lang: Lang) => (lang === 'fr' ? `/fr${path === '/' ? '' : path}` : path)
+
 export function useLang() {
-  const { pathname } = useLocation()
-  const lang: Lang = pathname === '/fr' || pathname.startsWith('/fr/') ? 'fr' : 'en'
+  const { lang, path } = splitPath(useLocation().pathname)
   const t = (text: Text) => text[lang]
-  const to = (path: string) => (lang === 'fr' ? `/fr${path === '/' ? '' : path}` : path)
-  const bare = lang === 'fr' ? pathname.slice(3) || '/' : pathname
-  const other = lang === 'fr' ? bare : `/fr${bare === '/' ? '' : bare}`
+  const to = (p: string) => withLang(p, lang)
+  const other = withLang(path, lang === 'fr' ? 'en' : 'fr')
   return { lang, t, to, other }
 }
 

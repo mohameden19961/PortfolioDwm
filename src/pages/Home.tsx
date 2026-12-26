@@ -1,6 +1,6 @@
 import { useCallback, useRef } from 'react'
 import { Link } from 'react-router'
-import abdy from '../assets/people/abdy.webp'
+import abdy from '../assets/people/abdy-mohameden.webp'
 import ceremony from '../assets/people/ceremony.webp'
 import guideFull from '../assets/design/charte-complete.webp'
 import { ExternalLink } from '../components/ExternalLink'
@@ -16,7 +16,6 @@ import { profile } from '../data/profile'
 import { earlier, projects } from '../data/projects'
 import { ui } from '../data/ui'
 import { formatNumber, useLang } from '../i18n'
-import { usePageMeta } from '../usePageMeta'
 
 const METALS = { gold: '#c98a12', silver: '#7d8aa0', bronze: '#a9613a' }
 
@@ -235,7 +234,5 @@ function Path() {
 }
 
 export function Home() {
-  const { t } = useLang()
-  usePageMeta(`${profile.name}, ${t(profile.role)}`, `${t(profile.intro)} ${t(profile.availability)}.`)
   return <><Hero /><About /><Projects /><Design /><Github /><Awards /><Skills /><Path /><Contact /></>
 }

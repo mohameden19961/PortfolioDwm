@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Link, useLocation } from 'react-router'
 import { profile } from '../data/profile'
 import { ui } from '../data/ui'
@@ -44,6 +44,14 @@ function useCurrent(): MenuId | undefined {
   return current
 }
 
+/** Le choix clair ou sombre est écrit sur <html>. La page écrite d'avance ne le connaît pas : elle suppose clair. */
+const isDark = () => document.documentElement.dataset.theme === 'dark'
+function watchTheme(changed: () => void) {
+  const observer = new MutationObserver(changed)
+  observer.observe(document.documentElement, { attributeFilter: ['data-theme'] })
+  return () => observer.disconnect()
+}
+
 function ThemeButton({ dark, onToggle, className, withText = false }: { dark: boolean; onToggle: () => void; className: string; withText?: boolean }) {
   const { t } = useLang()
   const label = t(dark ? ui.light : ui.dark)
@@ -62,12 +70,11 @@ export function Header() {
   const [open, setOpen] = useState(false)
   const button = useRef<HTMLButtonElement>(null)
   const current = useCurrent()
-  const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark')
+  const dark = useSyncExternalStore(watchTheme, isDark, () => false)
   const toggleTheme = () => {
     const next = dark ? 'light' : 'dark'
     document.documentElement.dataset.theme = next
     try { localStorage.setItem('theme', next) } catch { /* stockage bloqué : le choix vaut pour cette visite */ }
-    setDark(!dark)
   }
 
   useEffect(() => {

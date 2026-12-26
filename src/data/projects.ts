@@ -30,8 +30,8 @@ import lit2s from '../assets/projects/litha-2-720.webp'
 
 export type Shot = { src: string; small?: string; smallWidth?: number; width: number; height: number; alt: Text; phone?: boolean }
 
-/** Vidéo lue dans le site. `lang` : langue parlée, annoncée sur le bouton quand ce n'est pas celle de la page. */
-export type Video = { src: string; poster: string; width: number; height: number; minutes: number; lang: Lang; about: Text }
+/** Vidéo lue dans le site. `lang` : langue parlée, annoncée sur le bouton quand ce n'est pas celle de la page. `published` : date de mise en ligne. */
+export type Video = { src: string; poster: string; width: number; height: number; minutes: number; lang: Lang; published: string; about: Text }
 
 export type Project = {
   slug: string
@@ -73,7 +73,7 @@ export const projects: Project[] = [
     tools: ['React', 'TypeScript', 'Three.js', 'Leaflet', 'Chart.js', 'Fabric.js', 'GSAP'],
     links: { site: 'https://mauritanie-pjas.vercel.app/', code: 'https://github.com/mohameden19961/mauritanie' },
     video: {
-      src: mauVideo, poster: mauPoster, width: 1920, height: 1080, minutes: 6, lang: 'fr',
+      src: mauVideo, poster: mauPoster, width: 1920, height: 1080, minutes: 6, lang: 'fr', published: '2026-12-26',
       about: { en: 'The Figma prototype, screen by screen. In French, with French subtitles.', fr: 'Le prototype Figma, écran par écran. En français, avec sous-titres.' },
     },
     shots: [
@@ -200,7 +200,7 @@ export const projects: Project[] = [
     tools: ['React', 'TypeScript', 'React Three Fiber', 'Rapier', 'Playwright'],
     links: { site: 'https://gravity-lab-swart.vercel.app', code: 'https://github.com/mohameden19961/Award-Worthy-3D-' },
     video: {
-      src: graVideo, poster: graPoster, width: 1920, height: 1080, minutes: 6, lang: 'en',
+      src: graVideo, poster: graPoster, width: 1920, height: 1080, minutes: 6, lang: 'en', published: '2026-12-26',
       about: { en: 'A six-minute tour of the laboratory. In English, with subtitles.', fr: 'La visite du laboratoire en six minutes. En anglais, avec sous-titres en anglais.' },
     },
     shots: [

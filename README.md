@@ -1,5 +1,9 @@
 # Portfolio d'Abdy Mohameden
 
+**https://abdy-mohameden.vercel.app**
+
+Abdy Mohameden, développeur full stack et designer UX/UI, étudiant en Développement web et multimédia (DWM) à SupNum, Nouakchott.
+
 Site personnel en anglais (`/`) et en français (`/fr`). React, Vite, TypeScript et Tailwind CSS.
 
 ## Lancer le site
@@ -22,7 +26,7 @@ Tous les textes sont dans `src/data/`, en deux langues (`en` et `fr`).
 
 | Fichier | Contenu |
 | --- | --- |
-| `profile.ts` | Nom, métier, disponibilité, liens, texte « À propos » |
+| `profile.ts` | Nom, métier, disponibilité, liens, texte « À propos », titre et description pour Google (`search`) |
 | `projects.ts` | Projets, études de cas, images, vidéos |
 | `design.ts` | Planches de la charte graphique (section Design) |
 | `journey.ts` | Classement GitHub, prix, compétences, certifications, étapes du parcours (année et mois de la grande horloge) |
@@ -50,4 +54,6 @@ Elle demande une installation de LaTeX avec `latexmk`. Sans LaTeX, on peut aussi
 
 ## Mettre en ligne
 
-Le site est sur https://abdy-mohameden.vercel.app. Le projet Vercel est relié à ce dépôt : chaque envoi (`git push`) sur la branche principale met le site à jour. `vercel.json` permet d'ouvrir directement une étude de cas.
+Le site est sur https://abdy-mohameden.vercel.app. Le projet Vercel est relié à ce dépôt : chaque envoi (`git push`) sur la branche principale met le site à jour. 
+
+Pendant la construction, `prerender.mjs` écrit chaque page en HTML complet, avec son titre, sa description, `sitemap.xml` et `robots.txt`, pour que Google puisse tout lire (`src/head.ts` et `src/entry-server.tsx`).
