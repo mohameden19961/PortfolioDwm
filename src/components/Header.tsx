@@ -10,7 +10,7 @@ type MenuId = (typeof LINKS)[number]
 
 /** Sections de l'accueil, dans l'ordre, et l'entrée du menu à souligner pendant leur lecture. */
 const SECTIONS: [id: string, menu: MenuId][] = [
-  ['about', 'about'], ['projects', 'projects'], ['design', 'projects'], ['github', 'awards'],
+  ['about', 'about'], ['projects', 'projects'], ['github', 'awards'],
   ['awards', 'awards'], ['skills', 'skills'], ['path', 'path'], ['contact', 'contact'],
 ]
 

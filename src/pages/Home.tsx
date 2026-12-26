@@ -1,7 +1,6 @@
 import { useCallback, useRef } from 'react'
 import { Link } from 'react-router'
 import ceremony from '../assets/people/ceremony.webp'
-import guideFull from '../assets/design/charte-complete.webp'
 import { About } from '../components/About'
 import { ExternalLink } from '../components/ExternalLink'
 import { Journey } from '../components/Journey'
@@ -10,7 +9,6 @@ import { ProjectStage } from '../components/ProjectStage'
 import { Ranking } from '../components/Ranking'
 import { Mark } from '../components/Richat'
 import { Contact } from '../components/Contact'
-import { sheets, type Sheet } from '../data/design'
 import { alsoLearned, awards, certificates, github, skills } from '../data/journey'
 import { profile } from '../data/profile'
 import { earlier, projects } from '../data/projects'
@@ -83,39 +81,6 @@ function Projects() {
   )
 }
 
-function SheetImage({ sheet, className = '' }: { sheet: Sheet; className?: string }) {
-  const { t } = useLang()
-  const { big, phone } = sheet
-  return (
-    <picture className={phone ? className : `max-sm:hidden ${className}`}>
-      {phone && <source media="(max-width: 639px)" srcSet={phone.src} width={phone.width} height={phone.height} />}
-      <img src={big.src} width={big.width} height={big.height} alt={t(sheet.alt)} loading="lazy" decoding="async" className="h-auto w-full" />
-    </picture>
-  )
-}
-
-function Design() {
-  const { t, to } = useLang()
-  return (
-    <section id="design" aria-labelledby="design-title" className="bg-brume">
-      <div className="page py-20 sm:py-28">
-        <Title id="design-title" intro={t(ui.designIntro)}>{t(ui.design)}</Title>
-        <div lang="fr" className="overflow-hidden rounded-lg bg-[#f4f8f5] pb-4 shadow-[0_.6rem_1.6rem_rgb(10_27_56/.14)] sm:pb-6">
-          <SheetImage sheet={sheets.title} />
-          <div className="grid items-start gap-y-5 pt-5 sm:gap-y-2 md:grid-cols-2">
-            <div className="grid gap-y-5 sm:gap-y-2"><SheetImage sheet={sheets.colours} /><SheetImage sheet={sheets.icons} /></div>
-            <div className="grid gap-y-5 sm:gap-y-2"><SheetImage sheet={sheets.parts} /><SheetImage sheet={sheets.type} /></div>
-          </div>
-        </div>
-        <p className="mt-6 flex flex-wrap gap-x-8">
-          <ExternalLink href={guideFull} className="inline-flex min-h-11 items-center gap-1 font-semibold text-accent lien">{t(ui.fullGuide)}</ExternalLink>
-          <Link to={to('/projects/mauritanie-explorer')} className="inline-flex min-h-11 items-center font-semibold text-accent lien">{t(ui.readCase)}</Link>
-        </p>
-      </div>
-    </section>
-  )
-}
-
 function Github() {
   const { t, lang } = useLang()
   const count = useRef<HTMLSpanElement>(null)
@@ -124,7 +89,7 @@ function Github() {
   // Le nombre monte avec la première colonne ; les lecteurs d'écran lisent toujours la valeur finale.
   const onCount = useCallback((n: number) => { if (count.current) count.current.textContent = formatNumber(n, lang) }, [lang])
   return (
-    <section id="github" aria-labelledby="github-title" className="overflow-clip">
+    <section id="github" aria-labelledby="github-title" className="overflow-clip border-t border-trait">
       <div className="page grid items-center gap-x-14 gap-y-12 py-20 sm:py-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)]">
         <div>
           <h2 id="github-title" className="max-w-[12ch] text-[clamp(2.25rem,5vw,3.75rem)]">{t(ui.githubTitle)}</h2>
@@ -190,7 +155,7 @@ function Skills() {
                   <p className="flex min-h-11 items-center font-semibold">{t(row.skills)}</p>
                   <p className="flex flex-wrap items-center gap-x-5">
                     {row.proofs.map((p) => p.slug
-                      ? <Link key={p.slug} to={to(`/projects/${p.slug}`)} className="inline-flex min-h-11 items-center text-accent lien">{t(p.label)}</Link>
+                      ? <Link key={p.slug} to={to(`/projects/${p.slug}${p.anchor ?? ''}`)} className="inline-flex min-h-11 items-center text-accent lien">{t(p.label)}</Link>
                       : <span key={p.label.en} className="inline-flex min-h-11 items-center text-discret">{t(p.label)}</span>)}
                   </p>
                 </li>
@@ -222,5 +187,5 @@ function Path() {
 }
 
 export function Home() {
-  return <><Hero /><About /><Projects /><Design /><Github /><Awards /><Skills /><Path /><Contact /></>
+  return <><Hero /><About /><Projects /><Github /><Awards /><Skills /><Path /><Contact /></>
 }

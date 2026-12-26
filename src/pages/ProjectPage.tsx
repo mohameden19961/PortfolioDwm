@@ -4,6 +4,7 @@ import { Contact } from '../components/Contact'
 import { ProjectLinks } from '../components/ProjectCard'
 import { Scene } from '../components/Scene'
 import { Shot } from '../components/Shot'
+import { StyleGuide } from '../components/StyleGuide'
 import { VideoPlayer } from '../components/Video'
 import { projects } from '../data/projects'
 import { ui } from '../data/ui'
@@ -84,6 +85,15 @@ function CaseStudy({ index }: { index: number }) {
                 </div>
               ))}
             </div>
+          )}
+          {project.guide && (
+            <section id="design" aria-labelledby="design-title" className="border-t border-trait py-9">
+              <div className="mb-8 grid gap-x-12 gap-y-3 lg:grid-cols-[18rem_minmax(0,1fr)]">
+                <h2 id="design-title" className={h2}>{t(ui.design)}</h2>
+                <p className="max-w-[66ch] text-lg">{t(ui.designIntro)}</p>
+              </div>
+              <StyleGuide />
+            </section>
           )}
           <section className={block}><h2 className={h2}>{t(ui.hard)}</h2><p className="max-w-[66ch] text-lg">{t(project.hard)}</p></section>
           <section className={block}><h2 className={h2}>{t(ui.result)}</h2><p className="max-w-[66ch] text-lg">{t(project.result)}</p></section>

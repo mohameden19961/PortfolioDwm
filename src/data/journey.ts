@@ -45,7 +45,8 @@ export const github = {
   source: 'https://committers.top/mauritania_public',
 }
 
-type Proof = { label: Text; slug?: string }
+/** `anchor` : l'endroit exact de l'étude de cas qui prouve la compétence. */
+type Proof = { label: Text; slug?: string; anchor?: string }
 type SkillGroup = { name: Text; rows: { skills: Text; proofs: Proof[] }[] }
 
 const same = (s: string): Text => ({ en: s, fr: s })
@@ -80,7 +81,7 @@ export const skills: SkillGroup[] = [
     name: { en: 'Design', fr: 'Design' },
     rows: [
       { skills: { en: 'UX research: personas, user journeys', fr: 'Recherche UX : personas, parcours' }, proofs: [humanity] },
-      { skills: { en: 'Figma, visual identity, design system', fr: 'Figma, charte graphique, design system' }, proofs: [mauritanie, humanity] },
+      { skills: { en: 'Figma, visual identity, design system', fr: 'Figma, charte graphique, design system' }, proofs: [{ ...mauritanie, anchor: '#design' }, humanity] },
       { skills: { en: 'Accessibility (WCAG)', fr: 'Accessibilité (WCAG)' }, proofs: [humanity, gravity] },
     ],
   },

@@ -49,6 +49,8 @@ export type Project = {
   shots: Shot[]
   /** Une vidéo prend la place de la première capture en haut de l'étude de cas : la montrer quand même avec les autres. */
   keepCover?: boolean
+  /** Montre la charte graphique (`design.ts`) après les captures. */
+  guide?: boolean
   /** Le dessin de fond en haut de l'étude de cas. */
   scene: SceneName
   video?: Video
@@ -91,6 +93,7 @@ export const projects: Project[] = [
       wide(mau2, mau2s, { en: 'Demographics page: four key figures, the population since 1960 and the urbanisation rate.', fr: 'Page Démographie : quatre chiffres clés, la population depuis 1960 et le taux d’urbanisation.' }),
     ],
     keepCover: true,
+    guide: true,
     problem: {
       en: 'Someone who wants to discover Mauritania needs history, maps, figures and places to visit together, in a language they read.',
       fr: 'Une personne qui veut découvrir la Mauritanie a besoin de l’histoire, des cartes, des chiffres et des lieux à visiter au même endroit, dans une langue qu’elle lit.',

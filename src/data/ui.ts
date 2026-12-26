@@ -53,8 +53,8 @@ export const ui = {
   githubProfile: { en: 'My GitHub profile', fr: 'Mon profil GitHub' },
   design: { en: 'Design in Figma', fr: 'Design dans Figma' },
   designIntro: {
-    en: 'The style guide of Mauritanie Explorer, a pair project: nine colours, one typeface, checked contrasts and touch targets of at least 44 px.',
-    fr: 'La charte graphique de Mauritanie Explorer, projet en binôme : neuf couleurs, une seule police, des contrastes vérifiés et des cibles d’au moins 44 px.',
+    en: 'The style guide of the project: nine colours, one typeface, checked contrasts and touch targets of at least 44 px.',
+    fr: 'La charte graphique du projet : neuf couleurs, une seule police, des contrastes vérifiés et des cibles d’au moins 44 px.',
   },
   fullGuide: { en: 'Open the full style guide', fr: 'Ouvrir la charte complète' },
   ceremonyAlt: {
