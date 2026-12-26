@@ -46,7 +46,7 @@ export type Project = {
   links: { site?: string; code?: string; npm?: string }
   shots: Shot[]
   /** Le dessin de fond en haut de l'étude de cas. */
-  scene?: SceneName
+  scene: SceneName
   video?: Video
   problem: Text
   work: Text[]
@@ -75,11 +75,11 @@ export const projects: Project[] = [
     when: { en: 'July to November 2026', fr: 'Juillet à novembre 2026' },
     tools: ['React', 'TypeScript', 'Three.js', 'Leaflet', 'Chart.js', 'Fabric.js', 'GSAP'],
     links: { site: 'https://mauritanie-pjas.vercel.app/', code: 'https://github.com/mohameden19961/mauritanie' },
-    // scene: 'sahara', // Prêt : à activer quand les cinq fonds seront validés.
     video: {
       src: mauVideo, poster: mauPoster, width: 1920, height: 1080, minutes: 6, lang: 'fr', published: '2026-12-26',
       about: { en: 'The Figma prototype, screen by screen. In French, with French subtitles.', fr: 'Le prototype Figma, écran par écran. En français, avec sous-titres.' },
     },
+    scene: 'sahara',
     shots: [
       wide(mau1, mau1s, { en: 'Home page: dunes, the title “Welcome to Mauritania” and a globe with the flag.', fr: 'Accueil : des dunes, le titre « Welcome to Mauritania » et un globe aux couleurs du drapeau.' }),
       phone(mau3, { en: 'The same home page on a phone, in Arabic, read from right to left.', fr: 'Le même accueil sur téléphone, en arabe, lu de droite à gauche.' }),
@@ -120,6 +120,7 @@ export const projects: Project[] = [
     when: { en: 'December 2026', fr: 'Décembre 2026' },
     tools: ['Python', 'CustomTkinter', 'MySQL'],
     links: {},
+    scene: 'pharmacy',
     shots: [
       app(pha1, pha1s, { en: 'Dashboard: eight key figures, the sales curve and the state of the stock.', fr: 'Tableau de bord : huit chiffres clés, la courbe des ventes et l’état du stock.' }),
       app(pha2, pha2s, { en: 'Stock page: batches sorted by expiry date, with filters for low stock and expired batches.', fr: 'Page Stock : les lots triés par date de péremption, avec des filtres pour le stock faible et les lots périmés.' }),
@@ -159,6 +160,7 @@ export const projects: Project[] = [
     when: { en: '3 and 4 December 2026', fr: '3 et 4 décembre 2026' },
     tools: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'AI SDK'],
     links: { site: 'https://humanity-2046-beta.vercel.app', code: 'https://github.com/mohameden19961/musee' },
+    scene: 'museum',
     shots: [
       wide(hum1, hum1s, { en: 'Home page: “40 years. Countless human achievements.” beside a glowing door.', fr: 'Accueil : « 40 years. Countless human achievements. » à côté d’une porte lumineuse.' }),
       phone(hum3, { en: 'The search page on a phone, with filters and a menu at the bottom.', fr: 'La page de recherche sur téléphone, avec des filtres et un menu en bas.' }),
@@ -207,6 +209,7 @@ export const projects: Project[] = [
       src: graVideo, poster: graPoster, width: 1920, height: 1080, minutes: 6, lang: 'en', published: '2026-12-26',
       about: { en: 'A six-minute tour of the laboratory. In English, with subtitles.', fr: 'La visite du laboratoire en six minutes. En anglais, avec sous-titres en anglais.' },
     },
+    scene: 'space',
     shots: [
       wide(gra1, gra1s, { en: 'Home page: a large glass sphere surrounded by smaller ones, with the title “The universe is your playground”.', fr: 'Accueil : une grande sphère de verre entourée de petites, avec le titre « The universe is your playground ».' }),
       wide(gra3, gra3s, { en: 'Orbit laboratory: planets turn around a star, with controls for speed and gravity.', fr: 'Laboratoire des orbites : des planètes tournent autour d’une étoile, avec des réglages de vitesse et de gravité.' }),
@@ -250,6 +253,7 @@ export const projects: Project[] = [
       code: 'https://github.com/mohameden19961/litha-espresso-loader',
       npm: 'https://www.npmjs.com/package/litha-espresso-loader',
     },
+    scene: 'coffee',
     shots: [
       wide(lit1, lit1s, { en: 'Home page of the library, with the coffee machine and a full glass.', fr: 'Accueil de la bibliothèque, avec la machine et un verre rempli.' }),
       wide(lit2, lit2s, { en: 'Playground: choose the drink, the progress and the colours, and see the result.', fr: 'Page d’essai : on choisit la boisson, la progression et les couleurs, et on voit le résultat.' }),

@@ -76,6 +76,39 @@
   --r7: #c98a3a; --r8: #6d5037; --r9: #2f9468; --r10: #16382f; --courbe: #f0b650;
 }
 
+.scene-pharmacy {
+  --ciel: #f3fafb; --horizon: #d2ebec;
+  --s1: #e3f2f2; --s2: #8cc6c4; --s3: #72b1b0; --s4: #17406e; --s5: #4391cf; --s6: #1d9473; --s7: #f0953a; --s8: #ffffff; --s9: #b9dcdf; --s10: #fbfefe; --s11: #c0763a;
+}
+[data-theme=dark] .scene-pharmacy {
+  --ciel: #0a1428; --horizon: #12303d;
+  --s1: #3b6a74; --s2: #1f4a54; --s3: #173b44; --s4: #7590b8; --s5: #2f6fa6; --s6: #1f7f66; --s7: #d98a3a; --s8: #c5d6de; --s9: #0f2833; --s10: #27505b; --s11: #8d5a33;
+}
+.scene-museum {
+  --ciel: #f5f7fe; --horizon: #dce4f6;
+  --s1: #c9d5ee; --s2: #e8eefb; --s3: #b7c6e5; --s4: #9db0d8; --s5: #16264d; --s6: #cf9430; --s7: #f6dc9c; --s8: #fffaf0; --s9: #ffffffb3; --s10: #3a5da6; --s11: #8da3d3; --s12: #fdf4dc;
+}
+[data-theme=dark] .scene-museum {
+  --ciel: #0a1428; --horizon: #1a2547;
+  --s1: #22315c; --s2: #131e3d; --s3: #1d2a50; --s4: #2c3d6d; --s5: #8398cc; --s6: #dba446; --s7: #8a6a35; --s8: #e6dcc6; --s9: #ffffff1f; --s10: #3f62ad; --s11: #33477c; --s12: #3a3140;
+}
+.scene-space {
+  --ciel: #f8f5ff; --horizon: #e6ddfc;
+  --s1: #cfc2f2; --s2: #b5a4e6; --s3: #a08cda; --s4: #8a74cb; --s6: #7c55e0; --s7: #ab8cf5; --s8: #5530b8; --s9: #6b4ccf; --s10: #158fb0; --s11: #ffffff;
+}
+[data-theme=dark] .scene-space {
+  --ciel: #0a1428; --horizon: #241d4b;
+  --s1: #322a5e; --s2: #40366f; --s3: #342b5e; --s4: #281f4d; --s6: #7650d6; --s7: #a384f0; --s8: #4b2aa3; --s9: #9d86ea; --s10: #41bcd8; --s11: #e8e2fb;
+}
+.scene-coffee {
+  --ciel: #fefaf3; --horizon: #f6e2c7;
+  --s1: #cf955c; --s2: #b0733f; --s3: #97602f; --s4: #57321d; --s5: #38200f; --s6: #ea852a; --s7: #5f3218; --s8: #c48a56; --s9: #fff8ea; --s10: #fffdf8a6; --s11: #d9b083; --s12: #c9b7a2; --s13: #46b978;
+}
+[data-theme=dark] .scene-coffee {
+  --ciel: #0a1428; --horizon: #33241f;
+  --s1: #7a5436; --s2: #573a25; --s3: #452c1b; --s4: #6d4329; --s5: #24150c; --s6: #ea8a35; --s7: #4a2814; --s8: #a06d42; --s9: #ecdcc2; --s10: #ffffff1f; --s11: #8b6c50; --s12: #9a8a78; --s13: #46b978;
+}
+
 /* Plateau tournant : les écrans du fond pâlissent, comme dans la brume. */
 .ecran { border-radius: .7rem; box-shadow: 0 .6rem 1.6rem rgb(10 27 56 / .22); }
 .ecran img { border-radius: .7rem; }

@@ -13,7 +13,8 @@ export const withLang = (path: string, lang: Lang) => (lang === 'fr' ? `/fr${pat
 
 export function useLang() {
   const { lang, path } = splitPath(useLocation().pathname)
-  const t = (text: Text) => text[lang]
+  // En français, « : ; ? ! » et les guillemets ne doivent jamais se retrouver seuls au bord d'une ligne.
+  const t = (text: Text) => (lang === 'fr' ? text.fr.replace(/ (?=[:;?!»])|(?<=«) /g, '\u00a0') : text.en)
   const to = (p: string) => withLang(p, lang)
   const other = withLang(path, lang === 'fr' ? 'en' : 'fr')
   return { lang, path, t, to, other }
