@@ -21,7 +21,7 @@
   --accent: #0b54e8; --sur-accent: #ffffff; --or: #b06f06;
   --r1: #eaf2ff; --r2: #d5e5ff; --r3: #a9caff; --r4: #e3eeff; --r5: #6ea4ff;
   --r6: #c3daff; --r7: #0b54e8; --r8: #8db8ff; --r9: #0a3fae; --r10: #dbe9ff;
-  --courbe: #0b54e8; --colonne: #7e94bb; --ombre: rgb(10 27 56 / .42);
+  --courbe: #0b54e8; --colonne: #7e94bb; --ombre: rgb(10 27 56 / .42); --verre-fond: #ffffff; --bombe: rgb(11 84 232 / .17);
   color-scheme: light;
 }
 [data-theme=dark] {
@@ -30,7 +30,7 @@
   --accent: #86b4ff; --sur-accent: #071126; --or: #f0b650;
   --r1: #0f1f40; --r2: #142a56; --r3: #1c3c7d; --r4: #12244a; --r5: #2a5fc4;
   --r6: #173268; --r7: #4f8df5; --r8: #1f4896; --r9: #a9caff; --r10: #0f2350;
-  --courbe: #86b4ff; --colonne: #516894; --ombre: rgb(0 4 14 / .85);
+  --courbe: #86b4ff; --colonne: #516894; --ombre: rgb(0 4 14 / .85); --verre-fond: #13244a; --bombe: rgb(134 180 255 / .2);
   color-scheme: dark;
 }
 
@@ -214,7 +214,55 @@
 .etape-parcours { transition: color .25s; }
 .etape-parcours:not([data-now]) { color: var(--discret); }
 
+/* Téléphone et tablette : une seule feuille de verre mat, de l'année jusqu'au bas de l'écran. Toutes les étapes passent
+   dessous, entre la plaque et le verre, et celle du moment ressort. Mesures dans Journey.tsx. */
+@media (max-width: 63.99rem) {
+  .piste { display: grid; overflow-y: clip; --barre: 4.7rem; }
+  .piste > * { grid-area: 1 / 1; min-width: 0; }
+  /* La marge négative laisse le verre collé jusqu'à la fin de la section : c'est la section qui le coupe. */
+  .verre { position: sticky; top: calc(4rem + var(--barre) + 14px); align-self: start; height: 100vh; margin: 14px -.625rem calc(8rem - 100vh); border-radius: 2rem 2rem 0 0 / 1.6rem 1.6rem 0 0; background: var(--verre-fond); box-shadow: 0 .2rem 1.2rem -.3rem var(--ombre); pointer-events: none; }
+  /* Bords courbés sans aucun éclat : seulement plus de matière. En haut elle est pleine : un texte qui monte y disparaît avant le bord. */
+  .bombe { z-index: 5; background: linear-gradient(var(--verre-fond) 8px, transparent 22px); border: 1.5px solid color-mix(in srgb, var(--accent) 32%, transparent); box-shadow: inset 0 1.1rem 1.3rem -1rem var(--bombe), inset .7rem 0 1rem -.8rem var(--bombe), inset -.7rem 0 1rem -.8rem var(--bombe); }
+  .bombe::before { content: ""; position: absolute; inset: auto -2px calc(100% + 1.5px); height: 14px; background: var(--fond); }
+  .piste ol { padding-top: 36px; }
+  .etape-parcours { scroll-margin-top: calc(var(--barre) + 12px); }
+  .etape-parcours::after { content: ""; display: block; height: 3.5rem; }
+  .fait { position: sticky; top: var(--colle, 11rem); margin-bottom: 2.75rem; padding-inline: .5rem; transform: scale(.9); transform-origin: 0 0; transition: transform .4s cubic-bezier(.2, .7, .2, 1), opacity .2s; }
+  .etape-parcours:last-child .fait { margin-bottom: 22px; }
+  .etape-parcours[data-now] .fait { transform: none; }
+  .etape-parcours[data-passe] .fait { opacity: 0; }
+  .etape-parcours[data-now] .fait > p:first-child { color: var(--accent); font-weight: 650; }
+}
+
+/* Grand écran : les années montent en escalier, chacune se reflète dans sa marche, et le fait du moment s'écrit en grand derrière. */
+@media (min-width: 64rem) {
+  .parcours { display: grid; --haut: calc(100vh - 4rem); --large: clamp(17rem, 25vw, 23rem); --monte: clamp(6rem, 18vh, 9.5rem); }
+  .escalier, .parcours ol { grid-area: 1 / 1; }
+  .piste { display: contents; }
+  .escalier { z-index: 1; pointer-events: none; position: sticky; top: 4rem; height: var(--haut); clip-path: inset(0 -100vw); --ou: 0; }
+  .montee { position: absolute; top: 72%; left: 50%; transform: translate3d(calc(var(--ou) * -1 * var(--large)), calc(var(--ou) * var(--monte)), 0); will-change: transform; }
+  .marche {
+    position: absolute; top: calc(var(--i) * -1 * var(--monte)); left: calc(var(--i) * var(--large)); width: var(--large); height: 130vh;
+    border-top: 3px solid var(--trait); border-left: 1px solid var(--trait); color: color-mix(in srgb, var(--colonne) 55%, var(--fond)); transition: color .3s, border-color .3s;
+    background: linear-gradient(var(--r2), var(--r1) 9rem, var(--fond) 26rem);
+  }
+  .marche:first-child::before { content: ""; position: absolute; top: -3px; right: 100%; width: 100vw; border-top: 3px solid var(--trait); }
+  .marche:last-child { width: 100vw; }
+  .marche[data-now] { color: var(--accent); border-top-color: var(--accent); }
+  .an { position: absolute; bottom: 100%; left: 0; width: min(100%, var(--large)); text-align: center; font-size: calc(var(--large) * .36); font-weight: var(--gras); line-height: .73; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+  .reflet-an { bottom: auto; top: 0; transform: scaleY(-1); opacity: .32; mask-image: linear-gradient(transparent 25%, #000); }
+  .quand { position: absolute; bottom: calc(100% + var(--large) * .36 * .73 + .9rem); left: 0; width: min(100%, var(--large)); text-align: center; font-weight: 600; font-size: 1.25rem; line-height: 1.2; color: var(--texte); opacity: 0; transition: opacity .3s; }
+  .marche[data-now] .quand { opacity: 1; }
+  .etape-parcours { min-height: 90vh; scroll-margin-top: -2.5rem; color: inherit !important; }
+  .etape-parcours:last-child { min-height: calc(var(--haut) + 30vh); }
+  /* Tailles calculées dans src/stairs.ts ; celles-ci servent avant le premier calcul. */
+  .fait { --titre: 4rem; --corps: 1.0625rem; position: sticky; top: 6rem; font-size: var(--corps); opacity: var(--vu, 1); }
+  .fait h3 { margin-top: .3em; font-size: var(--titre); line-height: 1; letter-spacing: -.04em; }
+  .fait > :not(h3) { max-width: calc(50% - 2rem); }
+  .fait h3 + p { margin-top: calc(var(--titre) * .22); font-size: 1.15em; line-height: 1.35; text-wrap: balance; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, ::before, ::after { animation: none !important; transition-duration: .01ms !important; }
+  *, ::before, ::after { animation: none !important; transition: none !important; }
 }

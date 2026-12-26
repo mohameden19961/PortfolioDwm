@@ -1,9 +1,10 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type CSSProperties } from 'react'
 import { Link } from 'react-router'
 import { steps, type Step } from '../data/journey'
 import { anchor } from '../data/search'
 import { ui } from '../data/ui'
 import { useLang, type Lang } from '../i18n'
+import { climb, fit } from '../stairs'
 import { ExternalLink } from './ExternalLink'
 
 const FIRST = steps[0].at
@@ -11,7 +12,10 @@ const LAST = steps[steps.length - 1].at
 const monthName = (month: number, lang: Lang) => new Date(2000, month, 1).toLocaleDateString(lang, { month: 'long' })
 
 /** Sous 1024 px : une étape devient l'étape lue à cette distance sous l'horloge (px), et la course dure RUN ms. */
-const UNDER_CLOCK = 110
+const UNDER_CLOCK = 96
+/** Sous 1024 px : air entre l'horloge et la feuille de verre, puis entre son bord et le texte, en px. */
+const AROUND = 14
+const INSIDE = 22
 const RUN = 600
 
 /** Position d'une étape, en mois. */
@@ -29,6 +33,8 @@ export function Journey() {
   const list = useRef<HTMLOListElement>(null)
   const year = useRef<HTMLSpanElement>(null)
   const month = useRef<HTMLSpanElement>(null)
+  const stairs = useRef<HTMLDivElement>(null)
+  const track = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const calm = matchMedia('(prefers-reduced-motion: reduce)')
@@ -43,34 +49,27 @@ export function Journey() {
       frame = 0
       if (!list.current || !year.current || !month.current) return
       const items = [...list.current.children] as HTMLElement[]
-      const line = wide.matches ? innerHeight * 0.5 : year.current.parentElement!.getBoundingClientRect().bottom + UNDER_CLOCK
+      if (wide.matches && stairs.current) {
+        aim = -1
+        return climb(items, stairs.current, calm.matches)
+      }
+      const line = year.current.parentElement!.getBoundingClientRect().bottom + UNDER_CLOCK
       const tops = items.map((el) => el.getBoundingClientRect().top)
       let i = 0
       while (i < items.length - 1 && tops[i + 1] <= line) i++
 
-      const next = steps[i + 1]
       const here = toMonths(steps[i].at)
-      let now = here
-      let running = false
-      if (wide.matches) {
-        const through = next ? (line - tops[i]) / (tops[i + 1] - tops[i]) : 0
-        const run = calm.matches ? 0 : Math.min(1, Math.max(0, (through - 0.6) / 0.4))
-        if (next) now += (toMonths(next.at) - here) * run
-        running = run > 0
-        aim = -1
-      } else {
-        const time = performance.now()
-        if (aim === -1 || calm.matches) shown = from = here
-        else if (aim !== i) {
-          from = shown
-          since = time
-        }
-        aim = i
-        const left = from === here ? 0 : Math.max(0, 1 - (time - since) / RUN) ** 3
-        now = shown = here + (from - here) * left
-        running = left > 0
-        if (running) frame = requestAnimationFrame(update)
+      const time = performance.now()
+      if (aim === -1 || calm.matches) shown = from = here
+      else if (aim !== i) {
+        from = shown
+        since = time
       }
+      aim = i
+      const left = from === here ? 0 : Math.max(0, 1 - (time - since) / RUN) ** 3
+      const now = shown = here + (from - here) * left
+      const running = left > 0
+      if (running) frame = requestAnimationFrame(update)
       const whole = Math.round(now)
 
       const yearText = String(running ? Math.floor(whole / 12) : steps[i].at[0])
@@ -79,31 +78,65 @@ export function Journey() {
       if (month.current.textContent !== monthText) month.current.textContent = monthText
       const progress = (now - toMonths(FIRST)) / (toMonths(LAST) - toMonths(FIRST))
       year.current.style.fontWeight = String(Math.round(400 + 500 * progress))
-      items.forEach((el, k) => el.toggleAttribute('data-now', k === i))
+      items.forEach((el, k) => {
+        el.toggleAttribute('data-now', k === i)
+        el.toggleAttribute('data-passe', k < i)
+      })
+    }
+    const size = () => {
+      if (!list.current || !stairs.current || !year.current || !track.current) return
+      const items = [...list.current.children] as HTMLElement[]
+      if (wide.matches) return fit(items, stairs.current)
+      const clock = year.current.parentElement!.offsetHeight
+      const top = 64 + clock + AROUND + INSIDE
+      const room = document.documentElement.clientHeight - top - 12
+      track.current.style.setProperty('--barre', `${clock}px`)
+      items.forEach((item) => {
+        const fact = item.firstElementChild as HTMLElement
+        // Un texte plus haut que l'écran défile sous le verre jusqu'à sa dernière ligne avant de s'arrêter.
+        fact.style.setProperty('--colle', `${Math.min(top, top + room - fact.offsetHeight)}px`)
+      })
     }
     const ask = () => { frame ||= requestAnimationFrame(update) }
+    const resize = () => { size(); ask() }
+    size()
     update()
+    let gone = false
+    document.fonts.ready.then(() => { if (!gone) resize() })
     addEventListener('scroll', ask, { passive: true })
-    addEventListener('resize', ask)
+    addEventListener('resize', resize)
     return () => {
+      gone = true
       cancelAnimationFrame(frame)
       removeEventListener('scroll', ask)
-      removeEventListener('resize', ask)
+      removeEventListener('resize', resize)
     }
   }, [lang, t])
 
   return (
-    <div className="lg:grid lg:grid-cols-[minmax(0,7fr)_minmax(0,6fr)] lg:gap-x-12">
-      <div
-        aria-hidden="true"
-        className="sticky top-16 z-10 -mx-4 flex items-baseline gap-4 self-start border-b border-trait bg-fond px-4 py-3 lg:top-[calc(50vh-8rem)] lg:mx-0 lg:block lg:border-0 lg:p-0"
-      >
+    <div className="parcours">
+      <div aria-hidden="true" className="sticky top-16 z-10 -mx-4 flex items-baseline gap-4 border-b border-trait bg-fond px-4 py-3 lg:hidden">
         <span ref={year} className="block text-[clamp(3.25rem,15vw,15rem)] leading-[.9] tracking-[-0.05em] text-accent tabular-nums">{FIRST[0]}</span>
-        <span ref={month} className="block text-xl font-semibold first-letter:uppercase lg:mt-4 lg:min-h-10 lg:pl-3 lg:text-3xl">{t(steps[0].when)}</span>
+        <span ref={month} className="block text-xl font-semibold whitespace-nowrap text-accent first-letter:uppercase max-[359px]:text-lg">{t(steps[0].when)}</span>
       </div>
-      <ol ref={list}>
+      <div ref={stairs} aria-hidden="true" className="escalier max-lg:hidden">
+        <div className="montee">
+          {steps.map((s, i) => (
+            <div key={s.title.en} className="marche" style={{ '--i': i, '--gras': Math.round(400 + (500 * i) / (steps.length - 1)) } as CSSProperties}>
+              <span className="quand first-letter:uppercase">{t(s.when)}</span>
+              <span className="an">{s.at[0]}</span>
+              <span className="an reflet-an">{s.at[0]}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div ref={track} className="piste">
+        <div aria-hidden="true" className="verre" />
+      {/* Un lien atteint au clavier amène son étape : sinon il pourrait être encore effacé. */}
+      <ol ref={list} onFocus={(e) => { const step = e.target.closest('li'); if (stairs.current?.offsetParent && step && e.target.matches(':focus-visible') && Number(step.style.getPropertyValue('--vu')) < 1) requestAnimationFrame(() => step.scrollIntoView()) }}>
         {steps.map((s) => (
-          <li key={s.title.en} id={anchor('step', s.title.en)} className="etape-parcours scroll-mt-14 lg:scroll-mt-0 py-10 first:pt-8 lg:py-[13vh] lg:first:pt-[6vh]">
+          <li key={s.title.en} id={anchor('step', s.title.en)} className="etape-parcours">
+            <div className="fait">
             <p className="text-discret">{t(s.dates)}</p>
             <h3 className="mt-2 text-[clamp(1.5rem,2.6vw,2.125rem)]">{t(s.title)}</h3>
             <p className="mt-2 font-semibold">{t(s.place)}</p>
@@ -119,9 +152,12 @@ export function Journey() {
               </p>
             )}
             {s.open && <a href="#contact" className="bouton bouton-plein mt-5">{t(ui.writeToMe)}</a>}
+            </div>
           </li>
         ))}
       </ol>
+        <div aria-hidden="true" className="verre bombe" />
+      </div>
     </div>
   )
 }

@@ -201,8 +201,8 @@ function Proofs() {
 function Path() {
   const { t } = useLang()
   return (
-    <section id="path" aria-labelledby="path-title">
-      <div className="page py-20 sm:py-28">
+    <section id="path" aria-labelledby="path-title" className="overflow-x-clip">
+      <div className="page py-20 max-lg:pb-0 sm:py-28 sm:max-lg:pb-0">
         <Title id="path-title">{t(ui.path)}</Title>
         <Journey />
       </div>
