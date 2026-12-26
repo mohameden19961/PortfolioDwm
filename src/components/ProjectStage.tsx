@@ -23,7 +23,7 @@ export function ProjectStage() {
   const { t, to } = useLang()
   const navigate = useNavigate()
   const [active, setActive] = useState(0)
-  const [playing, setPlaying] = useState(() => !calm())
+  const [auto] = useState(() => !calm())
   const [stay, setStay] = useState(STAY)
   const [turn, setTurn] = useState(0) // relance le trait, même si le même projet est choisi deux fois
   const [over, setOver] = useState(false)
@@ -97,7 +97,7 @@ export function ProjectStage() {
     return () => observer.disconnect()
   }, [])
 
-  const running = playing && seen && !over && !focused && !held
+  const running = auto && seen && !over && !focused && !held
   // La souris posée sur un écran, un nom ou le texte met en attente. Le doigt, lui, ne « survole » pas.
   const hover = {
     onPointerEnter: (e: PointerEvent) => { if (e.pointerType === 'mouse') setOver(true) },
@@ -144,18 +144,7 @@ export function ProjectStage() {
 
   const project = projects[active]
   return (
-    <section aria-label={t(ui.preview)} className="relative">
-      <button
-        type="button"
-        onClick={() => setPlaying(!playing)}
-        aria-label={t(playing ? ui.pauseTour : ui.playTour)}
-        title={t(playing ? ui.pauseTour : ui.playTour)}
-        className="absolute top-0 right-0 z-10 grid size-11 motion-reduce:hidden place-items-center rounded-full border border-trait bg-fond text-texte hover:border-accent hover:text-accent"
-      >
-        <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true" fill="currentColor">
-          {playing ? <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /> : <path d="M8 4.5v15l12-7.5z" />}
-        </svg>
-      </button>
+    <section aria-label={t(ui.preview)}>
       <div
         ref={stage}
         aria-hidden="true"
@@ -216,7 +205,7 @@ export function ProjectStage() {
                 {i === active && (
                   <span
                     key={turn}
-                    data-running={playing ? running : undefined}
+                    data-running={auto ? running : undefined}
                     onAnimationEnd={() => show((active + 1) % projects.length, STAY)}
                     className="temps"
                     style={{ '--temps': `${stay}ms` } as CSSProperties}

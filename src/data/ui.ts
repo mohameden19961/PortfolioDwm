@@ -2,8 +2,6 @@
 export const ui = {
   skip: { en: 'Skip to content', fr: 'Aller au contenu' },
   menu: { en: 'Menu', fr: 'Menu' },
-  pauseTour: { en: 'Pause the rotation', fr: 'Arrêter la rotation' },
-  playTour: { en: 'Start the rotation', fr: 'Relancer la rotation' },
   preview: { en: 'Project preview', fr: 'Aperçu des projets' },
   close: { en: 'Close', fr: 'Fermer' },
   mainNav: { en: 'Main menu', fr: 'Menu principal' },
