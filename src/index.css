@@ -61,6 +61,21 @@
   .bouton-vide:hover { background: var(--accent); color: var(--sur-accent); }
 }
 
+/* Image de fond en haut d'une étude de cas : le texte reste sur le ciel, le paysage est dessous. */
+.scene { position: relative; overflow: hidden; padding-bottom: max(9rem, 13vw); background: linear-gradient(var(--ciel), var(--horizon)); }
+.scene-sahara {
+  --ciel: #fdf8ec; --horizon: #fae7c3;
+  --s1: #b7c9a6; --s2: #9db48c; --s3: #f3d6a1; --s4: #e2b475; --s5: #e8bb72; --s6: #cf9449; --s7: #5a3413; --s8: #ffffff; --s9: #dfe6ea;
+  --r1: #fcefd2; --r2: #fae3b5; --r3: #f5cf87; --r4: #fbe8c0; --r5: #ebb254; --r6: #f7d99b;
+  --r7: #dc8b2c; --r8: #f3c678; --r9: #14704a; --r10: #dcebc9; --courbe: #b06f06;
+}
+[data-theme=dark] .scene-sahara {
+  --ciel: #0a1428; --horizon: #2a2c44;
+  --s1: #1f3a3c; --s2: #193033; --s3: #5b4a3f; --s4: #443833; --s5: #7a5b3c; --s6: #573f2c; --s7: #1b120a; --s8: #d9e0ee; --s9: #a4afc4;
+  --r1: #17223d; --r2: #232b45; --r3: #3d3a48; --r4: #282d45; --r5: #7d5a34; --r6: #40394a;
+  --r7: #c98a3a; --r8: #6d5037; --r9: #2f9468; --r10: #16382f; --courbe: #f0b650;
+}
+
 /* Plateau tournant : les écrans du fond pâlissent, comme dans la brume. */
 .ecran { border-radius: .7rem; box-shadow: 0 .6rem 1.6rem rgb(10 27 56 / .22); }
 .ecran img { border-radius: .7rem; }

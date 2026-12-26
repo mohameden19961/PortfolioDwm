@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router'
 import { Contact } from '../components/Contact'
 import { ProjectLinks } from '../components/ProjectCard'
+import { Scene } from '../components/Scene'
 import { Shot } from '../components/Shot'
 import { VideoPlayer } from '../components/Video'
 import { projects } from '../data/projects'
@@ -27,17 +28,24 @@ function CaseStudy({ index }: { index: number }) {
   ]
   const [cover, ...others] = project.shots
   const h2 = 'text-[clamp(1.625rem,3vw,2.125rem)]'
+  const { scene } = project
   const block = 'grid gap-x-12 gap-y-3 border-t border-trait py-9 lg:grid-cols-[18rem_minmax(0,1fr)]'
 
   return (
     <>
-      <article className="page pt-6 pb-20">
-        <Link to={`${to('/')}#projects`} className="inline-flex min-h-11 items-center text-accent lien"><span aria-hidden="true">←&nbsp;</span>{t(ui.allProjects)}</Link>
-        <h1 className="mt-4 text-[clamp(2.5rem,7vw,5rem)] leading-none font-extrabold tracking-[-0.035em]">{project.name}</h1>
-        <p className="mt-5 max-w-[48ch] text-[clamp(1.2rem,2.2vw,1.5rem)] leading-snug">{t(project.pitch)}</p>
-        <ProjectLinks project={project} className="mt-4" />
+      <article className="pb-20">
+        <div className={scene && `scene scene-${scene}`}>
+          {scene && <Scene name={scene} />}
+          <div className="page relative pt-6">
+            <Link to={`${to('/')}#projects`} className="inline-flex min-h-11 items-center text-accent lien"><span aria-hidden="true">←&nbsp;</span>{t(ui.allProjects)}</Link>
+            <h1 className="mt-4 text-[clamp(2.5rem,7vw,5rem)] leading-none font-extrabold tracking-[-0.035em]">{project.name}</h1>
+            <p className="mt-5 max-w-[48ch] text-[clamp(1.2rem,2.2vw,1.5rem)] leading-snug">{t(project.pitch)}</p>
+            <ProjectLinks project={project} className="mt-4" />
+          </div>
+        </div>
 
-        <dl className="mt-8 grid gap-x-10 gap-y-5 border-t-2 border-texte pt-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="page">
+        <dl className={`mt-8 grid gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-cols-4 ${scene ? '' : 'border-t-2 border-texte pt-6'}`}>
           {facts.map(([label, value]) => (
             <div key={label.en}><dt className="text-discret">{t(label)}</dt><dd className="mt-0.5 font-semibold">{value}</dd></div>
           ))}
@@ -82,6 +90,7 @@ function CaseStudy({ index }: { index: number }) {
           </span>
           <span aria-hidden="true" className="text-4xl text-accent transition-transform group-hover:translate-x-1.5">→</span>
         </Link>
+        </div>
       </article>
       <Contact />
     </>

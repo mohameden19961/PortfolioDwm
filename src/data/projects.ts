@@ -1,3 +1,4 @@
+import type { SceneName } from '../components/Scene'
 import type { Lang, Text } from '../i18n'
 import mauVideo from '../assets/videos/mauritanie-explorer.mp4'
 import mauPoster from '../assets/videos/mauritanie-explorer.webp'
@@ -44,6 +45,8 @@ export type Project = {
   tools: string[]
   links: { site?: string; code?: string; npm?: string }
   shots: Shot[]
+  /** Le dessin de fond en haut de l'étude de cas. */
+  scene?: SceneName
   video?: Video
   problem: Text
   work: Text[]
@@ -72,6 +75,7 @@ export const projects: Project[] = [
     when: { en: 'July to November 2026', fr: 'Juillet à novembre 2026' },
     tools: ['React', 'TypeScript', 'Three.js', 'Leaflet', 'Chart.js', 'Fabric.js', 'GSAP'],
     links: { site: 'https://mauritanie-pjas.vercel.app/', code: 'https://github.com/mohameden19961/mauritanie' },
+    // scene: 'sahara', // Prêt : à activer quand les cinq fonds seront validés.
     video: {
       src: mauVideo, poster: mauPoster, width: 1920, height: 1080, minutes: 6, lang: 'fr', published: '2026-12-26',
       about: { en: 'The Figma prototype, screen by screen. In French, with French subtitles.', fr: 'Le prototype Figma, écran par écran. En français, avec sous-titres.' },
