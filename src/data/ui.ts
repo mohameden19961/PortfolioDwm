@@ -33,8 +33,8 @@ export const ui = {
   about: { en: 'About me', fr: 'À propos' },
   contact: { en: 'Contact', fr: 'Contact' },
   seeProjects: { en: 'View my projects', fr: 'Voir mes projets' },
-  openCv: { en: 'View my CV (PDF)', fr: 'Voir mon CV (PDF)' },
-  myCv: { en: 'My CV (PDF)', fr: 'Mon CV (PDF)' },
+  openCv: { en: 'View my CV', fr: 'Voir mon CV' },
+  myCv: { en: 'My CV', fr: 'Mon CV' },
   projectsIntro: {
     en: 'Six projects, with what I did myself in each one.',
     fr: 'Six projets, avec ce que j’ai fait moi-même dans chacun.',
