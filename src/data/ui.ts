@@ -61,13 +61,6 @@ export const ui = {
     fr: '1er de Mauritanie en contributions publiques sur GitHub',
   },
   githubTitle: { en: 'First in Mauritania on GitHub', fr: 'Premier de Mauritanie sur GitHub' },
-  githubCount: { en: 'public contributions in one year', fr: 'contributions publiques en un an' },
-  githubRead: { en: 'times the total of second place.', fr: 'fois le total du deuxième.' },
-  rankingCaption: {
-    en: 'Public contributions of the first accounts in Mauritania.',
-    fr: 'Contributions publiques des premiers comptes de Mauritanie.',
-  },
-  ranking: { en: 'See the ranking', fr: 'Voir le classement' },
   githubProfile: { en: 'My GitHub profile', fr: 'Mon profil GitHub' },
   design: { en: 'Design in Figma', fr: 'Design dans Figma' },
   designIntro: {

@@ -37,14 +37,6 @@ export const awards: Award[] = [
   },
 ]
 
-/** Classement GitHub de la Mauritanie : contributions publiques des dix premiers comptes. À mettre à jour avec le nombre de comptes et la date. */
-export const github = {
-  ranking: [4179, 1744, 1572, 1318, 1262, 1217, 1146, 868, 548, 521],
-  accounts: 492,
-  date: { en: '22 December 2026', fr: '22 décembre 2026' } as Text,
-  source: 'https://committers.top/mauritania_public',
-}
-
 /** `anchor` : l'endroit exact de l'étude de cas qui prouve la compétence. */
 type Proof = { label: Text; slug?: string; anchor?: string }
 /** `icon` : le nom du dessin dans `src/assets/skills.svg`. */

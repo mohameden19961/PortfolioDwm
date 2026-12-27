@@ -19,6 +19,3 @@ export function useLang() {
   const other = withLang(path, lang === 'fr' ? 'en' : 'fr')
   return { lang, path, t, to, other }
 }
-
-/** Nombre écrit dans la langue de la page. En français, l'espace fine se voit mal : on prend une espace normale insécable. */
-export const formatNumber = (n: number, lang: Lang) => n.toLocaleString(lang, { maximumFractionDigits: 1 }).replace(/\u202f/g, '\u00a0')

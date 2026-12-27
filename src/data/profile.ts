@@ -6,6 +6,8 @@ export const profile = {
   email: 'abdymohameden439@gmail.com',
   linkedin: 'https://www.linkedin.com/in/abdy-mohameden-06953a329/',
   github: 'https://github.com/mohameden19961',
+  /** Classement public qui prouve la première place : la vérifier de temps en temps (accueil, recherche et CV la citent). */
+  ranking: 'https://committers.top/mauritania_public',
   cv: { en: '/cv/abdy-mohameden-cv-en.pdf', fr: '/cv/abdy-mohameden-cv-fr.pdf' },
   role: {
     en: 'Full-stack developer and UX/UI designer',

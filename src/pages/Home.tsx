@@ -1,4 +1,4 @@
-import { useCallback, useRef, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import ceremony from '../assets/people/ceremony.webp'
 import { About } from '../components/About'
@@ -7,16 +7,15 @@ import { ExternalLink } from '../components/ExternalLink'
 import { Journey } from '../components/Journey'
 import { ProjectCard } from '../components/ProjectCard'
 import { ProjectStage } from '../components/ProjectStage'
-import { Ranking } from '../components/Ranking'
 import { SkillList } from '../components/SkillList'
 import { Mark } from '../components/Richat'
 import { Contact } from '../components/Contact'
-import { alsoLearned, awards, github, skillNames, skills } from '../data/journey'
+import { alsoLearned, awards, skillNames, skills } from '../data/journey'
 import { profile } from '../data/profile'
 import { earlier, projects } from '../data/projects'
 import { anchor } from '../data/search'
 import { ui } from '../data/ui'
-import { formatNumber, useLang } from '../i18n'
+import { useLang } from '../i18n'
 
 const METALS = { gold: '#c98a12', silver: '#7d8aa0', bronze: '#a9613a' }
 
@@ -50,7 +49,7 @@ function Hero() {
               <a href="#projects" className="bouton bouton-plein max-sm:flex-1 max-sm:px-1 max-sm:text-[min(1.0625rem,4.35vw)] max-sm:whitespace-nowrap">{t(ui.seeProjects)}</a>
               <ExternalLink href={profile.cv[lang]} className="bouton bouton-vide max-sm:flex-1 max-sm:px-1 max-sm:text-[min(1.0625rem,4.35vw)] max-sm:whitespace-nowrap"><span className="sm:hidden">{t(ui.myCv)}</span><span className="max-sm:hidden">{t(ui.openCv)}</span></ExternalLink>
             </div>
-            <a href="#github" className="inline-flex min-h-11 items-center font-semibold text-accent max-sm:order-3 max-sm:text-balance sm:mt-4 lien">{t(ui.githubShort)}</a>
+            <ExternalLink href={profile.ranking} className="min-h-11 py-2 font-semibold text-accent max-sm:order-3 max-sm:py-1 max-sm:text-balance sm:mt-4 sm:inline-block lien">{t(ui.githubShort)}</ExternalLink>
           </div>
         </div>
         <ProjectStage />
@@ -85,40 +84,6 @@ function Projects() {
             </li>
           ))}
         </ul>
-      </div>
-    </section>
-  )
-}
-
-function Github() {
-  const { t, lang } = useLang()
-  const count = useRef<HTMLSpanElement>(null)
-  const [mine, second] = github.ranking
-  const total = formatNumber(mine, lang)
-  // Le nombre monte avec la première colonne ; les lecteurs d'écran lisent toujours la valeur finale.
-  const onCount = useCallback((n: number) => { if (count.current) count.current.textContent = formatNumber(n, lang) }, [lang])
-  return (
-    <section id="github" aria-labelledby="github-title" className="overflow-clip border-t border-trait">
-      <div className="page grid items-center gap-x-14 gap-y-12 py-20 sm:py-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)]">
-        <div>
-          <h2 id="github-title" className="max-w-[12ch] text-[clamp(2.25rem,5vw,3.75rem)]">{t(ui.githubTitle)}</h2>
-          <p className="mt-8">
-            <span className="sr-only">{total} </span>
-            <span ref={count} aria-hidden="true" className="block text-[clamp(4.75rem,11.5vw,9rem)] leading-[.9] font-extrabold tracking-[-0.05em] text-accent">{total}</span>
-            <span className="mt-3 block text-xl font-semibold">{t(ui.githubCount)}</span>
-          </p>
-          <p className="mt-6 max-w-[42ch] text-lg"><strong className="font-extrabold">{formatNumber(mine / second, lang)}</strong> {t(ui.githubRead)}</p>
-          <p className="mt-4 max-w-[46ch] text-discret">
-            {lang === 'fr'
-              ? `Classement committers.top du ${t(github.date)} : ${github.accounts} comptes en Mauritanie, contributions publiques sur un an.`
-              : `Ranking by committers.top, ${t(github.date)}: ${github.accounts} accounts in Mauritania, public contributions over one year.`}
-          </p>
-          <p className="mt-3 flex flex-wrap gap-x-8">
-            <ExternalLink href={github.source} className="inline-flex min-h-11 items-center gap-1 font-semibold text-accent lien">{t(ui.ranking)}</ExternalLink>
-            <ExternalLink href={profile.github} className="inline-flex min-h-11 items-center gap-1 font-semibold text-accent lien">{t(ui.githubProfile)}</ExternalLink>
-          </p>
-        </div>
-        <Ranking onCount={onCount} />
       </div>
     </section>
   )
@@ -218,5 +183,5 @@ function Path() {
 export function Home() {
   // L'ordre d'une présentation : qui je suis, ce que je sais faire, les preuves, mon parcours, puis comment m'écrire.
   // L'accueil montre déjà les six projets : la section Projets peut donc venir après les compétences.
-  return <><Hero /><About /><Skills /><Projects /><Github /><Awards /><Path /><Proofs /><Contact /></>
+  return <><Hero /><About /><Skills /><Projects /><Awards /><Path /><Proofs /><Contact /></>
 }

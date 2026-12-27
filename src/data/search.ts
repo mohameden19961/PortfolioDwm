@@ -1,6 +1,6 @@
 import type { Lang, Text } from '../i18n'
 import { certificates } from './certificates'
-import { alsoLearned, awards, github, skillNames, skills, steps } from './journey'
+import { alsoLearned, awards, skillNames, skills, steps } from './journey'
 import { profile } from './profile'
 import { earlier, projects } from './projects'
 import { ui } from './ui'
@@ -50,7 +50,7 @@ const entries: Entry[] = [
     kind: ui.kinds.award, title: same(a.title), href: same(`/#${anchor('award', a.title)}`), words: 'award medal hackathon prix médaille concours',
     detail: { en: `${a.place.en}, ${a.event.en}`, fr: `${a.place.fr}, ${a.event.fr}` }, more: [a.detail],
   })),
-  { kind: ui.kinds.award, title: ui.githubTitle, detail: ui.githubShort, href: same('/#github'), words: 'ranking open source classement', more: [{ en: `${github.accounts} accounts`, fr: `${github.accounts} comptes` }] },
+  { kind: ui.kinds.award, title: ui.githubTitle, detail: ui.githubShort, href: same(profile.ranking), words: 'ranking open source classement' },
   ...steps.map((s): Entry => ({
     kind: ui.kinds.step, title: s.title, detail: { en: `${s.dates.en}. ${s.place.en}`, fr: `${s.dates.fr}. ${s.place.fr}` },
     href: same(`/#${anchor('step', s.title.en)}`), words: s.words, more: s.points,
