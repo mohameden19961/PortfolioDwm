@@ -31,7 +31,7 @@ const START = projects.map((_, i) => pose(i * STEP) as CSSProperties)
 /**
  * Un plateau tournant : les écrans des projets sont posés sur l'Œil du Sahara.
  * Il tourne tout seul, un projet après l'autre. Choisir un nom, toucher un écran ou le faire glisser
- * amène un projet devant. Il attend quand la souris ou le clavier est dessus, ou quand on ne le voit pas.
+ * amène un projet devant, et le sol prend la couleur de ce projet. Il attend quand la souris ou le clavier est dessus, ou quand on ne le voit pas.
  */
 export function ProjectStage() {
   const { t, to } = useLang()
@@ -156,7 +156,7 @@ export function ProjectStage() {
         onPointerCancel={cancel}
         className="relative mx-auto aspect-[100/68] cursor-grab touch-pan-y max-lg:max-w-[36rem] max-sm:left-1/2 max-sm:aspect-[100/62] max-sm:w-[116vw] max-sm:max-w-none max-sm:-translate-x-1/2 select-none active:cursor-grabbing"
       >
-        <div className="absolute top-[55%] left-1/2 aspect-square w-[116%] -translate-x-1/2 -translate-y-1/2 scale-y-[.48]">
+        <div style={{ '--teinte': project.color } as CSSProperties} className="sol absolute top-[55%] left-1/2 aspect-square w-[116%] -translate-x-1/2 -translate-y-1/2 scale-y-[.48]">
           <div ref={ground} className="size-full"><Richat className="size-full" /></div>
         </div>
         <div className="absolute inset-0 [perspective:1100px]">
