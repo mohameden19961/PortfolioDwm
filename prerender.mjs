@@ -1,6 +1,6 @@
 // Écrit chaque page du site en HTML complet : les moteurs de recherche la lisent sans exécuter le JavaScript,
 // et le visiteur voit le contenu tout de suite. Lancé par `npm run build`, après Vite.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { notFound, pages, robots, sitemap } from './node_modules/.prerender/entry-server.js'
 
@@ -20,6 +20,8 @@ function write(file, html) {
 const withHead = (html, { title, head }) => put(put(html, '<title>Abdy Mohameden</title>', `<title>${title}</title>`), '<!--head-->', head)
 
 for (const page of pages) {
+  const image = /og:image" content="https?:\/\/[^/]+([^"]+)"/.exec(page.head)?.[1]
+  if (!image || !existsSync(`dist${image}`)) throw new Error(`Image de partage absente pour ${page.path} : ajouter la page dans partage/build.mjs, puis lancer node partage/build.mjs`)
   let html = withHead(template, page)
   html = put(html, '<html lang="en"', `<html lang="${page.lang}"`)
   html = put(html, '<div id="root"></div>', `<div id="root">${page.body}</div>`)

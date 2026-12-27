@@ -44,6 +44,22 @@ Le fichier va dans `src/assets/videos/` avec une image d'attente, puis on rempli
 ffmpeg -i original.mp4 -c:v libx264 -preset slow -crf 30 -maxrate 1800k -bufsize 3600k -refs 4 -level:v 4.0 -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart src/assets/videos/mon-projet.mp4
 ```
 
+### Image de partage
+
+Quand on partage une page (WhatsApp, LinkedIn, Facebook, X), son image vient de `public/partage/`. L'accueil a une image par langue, chaque projet a la sienne. Cette commande redessine celles des projets, avec Playwright :
+
+```bash
+node partage/build.mjs
+```
+
+Celle de l'accueil est une scène 3D faite avec Blender (`pip install bpy fonttools brotli`, environ 10 minutes) :
+
+```bash
+python partage/accueil.py
+```
+
+Un nouveau projet s'ajoute dans `partage/build.mjs`. Les réseaux gardent une image tant que son adresse ne change pas : après un nouveau dessin, augmenter `VERSION` dans ces deux fichiers, `SHARE_VERSION` dans `src/head.ts` et l'adresse dans `vercel.json`.
+
 ## Modifier le CV
 
 Les deux CV sont en LaTeX dans `cv/`. Après une modification, cette commande les compile et les copie dans le site :

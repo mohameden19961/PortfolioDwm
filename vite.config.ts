@@ -27,7 +27,6 @@ export default defineConfig(({ isPreview, isSsrBuild }) => ({
   plugins: [
     react(),
     tailwindcss(),
-    { name: 'site-url', transformIndexHtml: (html) => html.replaceAll('%SITE_URL%', siteUrl) },
     preview404,
   ],
 }))
