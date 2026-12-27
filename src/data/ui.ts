@@ -56,11 +56,6 @@ export const ui = {
     en: 'Four team challenges, four podiums.',
     fr: 'Quatre défis en équipe, quatre podiums.',
   },
-  githubShort: {
-    en: '1st in Mauritania for public contributions on GitHub',
-    fr: '1er de Mauritanie en contributions publiques sur GitHub',
-  },
-  githubTitle: { en: 'First in Mauritania on GitHub', fr: 'Premier de Mauritanie sur GitHub' },
   githubProfile: { en: 'My GitHub profile', fr: 'Mon profil GitHub' },
   design: { en: 'Design in Figma', fr: 'Design dans Figma' },
   designIntro: {

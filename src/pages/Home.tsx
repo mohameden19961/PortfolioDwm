@@ -49,7 +49,6 @@ function Hero() {
               <a href="#projects" className="bouton bouton-plein max-sm:flex-1 max-sm:px-1 max-sm:text-[min(1.0625rem,4.35vw)] max-sm:whitespace-nowrap">{t(ui.seeProjects)}</a>
               <ExternalLink href={profile.cv[lang]} className="bouton bouton-vide max-sm:flex-1 max-sm:px-1 max-sm:text-[min(1.0625rem,4.35vw)] max-sm:whitespace-nowrap"><span className="sm:hidden">{t(ui.myCv)}</span><span className="max-sm:hidden">{t(ui.openCv)}</span></ExternalLink>
             </div>
-            <ExternalLink href={profile.ranking} className="min-h-11 py-2 font-semibold text-accent max-sm:order-3 max-sm:py-1 max-sm:text-balance sm:mt-4 sm:inline-block lien">{t(ui.githubShort)}</ExternalLink>
           </div>
         </div>
         <ProjectStage />
