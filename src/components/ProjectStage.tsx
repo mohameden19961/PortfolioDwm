@@ -1,12 +1,15 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type FocusEvent, type PointerEvent } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { profile } from '../data/profile'
-import { projects } from '../data/projects'
+import { projects as all } from '../data/projects'
 import { ui } from '../data/ui'
 import { useLang } from '../i18n'
 import { Richat } from './Richat'
 import { calm, timeIsUp } from '../motion'
 
+/** Le plateau commence par Pharmacie : son bleu est proche de celui du site. Les autres gardent leur ordre. */
+const FIRST = 'pharmacie'
+const projects = [...all].sort((a, b) => Number(b.slug === FIRST) - Number(a.slug === FIRST))
 const STEP = 360 / projects.length
 /** Rythme du plateau, en millisecondes. */
 const TURN = 800 // durée d'une rotation

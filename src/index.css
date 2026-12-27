@@ -125,15 +125,13 @@
 /* Le sol du plateau : tous ses anneaux viennent d'une seule couleur, celle du projet de devant. Elle glisse vers la suivante pendant la rotation. */
 @property --teinte { syntax: "<color>"; inherits: true; initial-value: #0b54e8; }
 .sol {
-  transition: --teinte .8s ease-out; animation: ouverture 2s ease-in-out;
+  transition: --teinte .8s ease-out;
   --courbe: var(--teinte); --r7: var(--teinte); --r9: color-mix(in srgb, var(--teinte) 76%, #000);
   --r1: color-mix(in srgb, var(--teinte) 13%, #fff); --r2: color-mix(in srgb, var(--teinte) 24%, #fff);
   --r3: color-mix(in srgb, var(--teinte) 46%, #fff); --r4: color-mix(in srgb, var(--teinte) 17%, #fff);
   --r5: color-mix(in srgb, var(--teinte) 74%, #fff); --r6: color-mix(in srgb, var(--teinte) 33%, #fff);
   --r8: color-mix(in srgb, var(--teinte) 56%, #fff); --r10: color-mix(in srgb, var(--teinte) 18%, #fff);
 }
-/* À l'ouverture, le sol est d'abord bleu, la couleur du site. */
-@keyframes ouverture { from, 40% { --teinte: #0b54e8; } }
 [data-theme=dark] .sol {
   --vif: color-mix(in srgb, var(--teinte) 76%, #fff);
   --courbe: var(--vif); --r7: var(--vif); --r9: color-mix(in srgb, var(--vif) 50%, #fff);
