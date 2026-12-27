@@ -42,7 +42,7 @@ function Hero() {
           <div className="max-sm:order-2 max-sm:flex max-sm:flex-col max-sm:gap-4">
             <p className="max-w-[46ch] max-sm:order-2 sm:mt-4 sm:text-lg">{t(profile.intro)}</p>
             <p className="flex max-w-[46ch] items-start gap-3 font-semibold max-sm:order-1 sm:mt-5">
-              <Mark className="mt-1 size-5 shrink-0" color="var(--or)" />
+              <Mark className="mt-1 size-5 shrink-0" color="var(--accent)" />
               {t(profile.availability)}
             </p>
             <div className="mt-4 flex gap-3 sm:mt-8 sm:flex-wrap">

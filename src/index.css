@@ -9,16 +9,15 @@
   --color-discret: var(--discret);
   --color-accent: var(--accent);
   --color-sur-accent: var(--sur-accent);
-  --color-or: var(--or);
   --color-colonne: var(--colonne);
   --font-sans: "Schibsted Grotesk Variable", "Segoe UI", system-ui, sans-serif;
 }
 
-/* Blanc teinté de bleu et bleu vif, comme une daraa. L'or reste rare : la recherche de stage et les puces. */
+/* Blanc teinté de bleu et bleu vif, comme une daraa. L'or est gardé pour les médailles. */
 :root {
   --fond: #f5f8fd; --brume: #e7effb; --trait: #c0d1ee;
   --texte: #0a1b38; --discret: #475776;
-  --accent: #0b54e8; --sur-accent: #ffffff; --or: #b06f06;
+  --accent: #0b54e8; --sur-accent: #ffffff;
   --r1: #eaf2ff; --r2: #d5e5ff; --r3: #a9caff; --r4: #e3eeff; --r5: #6ea4ff;
   --r6: #c3daff; --r7: #0b54e8; --r8: #8db8ff; --r9: #0a3fae; --r10: #dbe9ff;
   --courbe: #0b54e8; --colonne: #7e94bb; --ombre: rgb(10 27 56 / .42); --verre-fond: #ffffff; --bombe: rgb(11 84 232 / .17);
@@ -27,7 +26,7 @@
 [data-theme=dark] {
   --fond: #0a1428; --brume: #101e3a; --trait: #2b3f66;
   --texte: #eef4ff; --discret: #adbcd8;
-  --accent: #86b4ff; --sur-accent: #071126; --or: #f0b650;
+  --accent: #86b4ff; --sur-accent: #071126;
   --r1: #0f1f40; --r2: #142a56; --r3: #1c3c7d; --r4: #12244a; --r5: #2a5fc4;
   --r6: #173268; --r7: #4f8df5; --r8: #1f4896; --r9: #a9caff; --r10: #0f2350;
   --courbe: #86b4ff; --colonne: #516894; --ombre: rgb(0 4 14 / .85); --verre-fond: #13244a; --bombe: rgb(134 180 255 / .2);

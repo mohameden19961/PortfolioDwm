@@ -76,7 +76,7 @@ function CaseStudy({ index }: { index: number }) {
           <section className={block}><h2 className={h2}>{t(ui.problem)}</h2><p className="max-w-[66ch] text-lg">{t(project.problem)}</p></section>
           <section className={block}>
             <h2 className={h2}>{t(ui.work)}</h2>
-            <ul className="grid max-w-[66ch] list-disc gap-3 pl-5 text-lg marker:text-or">{project.work.map((w) => <li key={w.en}>{t(w)}</li>)}</ul>
+            <ul className="grid max-w-[66ch] list-disc gap-3 pl-5 text-lg marker:text-accent">{project.work.map((w) => <li key={w.en}>{t(w)}</li>)}</ul>
           </section>
           {others.length > 0 && (
             <div className="grid gap-6 border-t border-trait py-9">
