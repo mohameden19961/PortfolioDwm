@@ -75,7 +75,7 @@ export const ui = {
     en: 'Each skill points to the work that shows it.',
     fr: 'Chaque compétence renvoie au travail qui la montre.',
   },
-  certificates: { en: 'Certificates', fr: 'Certifications' },
+  certificates: { en: 'Certificates', fr: 'Certificats' },
   certificatesIntro: {
     en: 'Four courses and exams. Open any of them to read the document.',
     fr: 'Quatre cours et examens. Ouvrez-en un pour lire le document.',

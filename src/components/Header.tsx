@@ -6,14 +6,9 @@ import { useLang } from '../i18n'
 import { Logo } from './Richat'
 import { Search } from './Search'
 
-const LINKS = ['about', 'skills', 'projects', 'awards', 'path', 'contact'] as const
+/** Sections de l'accueil, dans l'ordre : ce sont aussi les entrées du menu. */
+const LINKS = ['about', 'skills', 'projects', 'awards', 'path', 'certificates', 'contact'] as const
 type MenuId = (typeof LINKS)[number]
-
-/** Sections de l'accueil, dans l'ordre, et l'entrée du menu à souligner pendant leur lecture. */
-const SECTIONS: [id: string, menu: MenuId][] = [
-  ['about', 'about'], ['skills', 'skills'], ['projects', 'projects'],
-  ['awards', 'awards'], ['path', 'path'], ['certificates', 'path'], ['contact', 'contact'],
-]
 
 /** Entrée du menu en cours : la dernière section qui a passé le haut de l'écran. Une étude de cas compte comme « Projets ». */
 function useCurrent(): MenuId | undefined {
@@ -26,9 +21,9 @@ function useCurrent(): MenuId | undefined {
       const line = innerHeight * 0.4
       const atEnd = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2
       let found: MenuId | undefined = pathname.includes('/projects/') ? 'projects' : undefined
-      for (const [id, menu] of SECTIONS) {
+      for (const id of LINKS) {
         const el = document.getElementById(id)
-        if (el && (atEnd || el.getBoundingClientRect().top <= line)) found = menu
+        if (el && (atEnd || el.getBoundingClientRect().top <= line)) found = id
       }
       setCurrent(found)
     }
@@ -104,10 +99,10 @@ export function Header() {
         <nav
           id="menu"
           aria-label={t(ui.mainNav)}
-          className={`${open ? 'flex' : 'hidden'} menu flex-col lg:flex lg:flex-row xl:gap-1.5`}
+          className={`${open ? 'flex' : 'hidden'} menu flex-col lg:flex lg:flex-row`}
         >
           {LINKS.map((id) => (
-            <Link key={id} to={`${to('/')}#${id}`} onClick={() => setOpen(false)} aria-current={current === id ? 'true' : undefined} className={`lien-menu flex min-h-12 items-center px-3 font-medium lg:min-h-11 ${id === 'contact' ? 'lg:hidden' : ''}`}>
+            <Link key={id} to={`${to('/')}#${id}`} onClick={() => setOpen(false)} aria-current={current === id ? 'true' : undefined} className={`lien-menu flex min-h-12 items-center px-3 font-medium whitespace-nowrap lg:min-h-11 lg:min-w-11 lg:justify-center lg:max-xl:px-2 lg:max-[68rem]:px-1.5 lg:max-[68rem]:text-[.9375rem] ${id === 'contact' ? 'lg:hidden' : ''}`}>
               <span>{t(ui[id])}</span>
             </Link>
           ))}
@@ -116,8 +111,9 @@ export function Header() {
         <div className="flex items-center justify-self-end">
         <Search onOpen={() => setOpen(false)} />
         <Link to={other} lang={lang === 'fr' ? 'en' : 'fr'} preventScrollReset className="flex min-h-11 items-center rounded-full px-3 font-medium hover:bg-brume">
-          <span className="sm:hidden" aria-hidden="true">{lang === 'fr' ? 'EN' : 'FR'}</span>
-          <span className="max-sm:sr-only">{t(ui.otherLang)}</span>
+          {/* En court sur téléphone et sur les petits PC, où le menu prend toute la place. */}
+          <span className="sm:max-lg:hidden xl:hidden" aria-hidden="true">{lang === 'fr' ? 'EN' : 'FR'}</span>
+          <span className="max-sm:sr-only lg:max-xl:sr-only">{t(ui.otherLang)}</span>
         </Link>
         <ThemeButton dark={dark} onToggle={toggleTheme} className="grid size-11 place-items-center rounded-full hover:bg-brume max-lg:hidden" />
         <button ref={button} type="button" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)} className="flex min-h-11 items-center rounded-full border-2 border-accent px-3 font-semibold text-accent sm:px-4 lg:hidden">
