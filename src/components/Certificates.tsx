@@ -44,7 +44,11 @@ function Row({ certificate: c, rank, active, bar, onOpen, onPoint }: { certifica
       id={anchor('certificate', c.slug)}
       onPointerEnter={(e) => { if (e.pointerType === 'mouse') wait.current = window.setTimeout(() => onPoint(), 140) }}
       onPointerLeave={() => clearTimeout(wait.current)}
-      onFocus={(e) => onPoint(e.target === e.currentTarget)}
+      onFocus={(e) => {
+        const found = e.target === e.currentTarget
+        // Un appui du doigt donne aussi le focus : faire tourner la liste à ce moment déplacerait le nom avant la fin de l'appui.
+        if (found || e.target.matches(':focus-visible')) onPoint(found)
+      }}
       style={{ '--rang': rank } as CSSProperties}
       className="certificat relative border-t border-trait py-3 max-lg:order-(--rang)"
     >
