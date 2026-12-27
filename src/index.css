@@ -62,7 +62,7 @@
 }
 
 /* Image de fond en haut d'une étude de cas : le texte reste sur le ciel, le paysage est dessous. */
-.scene { position: relative; overflow: hidden; padding-bottom: max(9rem, 13vw); background: linear-gradient(var(--ciel), var(--horizon)); }
+.scene { position: relative; overflow: hidden; margin-top: -4rem; padding-top: 4rem; padding-bottom: max(9rem, 13vw); background: linear-gradient(var(--ciel), var(--horizon)); }
 .scene-sahara {
   --ciel: #fdf8ec; --horizon: #fae7c3;
   --s1: #b7c9a6; --s2: #9db48c; --s3: #f3d6a1; --s4: #e2b475; --s5: #e8bb72; --s6: #cf9449; --s7: #5a3413; --s8: #ffffff; --s9: #dfe6ea;
@@ -178,6 +178,33 @@
   }
 }
 
+/* En-tête : une barre ronde qui flotte sur la page. Ce qui défile se voit autour d'elle, et reste cliquable. */
+.entete { pointer-events: none; }
+.barre {
+  --bord: clamp(.5rem, 2vw, 1.5rem);
+  pointer-events: auto; position: relative; top: .5rem; height: 3.5rem; margin-inline: calc(var(--bord) * -1); padding-left: var(--bord); padding-right: .3125rem;
+  display: flex; align-items: center; gap: .25rem; border-radius: 999px;
+}
+.barre, .recherche, .resultats, .menu { background: var(--verre-fond); }
+.barre, .resultats { border: 1px solid var(--trait); box-shadow: 0 .75rem 2rem -1rem var(--ombre); }
+.recherche { border-radius: 999px; }
+.resultats { position: absolute; inset: calc(100% + .5rem) 0 auto; border-radius: 1.25rem; }
+@media not (min-width: 64rem) {
+  .menu { position: absolute; inset: calc(100% + .5rem) -1px auto; padding: .5rem; border: 1px solid var(--trait); border-radius: 1.25rem; box-shadow: 0 .75rem 2rem -1rem var(--ombre); }
+}
+/* Grand écran : le nom à gauche, le menu au milieu, Contact en bouton à droite. */
+@media (min-width: 64rem) {
+  .barre { top: .75rem; padding-right: var(--bord); display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); }
+  /* Le bouton touche presque le bout rond de la barre, sans décaler le menu du milieu. */
+  .barre > :last-child { margin-right: calc(.3125rem - var(--bord)); }
+}
+
+.barre .bouton[aria-current] { background: var(--texte); border-color: var(--texte); color: var(--fond); }
+/* Une section demandée par le menu arrive tout en haut de l'écran : son fond passe derrière la barre. */
+main > section[id] { scroll-margin-top: -5.5rem; }
+/* Sauf les Prix : la barre cacherait des visages. La photo commence donc juste dessous. */
+main > #awards { scroll-margin-top: -1.5rem; }
+
 /* Menu : un trait se dessine sous le mot au survol, et reste sous la section en cours de lecture. */
 .lien-menu span { position: relative; padding-block: .35rem; }
 .lien-menu span::after {
@@ -197,7 +224,6 @@
 @keyframes trouve { 70% { background: var(--marque); box-shadow: 0 0 0 .75rem var(--marque); } to { background: transparent; box-shadow: 0 0 0 .75rem transparent; } }
 
 /* À propos : la photo est le fond de la section. Le défilement pose par-dessus les images de la tête qui tourne. */
-.apropos { scroll-margin-top: -1.5rem; }
 .apropos-plan { position: relative; }
 .apropos-film { position: relative; overflow: hidden; container-type: size; background: #dcecf5; }
 .apropos-cadre { position: absolute; aspect-ratio: 2560 / 1429; }
@@ -209,6 +235,7 @@
 [data-theme=dark] .apropos-film { filter: brightness(.86); }
 /* Téléphone et tablette debout : un grand portrait. --tour va de 0 (il regarde le visiteur) à 1 (il regarde le titre). */
 @media not ((min-width: 40rem) and (min-aspect-ratio: 5/4)) {
+  main > .apropos { scroll-margin-top: -1.5rem; }
   .apropos-plan { --haut: max(min(125vw, 70svh), 75vw); overflow-x: clip; }
   .apropos-film { height: var(--haut); }
   .apropos-cadre { --large: 115cqh * 2560 / 1429; width: calc(var(--large)); top: 0; left: min(0px, 54cqw - var(--large) * .4); }
@@ -223,17 +250,19 @@
 }
 /* Grand écran : le texte est sur le côté vide de la photo, toujours foncé puisque la photo est claire. */
 @media (min-width: 40rem) and (min-aspect-ratio: 5/4) {
-  .apropos-plan { display: grid; align-items: center; min-height: 36rem; }
+  .apropos-plan { display: grid; align-items: center; min-height: 40rem; }
   .apropos-film { position: absolute; inset: 0; }
   /* Comme « object-fit: cover » : la photo couvre toute la section, et les têtes suivent à leur place exacte. */
-  .apropos-cadre { --large: max(100cqw, 100cqh * 2560 / 1429); width: var(--large); left: calc((100cqw - var(--large)) * .4); top: calc((100cqh - var(--large) * 1429 / 2560) * .1); }
-  .apropos-page { position: relative; padding-block: 2rem 6rem; max-width: 100rem; }
+  .apropos-cadre { --haut: calc(100cqh - 4rem); --large: max(100cqw, var(--haut) * 2560 / 1429); width: var(--large); left: calc((100cqw - var(--large)) * .4); top: calc(4rem + (var(--haut) - var(--large) * 1429 / 2560) * .1); }
+  /* Derrière la barre, le mur continue avec les couleurs du bord de la photo : la tête reste entière dessous. */
+  .apropos-cadre::before { content: ""; position: absolute; inset: auto 0 calc(100% - 1px); height: 4rem; background: linear-gradient(90deg, #ddf0f7, #e0f1f8, #e2f1fa, #e2f1f9, #deeff7, #dcedf5, #dbecf4, #d8e9f3, #d2e5f1, #cde2ee, #c4dae7); }
+  .apropos-page { position: relative; padding-block: 6rem; max-width: 100rem; }
   .apropos-texte { width: min(34rem, 41vw); margin-left: auto; color: #0a1b38; }
   .apropos h2 { position: static; translate: none; margin-bottom: 1.5rem; font-size: clamp(2.25rem, 5vw, 3.75rem); }
 }
 /* La section remplit l'écran, mais ne se fixe pas : la page ne doit jamais avoir l'air bloquée sous la molette. */
 @media (min-width: 64rem) and (min-aspect-ratio: 5/4) and (min-height: 40rem) {
-  .apropos-plan { min-height: calc(100svh - 4rem); }
+  .apropos-plan { min-height: 100svh; }
 }
 
 /* Classement GitHub : les colonnes montent l'une après l'autre, la première en dernier. */
@@ -272,7 +301,7 @@
   .parcours { display: grid; --haut: calc(100vh - 4rem); --large: clamp(17rem, 25vw, 23rem); --monte: clamp(6rem, 18vh, 9.5rem); }
   .escalier, .parcours ol { grid-area: 1 / 1; }
   .piste { display: contents; }
-  .escalier { z-index: 1; pointer-events: none; position: sticky; top: 4rem; height: var(--haut); clip-path: inset(0 -100vw); --ou: 0; }
+  .escalier { z-index: 1; pointer-events: none; position: sticky; top: 4rem; height: var(--haut); clip-path: inset(-4rem -100vw 0); --ou: 0; }
   .montee { position: absolute; top: 72%; left: 50%; transform: translate3d(calc(var(--ou) * -1 * var(--large)), calc(var(--ou) * var(--monte)), 0); will-change: transform; }
   .marche {
     position: absolute; top: calc(var(--i) * -1 * var(--monte)); left: calc(var(--i) * var(--large)); width: var(--large); height: 130vh;

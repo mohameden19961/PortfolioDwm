@@ -19,7 +19,7 @@ function Marked({ text, words }: { text: string; words: string[] }) {
 
 /**
  * Recherche dans le site : les résultats changent à chaque lettre, sans bouton ni changement de page.
- * Grand écran : une case dans l'espace libre entre le nom et le menu. Plus petit : une loupe, qui ouvre la case sur toute la barre.
+ * Une loupe, qui ouvre la case sur toute la barre.
  */
 export function Search({ onOpen }: { onOpen: () => void }) {
   const { t, to, lang } = useLang()
@@ -45,8 +45,7 @@ export function Search({ onOpen }: { onOpen: () => void }) {
   }
   const leave = () => {
     close()
-    // La loupe n'est affichée que sur petit écran ; ailleurs, le focus revient dans la case.
-    ;(glass.current?.offsetParent ? glass : input).current?.focus()
+    glass.current?.focus()
   }
 
   useEffect(() => {
@@ -82,7 +81,7 @@ export function Search({ onOpen }: { onOpen: () => void }) {
 
   return (
     <>
-      <button ref={glass} type="button" onClick={show} aria-label={t(ui.search)} title={t(ui.search)} aria-expanded={open} className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-brume xl:hidden">
+      <button ref={glass} type="button" onClick={show} aria-label={t(ui.search)} title={t(ui.search)} aria-expanded={open} className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-brume">
         <Glass />
       </button>
       <form
@@ -90,7 +89,7 @@ export function Search({ onOpen }: { onOpen: () => void }) {
         role="search"
         onSubmit={(e) => { e.preventDefault(); list.current?.querySelector('a')?.click() }}
         onKeyDown={onKeyDown}
-        className={`${open ? 'max-xl:flex' : 'max-xl:hidden'} recherche items-center gap-2 max-xl:absolute max-xl:inset-0 max-xl:z-10 max-xl:bg-fond max-xl:px-[clamp(1rem,4vw,2.5rem)] xl:relative xl:mr-2 xl:w-56`}
+        className={`${open ? 'flex' : 'hidden'} recherche absolute inset-0 z-10 items-center gap-2 px-1.5`}
       >
         <div className="relative w-full">
           <span className="pointer-events-none absolute inset-y-0 left-0 grid w-11 place-items-center text-discret"><Glass /></span>
@@ -109,9 +108,9 @@ export function Search({ onOpen }: { onOpen: () => void }) {
             className="h-11 w-full rounded-full border border-colonne bg-fond pr-4 pl-11 text-base placeholder:text-discret placeholder:opacity-100 focus:border-accent focus:outline-2 focus:outline-offset-0 focus:outline-accent"
           />
         </div>
-        <button type="button" onClick={leave} aria-label={t(ui.closeSearch)} className="flex min-h-11 shrink-0 items-center rounded-full px-3 font-semibold text-accent hover:bg-brume xl:hidden">{t(ui.close)}</button>
+        <button type="button" onClick={leave} aria-label={t(ui.closeSearch)} className="flex min-h-11 shrink-0 items-center rounded-full px-3 font-semibold text-accent hover:bg-brume">{t(ui.close)}</button>
         {open && (
-          <div className="absolute inset-x-0 top-full max-h-[calc(var(--vue,100dvh)-4.75rem)] overflow-y-auto overscroll-contain border-b border-trait bg-fond px-[clamp(.25rem,calc(4vw-.75rem),1.75rem)] py-2 shadow-xl xl:right-auto xl:mt-2 xl:w-[27rem] xl:rounded-xl xl:border xl:px-2">
+          <div className="resultats max-h-[calc(var(--vue,100dvh)-5.25rem)] overflow-y-auto overscroll-contain p-2">
             {results.length > 0 && (
               <ul ref={list}>
                 {results.map(({ entry, title, detail, href }) => {

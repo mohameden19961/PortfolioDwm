@@ -35,7 +35,7 @@ export function Contact() {
   const link = 'inline-flex min-h-12 items-center font-semibold lien'
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative overflow-clip bg-[#0b54e8] text-white [--accent:#fff]">
+    <section id="contact" aria-labelledby="contact-title" className="relative overflow-clip bg-[#0b54e8] text-white [--accent:#fff] lg:flex lg:min-h-[calc(100svh-4.5rem)] lg:items-center">
       <Richat className="absolute -right-[18rem] -bottom-[22rem] w-[52rem] opacity-20 mix-blend-soft-light" />
       <div className="page relative py-20 sm:py-28">
         <h2 id="contact-title" className="max-w-[18ch] text-[clamp(2.25rem,5.5vw,4.25rem)]">{t(ui.contactTitle)}</h2>

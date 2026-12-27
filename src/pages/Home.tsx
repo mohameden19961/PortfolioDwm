@@ -34,7 +34,7 @@ function Hero() {
   return (
     <section aria-labelledby="name" className="overflow-clip border-b border-trait">
       {/* Sur téléphone : le nom, puis le plateau, puis les boutons et le texte. Au-delà, deux colonnes. */}
-      <div className="page grid items-center gap-x-10 pt-6 pb-10 max-sm:flex max-sm:flex-col max-sm:items-stretch sm:gap-y-10 sm:pt-12 sm:pb-14 lg:grid-cols-[minmax(0,.94fr)_minmax(0,1.06fr)] lg:py-14">
+      <div className="page grid items-center gap-x-10 pt-6 pb-16 max-sm:flex max-sm:flex-col max-sm:items-stretch sm:gap-y-10 sm:pt-12 lg:grid-cols-[minmax(0,.94fr)_minmax(0,1.06fr)] lg:py-14">
         <div className="relative z-10 max-sm:contents">
           <div className="max-sm:relative max-sm:z-10">
             <h1 id="name" className="text-[10.6vw] leading-[.95] font-extrabold tracking-[-0.04em] whitespace-nowrap sm:text-[clamp(2.75rem,7.2vw,5.4rem)] sm:whitespace-normal">{profile.name}</h1>
@@ -194,7 +194,7 @@ function Skills() {
 function Proofs() {
   const { t } = useLang()
   return (
-    <section id="certificates" aria-labelledby="certificates-title" className="overflow-clip bg-brume">
+    <section id="certificates" aria-labelledby="certificates-title" className="isolate overflow-clip bg-brume">
       <div className="page py-20 sm:py-28">
         <Title id="certificates-title" intro={t(ui.certificatesIntro)}>{t(ui.certificates)}</Title>
         <Certificates />

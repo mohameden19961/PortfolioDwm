@@ -72,7 +72,7 @@ export function About() {
       if (calm.matches || top > innerHeight * 0.65 || bottom < 0) done = false
       // La page défile toujours normalement. La tête tourne une fois le visage bien visible :
       // sur téléphone jusqu'à l'arrivée sous le menu, sur grand écran un peu plus loin, car le visage reste visible plus longtemps.
-      const [from, to] = wide.matches ? [innerHeight * 0.4, -60] : [innerHeight * 0.5, 90]
+      const [from, to] = wide.matches ? [innerHeight * 0.4 - 64, -124] : [innerHeight * 0.5, 90]
       const progress = clamp((from - top) / (from - to))
       goal = calm.matches ? 0 : done ? heads.length : Math.round(progress * heads.length)
       if (!calm.matches && goal < heads.length && top < from + innerHeight * 0.06) {
