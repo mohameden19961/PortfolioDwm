@@ -41,7 +41,7 @@ export function Contact() {
         <h2 id="contact-title" className="max-w-[18ch] text-[clamp(2.25rem,5.5vw,4.25rem)]">{t(ui.contactTitle)}</h2>
         <p className="mt-6 max-w-[52ch] text-lg">{t(ui.contactText)}</p>
         <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3">
-          <a href={`mailto:${profile.email}`} className="inline-flex min-h-12 items-center text-[clamp(1.05rem,4.6vw,2rem)] leading-tight font-bold break-all lien">{profile.email}</a>
+          <a href={`mailto:${profile.email}?subject=${encodeURIComponent(ui.mailSubject[lang])}`} className="inline-flex min-h-12 items-center text-[clamp(1.05rem,4.6vw,2rem)] leading-tight font-bold break-all lien">{profile.email}</a>
           <button type="button" onClick={copy} className="inline-flex min-h-12 items-center rounded-full bg-white px-5 font-semibold text-[#0a3fae] hover:bg-[#0a1b38] hover:text-white">
             {t(state === 'copied' ? ui.copied : state === 'failed' ? ui.copyFailed : ui.copy)}
           </button>

@@ -89,6 +89,11 @@ export const ui = {
     en: 'Do you need an intern from February 2027?',
     fr: 'Vous cherchez un stagiaire à partir de février 2027 ?',
   },
+  /** Objet déjà écrit quand on clique sur l'adresse. À changer en même temps que le titre ci-dessus. */
+  mailSubject: {
+    en: 'Internship offer, starting February 2027',
+    fr: 'Proposition de stage à partir de février 2027',
+  },
   contactText: {
     en: 'Write to me with the project and the dates. I am also open to junior positions and freelance work.',
     fr: 'Écrivez-moi avec le projet et les dates. Je suis aussi ouvert à un premier emploi et à des missions freelance.',
