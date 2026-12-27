@@ -14,7 +14,7 @@
   --font-sans: "Schibsted Grotesk Variable", "Segoe UI", system-ui, sans-serif;
 }
 
-/* Blanc teinté de bleu et bleu vif, comme une daraa. Les lignes sont bleues ; l'or reste rare : la recherche de stage, les puces et les mots trouvés. */
+/* Blanc teinté de bleu et bleu vif, comme une daraa. L'or reste rare : la recherche de stage et les puces. */
 :root {
   --fond: #f5f8fd; --brume: #e7effb; --trait: #c0d1ee;
   --texte: #0a1b38; --discret: #475776;
@@ -215,12 +215,12 @@ main > #awards { scroll-margin-top: -1.5rem; }
 
 /* Recherche : le mot tapé ressort dans les résultats. Entrée ouvre le premier, il est donc marqué tant qu'on écrit. */
 .recherche input::-webkit-search-cancel-button { display: none; }
-.recherche mark { background: color-mix(in srgb, var(--or) 26%, transparent); color: inherit; border-radius: 3px; }
+.recherche mark { background: color-mix(in srgb, var(--accent) 20%, transparent); color: inherit; border-radius: 3px; }
 .recherche li a:is(:hover, :focus-visible), .recherche:has(input:focus) li:first-child a { background: var(--brume); }
 .recherche li a:focus-visible { outline-offset: -3px; }
 
 /* L'élément choisi dans la recherche se colore un instant, pour le trouver tout de suite dans la page. */
-.trouve { --marque: color-mix(in srgb, var(--or) 22%, transparent); background: var(--marque); box-shadow: 0 0 0 .75rem var(--marque); animation: trouve 2.6s both; }
+.trouve { --marque: color-mix(in srgb, var(--accent) 10%, transparent); background: var(--marque); box-shadow: 0 0 0 .75rem var(--marque); animation: trouve 2.6s both; }
 @keyframes trouve { 70% { background: var(--marque); box-shadow: 0 0 0 .75rem var(--marque); } to { background: transparent; box-shadow: 0 0 0 .75rem transparent; } }
 
 /* À propos : la photo est le fond de la section. Le défilement pose par-dessus les images de la tête qui tourne. */
