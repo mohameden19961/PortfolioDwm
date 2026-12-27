@@ -244,7 +244,7 @@ export const projects: Project[] = [
       { en: 'Movements computed live by a physics engine, not recorded animations.', fr: 'Des mouvements calculés en direct par un moteur physique, pas des animations enregistrées.' },
     ],
     hard: {
-      en: 'A simulation can look right and be wrong, so it had to be compared with the exact formulas: a 9 metre fall on the Moon takes 3.333 seconds, in theory and in the laboratory.',
+      en: 'A simulation can look right and be wrong, so it had to be compared with the exact formulas: a 9-metre fall on the Moon takes 3.333 seconds, in theory and in the laboratory.',
       fr: 'Une simulation peut sembler juste et être fausse. Il fallait donc la comparer aux formules exactes : une chute de 9 mètres sur la Lune dure 3,333 secondes, en théorie comme dans le laboratoire.',
     },
     result: {
@@ -289,7 +289,7 @@ export const projects: Project[] = [
     ],
     hard: {
       en: 'An animated waiting screen must not slow the page it is waiting for. The library has no dependency, weighs about 12 kB compressed, and its animation stops as soon as nothing moves.',
-      fr: 'Un écran d’attente animé ne doit pas ralentir la page qu’il attend. La bibliothèque n’a aucune dépendance, pèse environ 12 Ko compressés, et son animation s’arrête dès que plus rien ne bouge.',
+      fr: 'Un écran d’attente animé ne doit pas ralentir la page qu’il attend. La bibliothèque n’a aucune dépendance, pèse environ 12 ko compressés, et son animation s’arrête dès que plus rien ne bouge.',
     },
     result: {
       en: 'The package can be installed from npm, with a documentation site and 47 automated tests.',
@@ -313,7 +313,7 @@ export const projects: Project[] = [
     },
     role: { en: 'Idea, design and choices. The code was written with the help of AI', fr: 'Idée, design et choix. Le code a été écrit avec l’aide de l’IA' },
     context: { en: 'Personal project', fr: 'Projet personnel' },
-    when: { en: '8 to 10 December 2026', fr: '8 au 10 décembre 2026' },
+    when: { en: '8 to 10 December 2026', fr: 'Du 8 au 10 décembre 2026' },
     tools: ['JavaScript', 'HTML', 'CSS', 'Node.js', 'Express', 'Nodemailer'],
     links: { site: 'https://cinescopeabdy.vercel.app', code: 'https://github.com/mohameden19961/cinescope' },
     scene: 'cinema',

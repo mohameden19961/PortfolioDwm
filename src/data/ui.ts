@@ -18,7 +18,7 @@ export const ui = {
     project: { en: 'Project', fr: 'Projet' },
     skill: { en: 'Skill', fr: 'Compétence' },
     award: { en: 'Award', fr: 'Prix' },
-    certificate: { en: 'Certificate', fr: 'Certification' },
+    certificate: { en: 'Certificate', fr: 'Certificat' },
     step: { en: 'Experience', fr: 'Parcours' },
     section: { en: 'Section', fr: 'Rubrique' },
     link: { en: 'Link', fr: 'Lien' },
@@ -65,7 +65,7 @@ export const ui = {
   fullGuide: { en: 'Open the full style guide', fr: 'Ouvrir la charte complète' },
   ceremonyAlt: {
     en: 'Award ceremony: people seated at a table, one of them applauding.',
-    fr: 'Cérémonie de remise des prix : des personnes assises à une table, l’une applaudit.',
+    fr: 'Cérémonie de remise des prix : des personnes assises à une table, dont l’une applaudit.',
   },
   ceremony: {
     en: 'The ceremony for the 2025 Nuit de l’Info and the 2026 Ramadan challenges.',
