@@ -61,7 +61,7 @@ export type Project = {
   guide?: boolean
   /** Le dessin de fond en haut de l'étude de cas. */
   scene: SceneName
-  /** La couleur principale du projet, prise sur ses écrans et ravivée quand elle est très sombre : elle teinte le sol du plateau de l'accueil. */
+  /** La couleur principale du projet, prise sur ses écrans : elle teinte le sol du plateau de l'accueil. Réglée pour que les six se distinguent et aient à peu près la même force. */
   color: string
   video?: Video
   problem: Text
@@ -96,7 +96,7 @@ export const projects: Project[] = [
       about: { en: 'The Figma prototype, screen by screen. In French, with French subtitles.', fr: 'Le prototype Figma, écran par écran. En français, avec sous-titres.' },
     },
     scene: 'sahara',
-    color: '#0c8049',
+    color: '#1f7f45',
     shots: [
       wide(mau1, mau1s, { en: 'Home page: dunes, the title “Welcome to Mauritania” and a globe with the flag.', fr: 'Accueil : des dunes, le titre « Welcome to Mauritania » et un globe aux couleurs du drapeau.' }),
       phone(mau3, { en: 'The same home page on a phone.', fr: 'Le même accueil sur téléphone.' }),
@@ -141,7 +141,7 @@ export const projects: Project[] = [
     tools: ['Python', 'CustomTkinter', 'MySQL'],
     links: {},
     scene: 'pharmacy',
-    color: '#1c6fb8',
+    color: '#1071bc',
     shots: [
       app(pha1, pha1s, { en: 'Dashboard: eight key figures, the sales curve and the state of the stock.', fr: 'Tableau de bord : huit chiffres clés, la courbe des ventes et l’état du stock.' }),
       app(pha2, pha2s, { en: 'Stock page: batches sorted by expiry date, with filters for low stock and expired batches.', fr: 'Page Stock : les lots triés par date de péremption, avec des filtres pour le stock faible et les lots périmés.' }),
@@ -182,7 +182,7 @@ export const projects: Project[] = [
     tools: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'AI SDK'],
     links: { site: 'https://humanity-2046-beta.vercel.app', code: 'https://github.com/mohameden19961/musee' },
     scene: 'museum',
-    color: '#d9b56f',
+    color: '#dfae14',
     shots: [
       wide(hum1, hum1s, { en: 'Home page: “40 years. Countless human achievements.” beside a glowing door.', fr: 'Accueil : « 40 years. Countless human achievements. » à côté d’une porte lumineuse.' }),
       phone(hum3, { en: 'The search page on a phone, with filters and a menu at the bottom.', fr: 'La page de recherche sur téléphone, avec des filtres et un menu en bas.' }),
@@ -228,7 +228,7 @@ export const projects: Project[] = [
       about: { en: 'A six-minute tour of the laboratory. In English, with subtitles.', fr: 'La visite du laboratoire en six minutes. En anglais, avec sous-titres en anglais.' },
     },
     scene: 'space',
-    color: '#8a7cfe',
+    color: '#9072ff',
     shots: [
       wide(gra1, gra1s, { en: 'Home page: a large glass sphere surrounded by smaller ones, with the title “The universe is your playground”.', fr: 'Accueil : une grande sphère de verre entourée de petites, avec le titre « The universe is your playground ».' }),
       wide(gra3, gra3s, { en: 'Orbit laboratory: planets turn around a star, with controls for speed and gravity.', fr: 'Laboratoire des orbites : des planètes tournent autour d’une étoile, avec des réglages de vitesse et de gravité.' }),
@@ -273,7 +273,7 @@ export const projects: Project[] = [
       npm: 'https://www.npmjs.com/package/litha-espresso-loader',
     },
     scene: 'coffee',
-    color: '#e5862e',
+    color: '#cf6a0c',
     shots: [
       wide(lit1, lit1s, { en: 'Home page of the library, with the coffee machine and a full glass.', fr: 'Accueil de la bibliothèque, avec la machine et un verre rempli.' }),
       wide(lit2, lit2s, { en: 'Playground: choose the drink, the progress and the colours, and see the result.', fr: 'Page d’essai : on choisit la boisson, la progression et les couleurs, et on voit le résultat.' }),
@@ -317,7 +317,7 @@ export const projects: Project[] = [
     tools: ['JavaScript', 'HTML', 'CSS', 'Node.js', 'Express', 'Nodemailer'],
     links: { site: 'https://cinescopeabdy.vercel.app', code: 'https://github.com/mohameden19961/cinescope' },
     scene: 'cinema',
-    color: '#e11d48',
+    color: '#dc3864',
     shots: [
       wide(cin1, cin1s, { en: 'Catalogue: posters with their rating and a heart to save them, below seven genres and a sort menu.', fr: 'Catalogue : des affiches avec leur note et un cœur pour les garder, sous sept genres et un menu de tri.' }),
       phone(cin3, { en: 'The same catalogue on a phone, two posters per row.', fr: 'Le même catalogue sur téléphone, deux affiches par ligne.' }),
