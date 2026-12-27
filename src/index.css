@@ -288,6 +288,8 @@
   .marche[data-now] .quand { opacity: 1; }
   .etape-parcours { display: flow-root; min-height: 84vh; scroll-margin-top: -2.5rem; color: inherit !important; }
   .etape-parcours:last-child { min-height: calc(var(--haut) + 25vh); }
+  /* Aussi haut que l'escalier : le dernier texte part avec lui, et les années ne passent pas dessus. */
+  .etape-parcours:last-child .fait { min-height: calc(var(--haut) - 2rem); }
   /* Les marges négatives gardent chaque texte immobile avant et après son étape : il ne défile jamais pendant la lecture. */
   .etape-parcours[style]:not(:first-child) .fait { margin-top: -45vh; }
   .etape-parcours[style]:not(:last-child) .fait { margin-bottom: -100vh; }

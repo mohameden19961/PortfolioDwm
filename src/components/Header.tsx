@@ -6,13 +6,13 @@ import { useLang } from '../i18n'
 import { Logo } from './Richat'
 import { Search } from './Search'
 
-const LINKS = ['about', 'projects', 'awards', 'skills', 'path', 'contact'] as const
+const LINKS = ['projects', 'awards', 'skills', 'path', 'about', 'contact'] as const
 type MenuId = (typeof LINKS)[number]
 
 /** Sections de l'accueil, dans l'ordre, et l'entrée du menu à souligner pendant leur lecture. */
 const SECTIONS: [id: string, menu: MenuId][] = [
-  ['about', 'about'], ['projects', 'projects'], ['github', 'awards'],
-  ['awards', 'awards'], ['skills', 'skills'], ['certificates', 'skills'], ['path', 'path'], ['contact', 'contact'],
+  ['projects', 'projects'], ['github', 'awards'], ['awards', 'awards'], ['skills', 'skills'],
+  ['path', 'path'], ['certificates', 'path'], ['about', 'about'], ['contact', 'contact'],
 ]
 
 /** Entrée du menu en cours : la dernière section qui a passé le haut de l'écran. Une étude de cas compte comme « Projets ». */

@@ -204,7 +204,7 @@ function Proofs() {
 function Path() {
   const { t } = useLang()
   return (
-    <section id="path" aria-labelledby="path-title" className="overflow-x-clip">
+    <section id="path" aria-labelledby="path-title" className="overflow-x-clip border-t border-trait">
       <div className="page py-20 max-lg:pb-0 sm:py-28 sm:max-lg:pb-0">
         <Title id="path-title">{t(ui.path)}</Title>
         <Journey />
@@ -214,5 +214,6 @@ function Path() {
 }
 
 export function Home() {
-  return <><Hero /><About /><Projects /><Github /><Awards /><Skills /><Proofs /><Path /><Contact /></>
+  // Du plus utile au plus personnel : le travail, les preuves, le parcours, puis la personne juste avant de lui écrire.
+  return <><Hero /><Projects /><Github /><Awards /><Skills /><Path /><Proofs /><About /><Contact /></>
 }
