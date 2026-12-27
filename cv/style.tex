@@ -38,10 +38,14 @@
 % Adresse du portfolio, sans https:// (vide : rien ne s'affiche).
 \newcommand{\portfolio}{abdy-mohameden.vercel.app}
 
-\newcommand{\entete}[2]{%
+% \entete{Métier}{Ville}{Signe après chaque étiquette : « ~: » en français, « : » en anglais}
+% Une étiquette devant chaque contact, sur deux colonnes : un logiciel de tri les lit ligne par ligne.
+\newcommand{\entete}[3]{%
   {\huge\bfseries Abdy Mohameden}\par\vspace{0.2em}
-  {\large\color{bleu}#1}\par\vspace{0.3em}
-  #2\ifdefempty{\telephone}{}{\ | \telephone}\ | \href{mailto:abdymohameden439@gmail.com}{abdymohameden439@gmail.com}\par
-  \href{https://www.linkedin.com/in/abdy-mohameden-06953a329/}{linkedin.com/in/abdy-mohameden-06953a329} |
-  \href{https://github.com/mohameden19961}{github.com/mohameden19961}%
-  \ifdefempty{\portfolio}{}{\ | \href{https://\portfolio}{\portfolio}}\par}
+  {\large\color{bleu}#1}\hfill\textcolor{gris}{#2\ifdefempty{\telephone}{}{\ | \telephone}}\par\vspace{0.5em}
+  \begin{tabular}{@{}l@{\hspace{0.5em}}l@{\hspace{2.4em}}l@{\hspace{0.5em}}l@{}}
+    \textbf{E-mail#3} & \lien{mailto:abdymohameden439@gmail.com}{abdymohameden439@gmail.com} &
+    \ifdefempty{\portfolio}{&}{\textbf{Portfolio#3} & \lien{https://\portfolio}{\portfolio}}\\
+    \textbf{LinkedIn#3} & \lien{https://www.linkedin.com/in/abdy-mohameden-06953a329/}{linkedin.com/in/abdy-mohameden-06953a329} &
+    \textbf{GitHub#3} & \lien{https://github.com/mohameden19961}{github.com/mohameden19961}
+  \end{tabular}\par}
