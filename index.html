@@ -26,23 +26,31 @@
     <script>
       // Juste après une mise en ligne, une ancienne page peut demander des fichiers qui n'existent plus.
       // Au lieu de rester vide, elle se recharge : 4 fois au plus, après 1, 2, 4 puis 8 secondes.
+      // Un robot peut effacer la mémoire de session à chaque chargement : le navigateur dit alors si la page vient d'être rechargée.
       (function () {
-        var MAX = 4, KEY = 'reloads', failed = false
+        var MAX = 4, KEY = 'reloads', failed = false, loaded = false
         addEventListener('error', function (e) {
           var el = e.target, url = el.src || el.href || ''
           if (failed || !/^(SCRIPT|LINK)$/.test(el.tagName) || url.indexOf(location.origin + '/assets/') !== 0) return
           failed = true
           var tries = MAX // sans mémoire de session, on ne recharge pas : ce serait sans fin
           try {
-            var before = Number(sessionStorage.getItem(KEY)) || 0
+            var saved = sessionStorage.getItem(KEY), before = Number(saved) || 0
+            // Page déjà rechargée, mais compteur effacé ou remis à zéro : on s'arrête, sinon ce serait sans fin.
+            if ((saved === null || loaded) && reloaded()) before = MAX
             sessionStorage.setItem(KEY, before + 1)
             tries = before
           } catch (x) {}
           if (tries < MAX) setTimeout(function () { location.reload() }, 1000 * Math.pow(2, tries))
+          else if (loaded) giveUp()
           else addEventListener('load', giveUp)
         }, true)
-        addEventListener('load', function () { if (!failed) forget() })
-        function forget() { try { sessionStorage.removeItem(KEY) } catch (x) {} }
+        addEventListener('load', function () { loaded = true; if (!failed) forget() })
+        function forget() { try { sessionStorage.setItem(KEY, 0) } catch (x) {} }
+        function reloaded() {
+          var nav = performance.getEntriesByType('navigation')[0]
+          return nav ? nav.type === 'reload' : performance.navigation.type === 1
+        }
         function giveUp() {
           forget()
           var root = document.getElementById('root'), fr = document.documentElement.lang === 'fr'

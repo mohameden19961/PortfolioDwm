@@ -92,7 +92,7 @@ export const projects: Project[] = [
     tools: ['React', 'TypeScript', 'Three.js', 'Leaflet', 'Chart.js', 'Fabric.js', 'GSAP'],
     links: { site: 'https://mauritanie-pjas.vercel.app/', code: 'https://github.com/mohameden19961/mauritanie' },
     video: {
-      src: mauVideo, poster: mauPoster, width: 1920, height: 1080, minutes: 6, lang: 'fr', published: '2026-12-26',
+      src: mauVideo, poster: mauPoster, width: 1920, height: 1080, minutes: 6, lang: 'fr', published: '2026-12-26T12:31:35+00:00',
       about: { en: 'The Figma prototype, screen by screen. In French, with French subtitles.', fr: 'Le prototype Figma, écran par écran. En français, avec sous-titres.' },
     },
     scene: 'sahara',
@@ -224,7 +224,7 @@ export const projects: Project[] = [
     tools: ['React', 'TypeScript', 'React Three Fiber', 'Rapier', 'Playwright'],
     links: { site: 'https://gravity-lab-swart.vercel.app', code: 'https://github.com/mohameden19961/Award-Worthy-3D-' },
     video: {
-      src: graVideo, poster: graPoster, width: 1920, height: 1080, minutes: 6, lang: 'en', published: '2026-12-26',
+      src: graVideo, poster: graPoster, width: 1920, height: 1080, minutes: 6, lang: 'en', published: '2026-12-25T12:33:13+00:00',
       about: { en: 'A six-minute tour of the laboratory. In English, with subtitles.', fr: 'La visite du laboratoire en six minutes. En anglais, avec sous-titres en anglais.' },
     },
     scene: 'space',
