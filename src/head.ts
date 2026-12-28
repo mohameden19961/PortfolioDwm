@@ -33,17 +33,23 @@ export function pageText(pathname: string) {
   return { title: ui.notFoundTitle[lang], description: ui.notFoundText[lang] }
 }
 
-/** Les balises d'en-tête propres à une page. `data-page` permet de les remplacer quand on change de page. */
+/** Les balises propres à une page, à remplacer quand on change de page. */
+const PAGE_TAGS = 'meta[name="description"], meta[name="robots"], link[rel="canonical"], link[hreflang], meta[property^="og:"]:not([property="og:type"], [property="og:site_name"])'
+
+/**
+ * Les balises d'en-tête propres à une page.
+ * `property` et `name` doivent venir juste après `<meta` : avec un attribut devant, WhatsApp ne trouvait plus l'image et montrait le logo.
+ */
 export function pageTags(pathname: string) {
   const { lang, path } = splitPath(pathname)
   const { title, description, image, alt } = pageText(pathname)
-  const meta = (kind: 'name' | 'property', key: string, content: string) => `<meta data-page ${kind}="${key}" content="${escape(content)}" />`
-  const alternate = (hreflang: string, l: Lang) => `<link data-page rel="alternate" hreflang="${hreflang}" href="${url(path, l)}" />`
+  const meta = (kind: 'name' | 'property', key: string, content: string) => `<meta ${kind}="${key}" content="${escape(content)}" />`
+  const alternate = (hreflang: string, l: Lang) => `<link rel="alternate" hreflang="${hreflang}" href="${url(path, l)}" />`
   const tags = [meta('name', 'description', description)]
   if (!image) return [...tags, meta('name', 'robots', 'noindex')].join('\n    ')
   return [
     ...tags,
-    `<link data-page rel="canonical" href="${url(path, lang)}" />`,
+    `<link rel="canonical" href="${url(path, lang)}" />`,
     alternate('en', 'en'), alternate('fr', 'fr'), alternate('x-default', 'en'),
     meta('property', 'og:title', title),
     meta('property', 'og:description', description),
@@ -63,7 +69,7 @@ export function useHead() {
   useEffect(() => {
     document.documentElement.lang = splitPath(pathname).lang
     document.title = pageText(pathname).title
-    document.head.querySelectorAll('[data-page]').forEach((tag) => tag.remove())
+    document.head.querySelectorAll(PAGE_TAGS).forEach((tag) => tag.remove())
     document.head.insertAdjacentHTML('beforeend', pageTags(pathname))
   }, [pathname])
 }

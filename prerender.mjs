@@ -20,7 +20,7 @@ function write(file, html) {
 const withHead = (html, { title, head }) => put(put(html, '<title>Abdy Mohameden</title>', `<title>${title}</title>`), '<!--head-->', head)
 
 for (const page of pages) {
-  const image = /og:image" content="https?:\/\/[^/]+([^"]+)"/.exec(page.head)?.[1]
+  const image = /<meta property="og:image" content="https?:\/\/[^/]+([^"]+)"/.exec(page.head)?.[1]
   if (!image || !existsSync(`dist${image}`)) throw new Error(`Image de partage absente pour ${page.path} : ajouter la page dans partage/build.mjs, puis lancer node partage/build.mjs`)
   let html = withHead(template, page)
   html = put(html, '<html lang="en"', `<html lang="${page.lang}"`)
