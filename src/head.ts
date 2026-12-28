@@ -9,7 +9,7 @@ import { splitPath, withLang, type Lang } from './i18n'
 export const routes = ['/', ...projects.map((p) => `/projects/${p.slug}`)]
 
 /** L'image montrée quand on partage une page. Elles sont dessinées par partage/build.mjs, qui explique quand changer ce numéro. */
-const SHARE_VERSION = 1
+const SHARE_VERSION = 2
 
 const LOCALE = { en: 'en_US', fr: 'fr_FR' }
 const escape = (text: string) => text.replace(/[&"<>]/g, (c) => `&#${c.charCodeAt(0)};`)

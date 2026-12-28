@@ -35,6 +35,7 @@ REGLAGES = {
     'carre': dict(cadre=(7.6, -.5), nom=(.98,), infos=(.32, -.02, -.28)),
 }
 ECRAN, RANGS, HAUT = (3.35, 2.08), (5.7, 3.27), 6.96
+COIN = .15  # entre l'angle des deux murs et les écrans
 # Capture, titre, part gardée de la capture et début de cette part à gauche. Rang du haut puis rang du bas ; le côté caché par la tête est toujours le moins utile de la capture.
 MURS = {
     -1: [('mauritanie-1', 'Mauritanie Explorer', .9, .05), ('litha-1', 'Litha Coffee Loader', .77, .035)],
@@ -213,9 +214,9 @@ def murs(scene, moyen):
     blanc, bord, encre = matiere('Mur blanc', '#fbfcff', .6, .08), matiere('Bord des écrans', '#0a1b38', .3, 0, .5), matiere('Encre', '#16305f', .6)
     for cote, nom in ((-1, 'gauche'), (1, 'droit')):
         pivot = poser(f'Mur {nom}', None, (0, 2.6, 0), (0, 0, -cote * OUVERTURE))
-        milieu = cote * (largeur / 2 + .15)
+        milieu = cote * (largeur / 2 + COIN)
         haut, bas = HAUT, -1.4
-        bloc(f'Mur {nom}, structure', contour(largeur + .42, haut - bas, .06), .45, blanc, (milieu, .1, (haut + bas) / 2), parent=pivot)
+        bloc(f'Mur {nom}, structure', contour(largeur + COIN + .27, haut - bas, .06), .45, blanc, (cote * (largeur + COIN + .15) / 2, .1, (haut + bas) / 2), parent=pivot)
         for z, (capture, titre, garde, debut) in zip(RANGS, MURS[cote]):
             fichier = RACINE / f'src/assets/projects/{capture}.webp'
             m = matiere_image(f'Capture {titre}', fichier)
@@ -223,7 +224,8 @@ def murs(scene, moyen):
             bloc(f'Écran {titre}, cadre', contour(largeur + .07, hauteur + .07, .07), .13, bord, (milieu, 0, z), biseau=.015, parent=pivot)
             vitre(f'Écran {titre}, image', largeur, hauteur, m, image, (milieu, -.006, z), pivot, garde, debut)
             exterieur = milieu + cote * largeur / 2
-            texte(scene, f'Légende {titre}', titre, moyen, encre, (exterieur, .095, z - hauteur / 2 - .255), taille=.225, relief=.004, biseau=0, droite=cote > 0, parent=pivot)
+            if moyen:
+                texte(scene, f'Légende {titre}', titre, moyen, encre, (exterieur, .095, z - hauteur / 2 - .255), taille=.225, relief=.004, biseau=0, droite=cote > 0, parent=pivot)
 
 
 def portrait(largeur, bas):
@@ -295,6 +297,22 @@ def eclairage(scene):
     scene.world = monde
 
 
+def filmer(scene, cadre, largeur, hauteur):
+    vue, bas = cadre
+    objectif = bpy.data.cameras.new(f'Caméra {scene.name}')
+    objectif.sensor_fit, objectif.lens = 'HORIZONTAL', 36 * -CAMERA.y / vue
+    objectif.shift_y = (bas + vue * hauteur / largeur / 2 - CAMERA.z) / vue  # caméra de niveau : les verticales restent droites
+    scene.camera = poser(f'Caméra {scene.name}', objectif, CAMERA, (90, 0, 0))
+
+    rendu = scene.render
+    rendu.engine = 'CYCLES'
+    scene.cycles.samples, scene.cycles.adaptive_threshold, scene.cycles.max_bounces = 128, .01, 6
+    scene.cycles.use_denoising, scene.cycles.denoiser = True, 'OPENIMAGEDENOISE'
+    scene.view_settings.view_transform = 'Standard'  # garde le bleu exact du site
+    rendu.resolution_x, rendu.resolution_y = largeur, hauteur
+    rendu.image_settings.file_format, rendu.image_settings.color_mode = 'PNG', 'RGB'
+
+
 def construire(cle, gras, moyen):
     nom, hauteur, fichier = FORMATS[cle]
     r, scene = REGLAGES[cle], bpy.data.scenes.new(nom)
@@ -308,20 +326,20 @@ def construire(cle, gras, moyen):
     socle_et_nom(scene, r, gras, moyen)
     ranger(scene, 'Lumières et caméra')
     eclairage(scene)
-    objectif = bpy.data.cameras.new(f'Caméra {nom}')
-    vue, bas = r['cadre']
-    objectif.sensor_fit, objectif.lens = 'HORIZONTAL', 36 * -CAMERA.y / vue
-    objectif.shift_y = (bas + vue * hauteur / 2160 / 2 - CAMERA.z) / vue  # caméra de niveau : les verticales restent droites
-    scene.camera = poser(f'Caméra {nom}', objectif, CAMERA, (90, 0, 0))
+    filmer(scene, r['cadre'], 2160, hauteur)
+    scene.render.filepath = f'//{fichier}'
 
-    rendu = scene.render
-    rendu.engine = 'CYCLES'
-    scene.cycles.samples, scene.cycles.adaptive_threshold, scene.cycles.max_bounces = 128, .01, 6
-    scene.cycles.use_denoising, scene.cycles.denoiser = True, 'OPENIMAGEDENOISE'
-    scene.view_settings.view_transform = 'Standard'  # garde le bleu exact du site
-    rendu.resolution_x, rendu.resolution_y = 2160, hauteur
-    rendu.image_settings.file_format, rendu.image_settings.color_mode = 'PNG', 'RGB'
-    rendu.filepath = f'//{fichier}'
+
+def charger_polices(dossier):
+    polices = []
+    for graisse in (800, 600):  # Blender ne lit pas le format des polices du web
+        police = TTFont(POLICE)
+        police.flavor = None
+        instancer.instantiateVariableFont(police, {'wght': graisse}, inplace=True)
+        chemin = f'{dossier}/schibsted-grotesk-{graisse}.ttf'
+        police.save(chemin)
+        polices.append(bpy.data.fonts.load(chemin))
+    return polices
 
 
 def projet():
@@ -329,14 +347,7 @@ def projet():
     bpy.context.preferences.filepaths.save_version = 0  # pas de copie .blend1
     vide = bpy.data.scenes[0]
     with tempfile.TemporaryDirectory() as dossier:
-        polices = []
-        for graisse in (800, 600):  # Blender ne lit pas le format des polices du web
-            police = TTFont(POLICE)
-            police.flavor = None
-            instancer.instantiateVariableFont(police, {'wght': graisse}, inplace=True)
-            chemin = f'{dossier}/schibsted-grotesk-{graisse}.ttf'
-            police.save(chemin)
-            polices.append(bpy.data.fonts.load(chemin))
+        polices = charger_polices(dossier)
         for cle in FORMATS:
             construire(cle, *polices)
         bpy.data.scenes.remove(vide)
@@ -344,13 +355,18 @@ def projet():
     bpy.ops.wm.save_as_mainfile(filepath=str(PROJET), compress=True)
 
 
-mode, choix = (sys.argv[1:] + [None, None])[:2]
-if mode is None:
-    projet()
-else:
-    bpy.ops.wm.open_mainfile(filepath=str(PROJET))
-    scene = bpy.data.scenes[FORMATS[choix][0]]
-    if mode == 'essai':
-        scene.cycles.samples, scene.render.resolution_percentage = 20, int((sys.argv[3:] or [30])[0])
-        scene.render.filepath = f'{tempfile.gettempdir()}/essai-{choix}.png'
-    bpy.ops.render.render(scene=scene.name, write_still=True)
+def lancer():
+    mode, choix = (sys.argv[1:] + [None, None])[:2]
+    if mode is None:
+        projet()
+    else:
+        bpy.ops.wm.open_mainfile(filepath=str(PROJET))
+        scene = bpy.data.scenes[FORMATS[choix][0]]
+        if mode == 'essai':
+            scene.cycles.samples, scene.render.resolution_percentage = 20, int((sys.argv[3:] or [30])[0])
+            scene.render.filepath = f'{tempfile.gettempdir()}/essai-{choix}.png'
+        bpy.ops.render.render(scene=scene.name, write_still=True)
+
+
+if __name__ == '__main__':  # partage/accueil.py se sert des mêmes fonctions
+    lancer()

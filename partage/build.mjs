@@ -1,5 +1,5 @@
 // Dessine l'image montrée quand on partage la page d'un projet (WhatsApp, LinkedIn, Facebook, X) : `node partage/build.mjs`.
-// Celle de l'accueil est en 3D : partage/accueil.py.
+// Celle de l'accueil est l'affiche en 3D, recomposée en largeur : partage/accueil.py.
 // Il faut Playwright sur la machine ; les images prêtes sont dans public/partage, donc `npm run build` n'en a pas besoin.
 //
 // Règles suivies :
@@ -13,7 +13,7 @@ import { createRequire } from 'node:module'
 import { mkdirSync, readFileSync } from 'node:fs'
 
 const { chromium } = createRequire(import.meta.url)('playwright')
-const VERSION = 1
+const VERSION = 2
 const root = new URL('..', import.meta.url)
 const data = (path, type) => `data:${type};base64,${readFileSync(new URL(path, root), 'base64')}`
 const WHITE = '#fff', NAVY = '#0a1b38'

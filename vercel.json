@@ -1,5 +1,5 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
-  "redirects": [{ "source": "/og.png", "destination": "/partage/accueil-en-1.jpg", "permanent": false }]
+  "redirects": [{ "source": "/og.png", "destination": "/partage/accueil-en-2.jpg", "permanent": false }]
 }

@@ -52,7 +52,7 @@ Quand on partage une page (WhatsApp, LinkedIn, Facebook, X), son image vient de 
 node partage/build.mjs
 ```
 
-Celle de l'accueil est une scène 3D faite avec Blender (`pip install bpy fonttools brotli`, environ 10 minutes) :
+Celle de l'accueil est l'affiche en 3D, recomposée en largeur avec Blender (`pip install bpy==5.3.1 fonttools brotli`, quelques minutes) :
 
 ```bash
 python partage/accueil.py

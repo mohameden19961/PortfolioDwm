@@ -8,7 +8,7 @@
 | `abdy_personal_poster_4x5.png` | L'affiche principale, 2160 × 2700 px |
 | `abdy_personal_poster_square.png` | La version carrée, 2160 × 2160 px |
 | `abdy_poster_preview.jpg` | Un aperçu léger |
-| `source/affiche.py` | Le script qui construit les scènes et calcule les images |
+| `source/affiche.py` | Le script qui construit les scènes et calcule les images. `partage/accueil.py` s'en sert pour l'image de partage du site. |
 | `source/portrait.webp` | Le portrait détouré |
 
 ## Technique
