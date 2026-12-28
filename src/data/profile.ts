@@ -19,8 +19,8 @@ export const profile = {
   /** Ce que Google affiche pour la page d'accueil : environ 60 signes pour le titre, 160 pour la description. */
   search: {
     title: {
-      en: 'Abdy Mohameden, full-stack developer, UX/UI | SupNum DWM',
-      fr: 'Abdy Mohameden, développeur full stack, UX/UI | SupNum DWM',
+      en: 'Abdy Mohameden | Portfolio, full-stack developer, UX/UI',
+      fr: 'Abdy Mohameden | Portfolio, développeur full stack, UX/UI',
     },
     description: {
       en: 'Portfolio of Abdy Mohameden, web and multimedia development (DWM) student at SupNum, Nouakchott. Looking for a final-year internship, February to July 2027.',
