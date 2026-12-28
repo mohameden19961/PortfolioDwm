@@ -74,7 +74,7 @@ export const skills: SkillGroup[] = [
       { skills: [tool('Java'), tool('Spring Boot', 'spring'), tool('Docker'), tool('PostgreSQL')], proofs: [internship] },
       { skills: [tool('Python'), tool('MySQL')], proofs: [pharmacie] },
       { skills: [tool('Node.js', 'nodejs'), tool('Express')], proofs: [cinescope, { label: { en: 'Exam monitoring, group project', fr: 'Surveillance d’examens, projet de groupe' } }] },
-      { skills: [tool('PHP'), tool('MySQL')], proofs: [{ label: { en: 'Patient records, group project', fr: 'Dossiers patients, projet de groupe' } }] },
+      { skills: [tool('PHP')], proofs: [{ label: { en: 'Patient records with MySQL, group project', fr: 'Dossiers patients avec MySQL, en groupe' } }] },
     ],
   },
   {
