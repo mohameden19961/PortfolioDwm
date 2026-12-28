@@ -60,6 +60,10 @@ python partage/accueil.py
 
 Un nouveau projet s'ajoute dans `partage/build.mjs`. Les réseaux gardent une image tant que son adresse ne change pas : après un nouveau dessin, augmenter `VERSION` dans ces deux fichiers, `SHARE_VERSION` dans `src/head.ts` et l'adresse dans `vercel.json`.
 
+### Affiche
+
+L'affiche personnelle en 3D, son projet Blender et ses explications sont dans [`affiche/`](affiche/README.md).
+
 ## Modifier le CV
 
 Les deux CV sont en LaTeX dans `cv/`. Après une modification, cette commande les compile et les copie dans le site :
