@@ -232,9 +232,7 @@ main > #awards { scroll-margin-top: -1.5rem; }
 .tux-scene img + img { position: absolute; inset: 0; }
 .tux-tete { transform-origin: 73% 38%; }
 .tux-bras { transform-origin: 58.8% 46%; }
-.tux-nom { position: absolute; right: 48%; bottom: 7%; display: flex; align-items: center; gap: .4rem; padding: .1rem .6rem .1rem .75rem; border: 1.5px solid var(--accent); border-radius: 999px; background: var(--verre-fond); color: var(--accent); font-weight: 650; font-size: 1rem; line-height: 1.5; }
-.tux-nom svg { width: .75rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; }
-[aria-expanded=true] > .tux-nom svg { rotate: 45deg; }
+.tux-nom { position: absolute; right: 48%; bottom: 7%; padding: .1rem .8rem; border: 1.5px solid var(--accent); border-radius: 999px; background: var(--verre-fond); color: var(--accent); font-weight: 650; font-size: 1rem; line-height: 1.5; }
 .tux > button:is(:hover, [aria-expanded=true]) > .tux-nom { background: var(--accent); color: var(--sur-accent); }
 .tux-info { position: absolute; top: calc(95% + .75rem); right: 0; width: min(26rem, 100vw - 2 * clamp(1rem, 4vw, 2.5rem)); padding: 1rem 1.25rem .4rem; border: 1px solid var(--trait); border-radius: 1rem; background: var(--verre-fond); box-shadow: 0 1.25rem 2.5rem -1rem var(--ombre); line-height: 1.4; }
 .tux-info ul { margin: .75rem 0 .4rem; display: grid; gap: .5rem; }
@@ -252,7 +250,7 @@ main > #awards { scroll-margin-top: -1.5rem; }
   .tux-info { top: auto; bottom: 1.1rem; right: calc(100% + .5rem); width: max-content; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .tux-tete, .tux-bras, .tux-nom svg { transition: rotate .35s cubic-bezier(.3, 1.4, .5, 1); }
+  .tux-tete, .tux-bras { transition: rotate .35s cubic-bezier(.3, 1.4, .5, 1); }
   .tux-nom { transition: background .2s, color .2s; }
   .tux > button:hover .tux-tete { rotate: -2.5deg; }
   .tux > button:hover .tux-bras { rotate: 3deg; }

@@ -49,10 +49,7 @@ export function Tux({ id }: { id: string }) {
           <img src={head} alt="" width="768" height="497" loading="lazy" className="tux-tete" />
           <img src={arm} alt="" width="768" height="497" loading="lazy" className="tux-bras" />
         </span>
-        <span className="tux-nom">
-          Linux<span className="sr-only">{t({ en: ', what I use', fr: ', ce que j’utilise' })}</span>
-          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v9M1.5 6h9" /></svg>
-        </span>
+        <span className="tux-nom">Linux<span className="sr-only">{t({ en: ', what I use', fr: ', ce que j’utilise' })}</span></span>
       </button>
       <div id="linux-info" className="tux-info" hidden={!open}>
         <p className="font-bold">{t(linux.title)}</p>
