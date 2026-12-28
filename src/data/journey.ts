@@ -93,9 +93,11 @@ export const skills: SkillGroup[] = [
 export const alsoLearned: Skill[] = [
   tool('Flutter'),
   tool('Supabase'),
-  { name: { en: 'CI/CD with GitHub Actions', fr: 'CI/CD avec GitHub Actions' }, icon: 'githubactions' },
+  tool('Git'),
+  tool('Postman'),
   tool('C++', 'cplusplus'),
   tool('PrestaShop'),
+  { name: { en: 'CI/CD with GitHub Actions', fr: 'CI/CD avec GitHub Actions' }, icon: 'githubactions' },
   { name: { en: 'Networks and security', fr: 'Réseaux et sécurité' }, icon: 'securite' },
   tool('Machine learning', 'apprentissage'),
   { name: { en: 'Agile project management', fr: 'Gestion de projet agile' }, icon: 'agile' },
