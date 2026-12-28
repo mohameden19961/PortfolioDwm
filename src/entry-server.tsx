@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
 import { StaticRouter } from 'react-router'
-import abdy from './assets/people/abdy-mohameden.webp'
+import abdy from './assets/people/regard-1-1600.webp'
 import { App } from './App'
 import { awards } from './data/journey'
 import { profile } from './data/profile'
