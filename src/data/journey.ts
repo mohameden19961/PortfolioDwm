@@ -62,6 +62,7 @@ export const skills: SkillGroup[] = [
   {
     name: { en: 'Interface', fr: 'Interface' },
     rows: [
+      { skills: [tool('HTML', 'html5'), tool('CSS', 'css3'), tool('JavaScript')], proofs: [cinescope, litha] },
       { skills: [tool('React'), tool('TypeScript')], proofs: [mauritanie, humanity] },
       { skills: [tool('Next.js', 'nextjs'), tool('Tailwind CSS', 'tailwindcss')], proofs: [humanity] },
       { skills: [{ name: { en: 'Components for npm', fr: 'Composants pour npm' }, icon: 'npm' }], proofs: [litha] },
