@@ -101,6 +101,9 @@ export const alsoLearned: Skill[] = [
   { name: { en: 'Networks and security', fr: 'Réseaux et sécurité' }, icon: 'securite' },
   tool('Machine learning', 'apprentissage'),
   { name: { en: 'Agile project management', fr: 'Gestion de projet agile' }, icon: 'agile' },
+  { name: { en: 'Web services (SOA)', fr: 'Services web (SOA)' }, icon: 'services' },
+  { name: { en: 'SEO', fr: 'Référencement (SEO)' }, icon: 'referencement' },
+  tool('MongoDB'),
 ]
 
 export type Step = {
