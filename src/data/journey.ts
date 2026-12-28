@@ -106,17 +106,6 @@ export const alsoLearned: Skill[] = [
   tool('MongoDB'),
 ]
 
-/** Ce que dit le pingouin de Linux quand on appuie dessus. Le script d'installation de YouTube Downloader est écrit en Bash et se sert d'APT. */
-export const linux = {
-  title: { en: 'What I use on Linux', fr: 'Ce que j’utilise sous Linux' },
-  items: [
-    { name: 'Terminal', icon: 'terminal', text: { en: 'the command line', fr: 'la ligne de commande' } },
-    { name: 'Bash', icon: 'bash', text: { en: 'to write scripts', fr: 'pour écrire des scripts' } },
-    { name: 'APT', icon: 'paquet', text: { en: 'to install software', fr: 'pour installer les logiciels' } },
-  ],
-  proof: { name: 'YouTube Downloader', text: { en: 'Seen in:', fr: 'À voir dans :' } },
-}
-
 export type Step = {
   /** Année et mois (1 à 12) : fait avancer la grande horloge. */
   at: [year: number, month: number]

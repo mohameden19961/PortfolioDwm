@@ -84,6 +84,7 @@ export const ui = {
   checkAt: { en: 'Check it on', fr: 'Vérifier sur' },
   fullImage: { en: 'Full-size image', fr: 'Image en grand' },
   writeToMe: { en: 'Write to me', fr: 'M’écrire' },
+  linux: { en: 'The Linux penguin, standing, points at my skills with a stick.', fr: 'Le pingouin de Linux, debout, montre mes compétences avec un bâton.' },
   alsoLearned: { en: 'Also learned', fr: 'Appris aussi' },
   contactTitle: {
     en: 'Do you need an intern from February 2027?',

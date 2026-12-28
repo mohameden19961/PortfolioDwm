@@ -66,7 +66,7 @@ L'affiche personnelle en 3D, son projet Blender et ses explications sont dans [`
 
 ### Pingouin de Linux
 
-Le pingouin qui montre les compétences est modelé et calculé par `affiche/source/linux.py`, en quelques minutes. Il est livré en trois couches (`src/assets/linux/`), que `src/components/Tux.tsx` superpose et fait bouger. Ce qu'il dit est dans `src/data/journey.ts`.
+Le pingouin qui montre les compétences est modelé et calculé par `affiche/source/linux.py`, en quelques minutes. Il est livré en trois couches (`src/assets/linux/`), que `src/components/Tux.tsx` superpose et fait bouger.
 
 ```bash
 pip install bpy==5.3.1 pillow
