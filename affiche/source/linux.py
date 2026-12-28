@@ -1,7 +1,9 @@
 """Le pingouin de Linux, debout, qui montre les compétences avec son bâton.
 
-    python affiche/source/linux.py essai    image rapide, dans le dossier temporaire
-    python affiche/source/linux.py          image finale, src/assets/linux.webp
+Il est livré en trois couches de même taille (corps, tête, bras), que le site superpose et fait bouger un peu.
+
+    python affiche/source/linux.py essai    images rapides, dans le dossier temporaire
+    python affiche/source/linux.py          images finales, src/assets/linux/
 
 Il faut Python 3.13 et `pip install bpy==5.3.1 pillow`.
 D'après Tux, dessiné par Larry Ewing (lewing@isc.tamu.edu) avec The GIMP, qui autorise à le reprendre en le citant.
@@ -266,11 +268,27 @@ def assembler(seul, sol):
     return Image.fromarray((image * 255).round().astype('uint8'), 'RGBA')
 
 
+def couches(image):
+    """Sépare la tête au cou et le bras à l'épaule. Le corps reste plein sous ces bords fondus : au repos, on retrouve l'image entière."""
+    y, x = np.mgrid[:HAUTEUR, :LARGEUR].astype(float)
+    fondu = 9
+    cou = np.where(x > 612, y - 246, 99)
+    epaule = np.where((x < 612) & (y > 215) & (y < 356), (x - 586) * .955 + (y - 300) * .295, np.where(x < 470, -99, 99))
+    parts = {'corps': (cou > -fondu) & (epaule > -fondu), 'tete': pas_doux(fondu, -fondu, cou), 'bras': pas_doux(fondu, -fondu, epaule)}
+    points = np.asarray(image, float)
+    for nom, part in parts.items():
+        c = points.copy()
+        c[..., 3] *= part
+        yield nom, Image.fromarray(c.round().astype('uint8'), 'RGBA').resize((768, round(768 * HAUTEUR / LARGEUR)), Image.LANCZOS)
+
+
 if __name__ == '__main__':
     essai = sys.argv[1:2] == ['essai']
-    sortie = Path(tempfile.gettempdir()) / 'linux-essai.webp' if essai else Path(__file__).resolve().parents[2] / 'src/assets/linux.webp'
+    sortie = Path(tempfile.gettempdir()) / 'linux-essai' if essai else Path(__file__).resolve().parents[2] / 'src/assets/linux'
     with tempfile.TemporaryDirectory() as t:
         s = scene()
         image = assembler(calculer(s, Path(t) / 'seul.png', 24 if essai else 256, False), calculer(s, Path(t) / 'sol.png', 16 if essai else 64, True))
-    image.save(sortie, quality=88, method=6)
+    sortie.mkdir(exist_ok=True)
+    for nom, couche in couches(image):
+        couche.save(sortie / f'{nom}.webp', quality=86, method=6)
     print(sortie)
