@@ -64,6 +64,17 @@ Un nouveau projet s'ajoute dans `partage/build.mjs`. Les réseaux gardent une im
 
 L'affiche personnelle en 3D, son projet Blender et ses explications sont dans [`affiche/`](affiche/README.md).
 
+### Pingouin de Linux
+
+Le pingouin qui montre les compétences (`src/assets/linux.webp`) est modelé et calculé par `affiche/source/linux.py`, en une à deux minutes :
+
+```bash
+pip install bpy==5.3.1 pillow
+python affiche/source/linux.py
+```
+
+D'après Tux, dessiné par Larry Ewing (lewing@isc.tamu.edu) avec The GIMP.
+
 ## Modifier le CV
 
 Les deux CV sont en LaTeX dans `cv/`. Après une modification, cette commande les compile et les copie dans le site :

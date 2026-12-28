@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
+import linux from '../assets/linux.webp'
 import ceremony from '../assets/people/ceremony.webp'
 import { About } from '../components/About'
 import { Certificates } from '../components/Certificates'
@@ -130,7 +131,12 @@ function Skills() {
   return (
     <section id="skills" aria-labelledby="skills-title" className="page py-20 sm:py-28">
       <Title id="skills-title" intro={t(ui.skillsIntro)}>{t(ui.skills)}</Title>
-      <div className="grid gap-y-14">
+      <div className="relative grid gap-y-14 max-sm:mt-24">
+        {/* Linux est aussi une compétence : son pingouin se tient debout sur la première ligne et montre les autres. */}
+        <p id={anchor('skill', 'Linux')} className="pointer-events-none absolute right-0 w-[min(13rem,100vw-9.5rem)] translate-y-[5%] font-semibold max-lg:top-12 max-lg:-translate-y-[95%] sm:w-60 lg:bottom-full lg:w-84">
+          <img src={linux} alt={t(ui.linux)} width="1020" height="660" loading="lazy" className="h-auto w-full" />
+          <span className="absolute right-[49%] bottom-[7%] leading-none">Linux</span>
+        </p>
         {skills.map((g) => (
           <SkillGroup key={g.name.en} title={t(g.name)}>
             <ul>

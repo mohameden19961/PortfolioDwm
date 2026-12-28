@@ -41,6 +41,7 @@ const entries: Entry[] = [
     detail: { en: row.proofs.map((p) => p.label.en).join(', '), fr: row.proofs.map((p) => p.label.fr).join(', ') },
   }))),
   { kind: ui.kinds.skill, title: ui.alsoLearned, detail: skillNames(alsoLearned), href: same(`/#${anchor('skill', ui.alsoLearned.en)}`) },
+  { kind: ui.kinds.skill, title: same('Linux'), detail: { en: 'Operating system', fr: 'Système d’exploitation' }, href: same(`/#${anchor('skill', 'Linux')}`), words: 'tux terminal bash ubuntu' },
   { kind: ui.kinds.skill, title: ui.design, detail: ui.designIntro, href: same('/projects/mauritanie-explorer#design'), words: 'design system style guide charte graphique maquettes mockups couleurs colours colors' },
   ...certificates.map((c): Entry => ({
     kind: ui.kinds.certificate, title: c.title, href: same(`/#${anchor('certificate', c.slug)}`), words: 'certificate certificat certification',
